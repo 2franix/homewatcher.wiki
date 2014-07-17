@@ -5,4 +5,4 @@ Welcome to the Wiki pages of Homewatcher, a Python alarm system for Linknx.
 
 [Getting Started](https://github.com/2franix/homewatcher/wiki/Getting-Started)
 
-[Configuration Reference Guide](https://github.com/2franix/homewatcher/wiki/Configuration-Reference)
+[Configuration Reference Guide](https://github.com/2franix/homewatcher/wiki/Configuration-Reference-Guide)

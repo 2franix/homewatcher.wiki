@@ -40,7 +40,7 @@ Do not worry about the "Mode" and "EntranceDoorEnabled" objects for now. You wil
 
 ## Homewatcher
 We are going to define a configuration for Homewatcher that setups the following features:
-- The alarm system will provide two modes: "Presence" to be used when the owners are at home (This mode will somehow correspond to the "off" state) and "Away" to be used whenever nobody is at home.
+- The alarm system will provide two modes: "Presence" to be used when the owners are at home (This mode will somehow correspond to the "off" state of the alarm) and "Away" to be used whenever nobody is at home.
 - A sensor named "EntranceDoor" will be watching the physical device represented by EntranceDoorTrigger.
 - When in "Away" mode, opening the entrance door will fire the "Intrusion" alert immediately. As a consequence, Homewatcher will tell Linknx to put the entrance light on. For sure, any other object can be changed as well. You can imagine that Homewatcher puts a loud siren on, sends an email, etc. In this very simple example, let's stick to putting lights on.
 
