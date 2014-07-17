@@ -13,31 +13,41 @@ Both Pyknx and Homewatcher are presented as Python packages (i.e a set of module
 `pip install --pre homewatcher`
 > Pay attention for a few seconds: Pyknx has been enhanced to fulfill the needs for Homewatcher. Make sure to install the version 2 of Pyknx or Homewatcher will not work. The --pre option is currently required to get the "pre-release" versions of Pyknx v2 and Homewatcher. Both of them are still in beta phase and without the --pre option, Pip would install the version 1 of Pyknx and tell you that no version of Homewatcher can be installed.
 
-# Configure one sensor
-To check that everything goes fine, start editing your own configuration file for Homewatcher. I suggest you proceed by adapting this short template to your needs:  
+# First configuration
+Nothing better than an example to understand how things work. Let's assume that you have an opening sensor on your entrance door. The trigger object of this sensor is linked to the Linknx object "EntranceDoorTrigger".
+This object is very likely defined in your Linknx configuration with a piece of XML that looks like:
+
+    <object flags="cwtu" gad="1/1/0" id="EntranceDoorTrigger" init="request" type="1.001">Entrance Door Opening Sensor</object>
+
+We are going to define a configuration for Homewatcher that setups the following features:
+- The alarm system will provide two modes: "Presence" to be used when the owners are at home (This mode will somehow correspond to the "off" state) and "Away" to be used whenever nobody is at home.
+- A sensor named "EntranceDoor" will be watching the physical device represented by EntranceDoorTrigger.
+- When in "Away" mode, opening the entrance door will fire the "Intrusion" alert immediately. As a consequence, Homewatcher will tell Linknx to put the entrance light on. For sure, any other object can be changed as well. You can imagine that Homewatcher puts a loud siren on, sends an email, etc. In this very simple example, let's stick to putting lights on.
+
+Here is the configuration sample that translates the installation described above to reality:
 
 ``` xml
-    <?xml version="1.0" encoding="UTF-8"?>  
-	<config>  
-		<services>  
-			<linknx host="localhost" port="1028"/>  
-			<daemon host="localhost" port="1029"/>  
-		</services>  
-		<modes objectId="Mode">  
-			<mode name="Presence" value="1"/>  
-			<mode name="Away" value="2">  
-				<sensor>EntranceDoor</sensor>  
-			</mode>  
-		</modes>  
-		<alerts>  
-			<alert name="Intrusion">  
-				<event type="sensor joined">  
-					<action type="set-value" id="EntranceLight" value="on"/>  
-				</event>   
-			</alert>  
-		</alerts>   
-		<sensors>  
-			<sensor type="boolean" name="EntranceDoor" watchedObjectId="EntranceDoorTrigger" enabledObjectId="EntranceDoorEnabled"/>  
-		</sensors>  
-	</config>  
+<?xml version="1.0" encoding="UTF-8"?>  
+<config>  
+	<modes objectId="Mode">  
+		<mode name="Presence" value="1"/>  
+		<mode name="Away" value="2">  
+			<sensor>EntranceDoor</sensor>  
+		</mode>  
+	</modes>  
+	<alerts>  
+		<alert name="Intrusion">  
+			<event type="sensor joined">  
+				<action type="set-value" id="EntranceLight" value="on"/>  
+			</event>   
+		</alert>  
+	</alerts>   
+	<sensors>  
+		<sensor type="boolean" name="EntranceDoor" alert="Intrusion" watchedObjectId="EntranceDoorTrigger" enabledObjectId="EntranceDoorEnabled"/>  
+	</sensors>  
+</config>  
 ```
+
+> Notice how the sensor is linked to an alert and how a mode defines which sensors are to be active.
+
+
