@@ -15,8 +15,8 @@ Both Pyknx and Homewatcher are presented as Python packages (i.e a set of module
 
 # Configure one sensor
 To check that everything goes fine, start editing your own configuration file for Homewatcher. I suggest you proceed by adapting this short template to your needs:  
-`    <?xml version="1.0" encoding="UTF-8"?>  
-    <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="file://config.xsd">  
+    <?xml version="1.0" encoding="UTF-8"?>  
+    <config>  
         <services>  
              <linknx host="localhost" port="1028"/>  
              <daemon host="localhost" port="1029"/>  
@@ -38,4 +38,3 @@ To check that everything goes fine, start editing your own configuration file fo
              <sensor type="boolean" name="EntranceDoor" watchedObjectId="EntranceDoorTrigger" enabledObjectId="EntranceDoorEnabled"/>  
         </sensors>  
 </config>  
-`
