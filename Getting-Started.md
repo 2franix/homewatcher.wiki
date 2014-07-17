@@ -14,17 +14,37 @@ Both Pyknx and Homewatcher are presented as Python packages (i.e a set of module
 > Pay attention for a few seconds: Pyknx has been enhanced to fulfill the needs for Homewatcher. Make sure to install the version 2 of Pyknx or Homewatcher will not work. The --pre option is currently required to get the "pre-release" versions of Pyknx v2 and Homewatcher. Both of them are still in beta phase and without the --pre option, Pip would install the version 1 of Pyknx and tell you that no version of Homewatcher can be installed.
 
 # First configuration
-Nothing better than an example to understand how things work. Let's assume that you have an opening sensor on your entrance door. The trigger object of this sensor is linked to the Linknx object "EntranceDoorTrigger".
-This object is very likely defined in your Linknx configuration with a piece of XML that looks like:
+## Linknx
+Nothing better than an example to understand how things work. Let's assume that you have the following Linknx configuration:
 
-    <object flags="cwtu" gad="1/1/0" id="EntranceDoorTrigger" init="request" type="1.001">Entrance Door Opening Sensor</object>
+``` xml
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+	<services>
+		<xmlserver port="1028" type="inet"/>
+		<knxconnection url="ip:127.0.0.1"/>
+		<persistence path="/var/lib/linknx/persist/" type="file"/>
+	</services>
+	<objects>
+		<object flags="cwtu" gad="0/0/1" id="EntranceLight" init="request" type="1.001">Entrance light bulb</object>
+		<object flags="cwtu" gad="0/0/2" id="EntranceDoorTrigger" init="request" type="1.001">Entrance door opening sensor</object>
 
+		<!-- Objects defined for Homewatcher, see below for details -->
+		<object flags="u" gad="0/0/3" id="Mode" init="persist" type="5.xxx">Integer value that represents the alarm mode currently active</object>
+		<object flags="rt" gad="0/0/4" id="EntranceDoorEnabled" init="off" type="1.001">Value indicating whether the entrance door surveillance is currently on or off</object>
+	</objects>
+</config>
+```
+Save this configuration to the file linknx.conf.xml for future reference in this tutorial.
+Do not worry about the "Mode" and "EntranceDoorEnabled" objects for now. You will understand their purpose in a few minutes.
+
+## Homewatcher
 We are going to define a configuration for Homewatcher that setups the following features:
 - The alarm system will provide two modes: "Presence" to be used when the owners are at home (This mode will somehow correspond to the "off" state) and "Away" to be used whenever nobody is at home.
 - A sensor named "EntranceDoor" will be watching the physical device represented by EntranceDoorTrigger.
 - When in "Away" mode, opening the entrance door will fire the "Intrusion" alert immediately. As a consequence, Homewatcher will tell Linknx to put the entrance light on. For sure, any other object can be changed as well. You can imagine that Homewatcher puts a loud siren on, sends an email, etc. In this very simple example, let's stick to putting lights on.
 
-Here is the configuration sample that translates the installation described above to reality:
+Here is the configuration sample that translates the description above to reality:
 
 ``` xml
 <?xml version="1.0" encoding="UTF-8"?>  
@@ -48,6 +68,31 @@ Here is the configuration sample that translates the installation described abov
 </config>  
 ```
 
-> Notice how the sensor is linked to an alert and how a mode defines which sensors are to be active.
+Save this configuration to the file homewatcher.conf.xml for future reference in this tutorial.
 
+Notice how the sensor is linked with an alert and how a mode defines which sensors are to be active.  
+The "Mode" object that we defined in Linknx is used to store the currently active mode. This allows for other application (e.g Knxweb) to get the information. Similarly, the enabled/disabled status of each sensor is stored in a dedicated Linknx object. Again, that allows a supervisor to get and display the information. 
+
+## Adapt Linknx configuration.
+In order to have Homewatcher receive events from Linknx whenever the objects that are of interest for the alarm system change, the original configuration for Linknx has to be slightly patched. This step is smoothly handled by the hwconf.py utility:
+
+```
+hwconf.py -i Homewatcher.conf.xml -o linknx.conf.patched.xml linknx.conf.xml
+```
+
+This command reads the original configuration for both Linknx and Homewatcher and outputs to the file linknx.conf.patched.xml the configuration to load in Linknx to be able to run Homewatcher.
+
+## Let's start!
+Everything is ready. You can now start Linknx with the configuration file linknx.conf.patched.xml then start the Homewatcher daemon with the following command:
+
+```
+hwdaemon.py homewatcher.conf.xml
+```
+
+You can append a trailing '&' to this command if you want to detach the process and make it run as a background service. I suggest you do not do that for now as Homewatcher will output messages to the console which may be of help in case something goes wrong.
+
+That's all! Now, experiment the modes "Presence" and "Away" by switching the "Mode" object. There are numerous ways to change the value of an object but since you have Pyknx, the simplest one is to run:
+```
+pyknxclient.py 
+```
 
