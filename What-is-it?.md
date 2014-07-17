@@ -2,6 +2,8 @@
 ## For impatient people
 Put simply, Homewatcher is an opensource Python implementation of a configurable alarm system that can interact with KNX devices through a [Linknx](http://linknx.sourceforge.net/) server. It is aimed at providing an easy-to-configure alarm system to those KNX users that do not want to bother writing source code. As Linknx, Homewatcher is totally usable without writing a single line of code.
 
+Homewatcher as well as Pyknx is presented as a Python package with a short set of standalone scripts. Refer to the [Configuration Reference Guide](https://github.com/2franix/homewatcher/wiki/Configuration-Reference-Guide) to learn more about their respective usage.
+
 From the end user's standpoint, the only thing to do is to put together an XML configuration that describes all sensors, the various surveillance modes and what should be done when an alert is raised (send an email, put lights on, trigger a siren, etc.). If you are feeling impatient, feel free to jump to the [Getting Started](https://github.com/2franix/homewatcher/wiki/Getting-Started) section right now! In most cases, you are only a few minutes away from having Homewatcher up and running.
 
 Out of the box, the hardware side is handled by any KNX device that has a state represented by:
