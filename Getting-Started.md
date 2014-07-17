@@ -15,26 +15,26 @@ Both Pyknx and Homewatcher are presented as Python packages (i.e a set of module
 
 # Configure one sensor
 To check that everything goes fine, start editing your own configuration file for Homewatcher. I suggest you proceed by adapting this short template to your needs:  
-    <?xml version="1.0" encoding="UTF-8"?>  
-    <config>  
-        <services>  
-             <linknx host="localhost" port="1028"/>  
-             <daemon host="localhost" port="1029"/>  
-        </services>  
-        <modes objectId="Mode">  
-             <mode name="Presence" value="1"/>  
-             <mode name="Away" value="2">  
-                <sensor>EntranceDoor</sensor>  
-             </mode>  
-        </modes>  
-        <alerts>  
-             <alert name="Intrusion">  
-                 <event type="sensor joined">  
-                      <action type="set-value" id="EntranceLight" value="on"/>  
-                 </event>   
-             </alert>  
-        </alerts>   
-        <sensors>  
-             <sensor type="boolean" name="EntranceDoor" watchedObjectId="EntranceDoorTrigger" enabledObjectId="EntranceDoorEnabled"/>  
-        </sensors>  
-</config>  
+	<?xml version="1.0" encoding="UTF-8"?>  
+	<config>  
+		<services>  
+			<linknx host="localhost" port="1028"/>  
+			<daemon host="localhost" port="1029"/>  
+		</services>  
+		<modes objectId="Mode">  
+			<mode name="Presence" value="1"/>  
+			<mode name="Away" value="2">  
+				<sensor>EntranceDoor</sensor>  
+			</mode>  
+		</modes>  
+		<alerts>  
+			<alert name="Intrusion">  
+				<event type="sensor joined">  
+					<action type="set-value" id="EntranceLight" value="on"/>  
+				</event>   
+			</alert>  
+		</alerts>   
+		<sensors>  
+			<sensor type="boolean" name="EntranceDoor" watchedObjectId="EntranceDoorTrigger" enabledObjectId="EntranceDoorEnabled"/>  
+		</sensors>  
+	</config>  
