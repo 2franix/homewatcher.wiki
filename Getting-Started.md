@@ -93,6 +93,17 @@ You can append a trailing '&' to this command if you want to detach the process 
 
 That's all! Now, experiment the modes "Presence" and "Away" by switching the "Mode" object. There are numerous ways to change the value of an object but since you have Pyknx, the simplest one is to run:
 ```
-pyknxclient.py 
-```
+# Set the alarm mode to 'Presence'
+pyknxwrite.py Mode 1
 
+# Set the alarm mode to 'Away'
+pyknxwrite.py Mode 2
+```
+For instance, make sure the door is closed and switch to the 'Away' mode. Open the entrance door and check that the entrance light is now on. I agree this is not very dissuasive to repulse intruders but this is the proof that everything works!  
+This sample configuration demonstrates only a little subset of Homewacher's capabilities. Refer to the [full reference guide for configuration](https://github.com/2franix/homewatcher/wiki/Configuration-Reference-Guide) to get the most of it.   
+Amongst features that are worth understanding:
+- specifying a delay before a sensor becomes actually activated after a mode has been activated. For instance, it may be useful to wait for a few seconds before watching the garage door in order to be able to open it and drive the car out of it
+- preventing a sensor from being activated if a criterion is not matched. For instance, do not start activation timer for the garage door until the entrance door is closed.
+- using persistence objects to track alerts that have been fired or sensors that have been triggered. Even once the alert has ended, those persistence objects can help you diagnose which alerts have been raised at a glance. Those objects can also be used to manually stop the alert when it is running.
+- using inhibition objects to temporarily block an alert from being fired, even if some sensors get triggered. This is useful to allow someone to get into your home for a short while without having to switch to another mode. And some alerts like fire alerts, it does not make much sense to have a mode that does not activate its sensors. In that case, inhibition is the only way to prevent smoke detectors to trigger your siren in case of false positives.
+- avoiding copying/pasting configuration that is common amongst several sensors by defining sensor "classes". This is advanced feature that can be very elegant to address complex configurations with a very little amount of xml.
