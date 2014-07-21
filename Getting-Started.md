@@ -21,22 +21,21 @@ Nothing better than an example to understand how things work. Let's assume that 
 <?xml version="1.0" encoding="UTF-8"?>
 <config>
 	<services>
-		<xmlserver port="1028" type="inet"/>
-		<knxconnection url="ip:127.0.0.1"/>
-		<persistence path="/var/lib/linknx/persist/" type="file"/>
+		<xmlserver port="1030" type="inet"/>
 	</services>
 	<objects>
 		<object flags="cwtu" gad="0/0/1" id="EntranceLight" init="request" type="1.001">Entrance light bulb</object>
 		<object flags="cwtu" gad="0/0/2" id="EntranceDoorTrigger" init="request" type="1.001">Entrance door opening sensor</object>
 
 		<!-- Objects defined for Homewatcher, see below for details -->
-		<object flags="u" gad="0/0/3" id="Mode" init="persist" type="5.xxx">Integer value that represents the alarm mode currently active</object>
+		<object flags="u" gad="0/0/3" id="Mode" init="1" type="5.xxx">Integer value that represents the alarm mode currently active</object>
 		<object flags="rt" gad="0/0/4" id="EntranceDoorEnabled" init="off" type="1.001">Value indicating whether the entrance door surveillance is currently on or off</object>
 	</objects>
 </config>
 ```
 Save this configuration to the file linknx.conf.xml for future reference in this tutorial.
-Do not worry about the "Mode" and "EntranceDoorEnabled" objects for now. You will understand their purpose in a few minutes.
+Do not worry about the "Mode" and "EntranceDoorEnabled" objects for now. You will understand their purpose in a few minutes. 
+Notice the use of a non-default port for Linknx's xml server so that you can try this config out without interfering with any already running instance.
 
 ## Homewatcher
 We are going to define a configuration for Homewatcher that setups the following features:
@@ -47,8 +46,11 @@ We are going to define a configuration for Homewatcher that setups the following
 Here is the configuration sample that translates the description above to reality:
 
 ``` xml
-<?xml version="1.0" encoding="UTF-8"?>  
-<config>  
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+	<services>
+		<daemon port="1031"/> 
+	</services>
 	<modes objectId="Mode">  
 		<mode name="Presence" value="1"/>  
 		<mode name="Away" value="2">  
@@ -68,7 +70,8 @@ Here is the configuration sample that translates the description above to realit
 </config>  
 ```
 
-Save this configuration to the file homewatcher.conf.xml for future reference in this tutorial.
+Save this configuration to the file homewatcher.conf.xml for future reference in this tutorial. 
+Again, notice the use of a non-default port for the daemon so that you can run this test next to a production instance of Homewatcher.
 
 Notice how the sensor is linked with an alert and how a mode defines which sensors are to be active.  
 The "Mode" object that we defined in Linknx is used to store the currently active mode. This allows for other application (e.g Knxweb) to get the information. Similarly, the enabled/disabled status of each sensor is stored in a dedicated Linknx object. Again, that allows a supervisor to get and display the information. 
