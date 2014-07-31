@@ -1,5 +1,5 @@
 # Table of Contents
-[What is it?](https://github.com/2franix/homewatcher/wiki/What-is-it%3F)
+[What is it](https://github.com/2franix/homewatcher/wiki/What-is-it)
 
 [Getting Started](https://github.com/2franix/homewatcher/wiki/Getting-Started)
 
