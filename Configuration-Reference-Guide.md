@@ -1,25 +1,25 @@
 #<a name="Configuration"/>Configuration
 ## modesRepository
 
-Xml tag names: ['<modes/>']
+Xml tag name: `<modes/>`
 
 type: [ModesRepository](#ModesRepository)
 
 ## alerts
 
-Xml tag names: ['<alert/>']
+Xml tag name: `<alert/>`
 
 type: [Alert](#Alert)
 
 ## sensorsAndClasses
 
-Xml tag names: ['<sensor/>']
+Xml tag name: `<sensor/>`
 
 type: [Sensor](#Sensor)
 
 ## servicesRepository
 
-Xml tag names: ['<services/>']
+Xml tag name: `<services/>`
 
 type: [ServicesRepository](#ServicesRepository)
 
@@ -27,13 +27,13 @@ type: [ServicesRepository](#ServicesRepository)
 #<a name="ModesRepository"/>ModesRepository
 ## objectId
 
-Xml tag names: ['<objectId/>']
+Xml tag name: `<objectId/>`
 
 type: str
 
 ## modes
 
-Xml tag names: ['<mode/>']
+Xml tag name: `<mode/>`
 
 type: [Mode](#Mode)
 
@@ -41,25 +41,25 @@ type: [Mode](#Mode)
 #<a name="Mode"/>Mode
 ## name
 
-Xml tag names: ['<name/>']
+Xml tag name: `<name/>`
 
 type: str
 
 ## value
 
-Xml tag names: ['<value/>']
+Xml tag name: `<value/>`
 
 type: int
 
 ## sensorNames
 
-Xml tag names: ['<sensor/>']
+Xml tag name: `<sensor/>`
 
 type: str
 
 ## events
 
-Xml tag names: ['<event/>']
+Xml tag name: `<event/>`
 
 type: [ModeEvent](#ModeEvent)
 
@@ -67,13 +67,13 @@ type: [ModeEvent](#ModeEvent)
 #<a name="ModeEvent"/>ModeEvent
 ## type
 
-Xml tag names: ['<type/>']
+Xml tag name: `<type/>`
 
 type: str
 
 ## actions
 
-Xml tag names: ['<action/>']
+Xml tag name: `<action/>`
 
 type: [Action](#Action)
 
@@ -81,25 +81,25 @@ type: [Action](#Action)
 #<a name="Action"/>Action
 ## type
 
-Xml tag names: ['<type/>']
+Xml tag name: `<type/>`
 
 type: str
 
 ## to
 
-Xml tag names: ['<to/>']
+Xml tag name: `<to/>`
 
 type: str
 
 ## subject
 
-Xml tag names: ['<subject/>']
+Xml tag name: `<subject/>`
 
 type: str
 
 ## text
 
-Xml tag names: ['<text/>']
+Xml tag name: `<text/>`
 
 type: str
 
@@ -107,25 +107,25 @@ type: str
 #<a name="Alert"/>Alert
 ## name
 
-Xml tag names: ['<name/>']
+Xml tag name: `<name/>`
 
 type: str
 
 ## persistenceObjectId
 
-Xml tag names: ['<persistenceObjectId/>']
+Xml tag name: `<persistenceObjectId/>`
 
 type: str
 
 ## inhibitionObjectId
 
-Xml tag names: ['<inhibitionObjectId/>']
+Xml tag name: `<inhibitionObjectId/>`
 
 type: str
 
 ## events
 
-Xml tag names: ['<event/>']
+Xml tag name: `<event/>`
 
 type: [AlertEvent](#AlertEvent)
 
@@ -133,13 +133,13 @@ type: [AlertEvent](#AlertEvent)
 #<a name="AlertEvent"/>AlertEvent
 ## type
 
-Xml tag names: ['<type/>']
+Xml tag name: `<type/>`
 
 type: str
 
 ## actions
 
-Xml tag names: ['<action/>']
+Xml tag name: `<action/>`
 
 type: [Action](#Action)
 
@@ -147,103 +147,103 @@ type: [Action](#Action)
 #<a name="Sensor"/>Sensor
 ## name
 
-Xml tag names: ['<name/>']
+Xml tag name: `<name/>`
 
 type: str
 
 ## type
 
-Xml tag names: ['<type/>']
+Xml tag name: `<type/>`
 
 type: str
 
 ## isClass
 
-Xml tag names: ['<isClass/>']
+Xml tag name: `<isClass/>`
 
 type: bool
 
 ## alertName
 
-Xml tag names: ['<alert/>']
+Xml tag name: `<alert/>`
 
 type: str
 
 ## enabledObjectId
 
-Xml tag names: ['<enabledObjectId/>']
+Xml tag name: `<enabledObjectId/>`
 
 type: str
 
 ## watchedObjectId
 
-Xml tag names: ['<watchedObjectId/>']
+Xml tag name: `<watchedObjectId/>`
 
 type: str
 
 ## activationDelay
 
-Xml tag names: ['<activationDelay/>']
+Xml tag name: `<activationDelay/>`
 
 type: [ModeDependentValue](#ModeDependentValue)
 
 ## prealertTimeout
 
-Xml tag names: ['<prealertTimeout/>']
+Xml tag name: `<prealertTimeout/>`
 
 type: [ModeDependentValue](#ModeDependentValue)
 
 ## postalertTimeout
 
-Xml tag names: ['<postalertTimeout/>']
+Xml tag name: `<postalertTimeout/>`
 
 type: [ModeDependentValue](#ModeDependentValue)
 
 ## activationCriterion
 
-Xml tag names: ['<activationCriterion/>']
+Xml tag name: `<activationCriterion/>`
 
 type: [ActivationCriterion](#ActivationCriterion)
 
 ## triggerValue
 
-Xml tag names: ['<triggerValue/>']
+Xml tag name: `<triggerValue/>`
 
 type: bool
 
 ## lowerBound
 
-Xml tag names: ['<lowerBound/>']
+Xml tag name: `<lowerBound/>`
 
 type: float
 
 ## upperBound
 
-Xml tag names: ['<upperBound/>']
+Xml tag name: `<upperBound/>`
 
 type: float
 
 ## hysteresis
 
-Xml tag names: ['<hysteresis/>']
+Xml tag name: `<hysteresis/>`
 
 type: float
 
 ## description
 
-Xml tag names: ['<description/>']
+Xml tag name: `<description/>`
 
 type: str
 
 ## persistenceObjectId
 
-Xml tag names: ['<persistenceObjectId/>']
+Xml tag name: `<persistenceObjectId/>`
 
 type: str
 
 ## baseURL
 
-Xml tag names: ['<baseURL/>']
+Xml tag name: `<baseURL/>`
 
 type: str
 
@@ -251,7 +251,7 @@ type: str
 #<a name="ModeDependentValue"/>ModeDependentValue
 ## values
 
-Xml tag names: ['<value/>']
+Xml tag name: `<value/>`
 
 type: [Value](#Value)
 
@@ -259,13 +259,13 @@ type: [Value](#Value)
 #<a name="Value"/>Value
 ## value
 
-Xml tag names: ['<value/>']
+Xml tag name: `<value/>`
 
 type: float
 
 ## modeName
 
-Xml tag names: ['<mode/>']
+Xml tag name: `<mode/>`
 
 type: str
 
@@ -274,25 +274,27 @@ type: str
  Describes the rule that determine whether a sensor that is involved in a mode can be activated or if its activation should be deferred. 
 ## type
 
-Xml tag names: ['<type/>']
+Xml tag name: `<type/>`
 
 type: str
 
+Accepted Values: ['sensor', 'and', 'or']
+
 ## sensorName
 
-Xml tag names: ['<sensor/>']
+Xml tag name: `<sensor/>`
 
 type: str
 
 ## whenTriggered
 
-Xml tag names: ['<whenTriggered/>']
+Xml tag name: `<whenTriggered/>`
 
 type: bool
 
 ## children
 
-Xml tag names: ['<activationCriterion/>']
+Xml tag name: `<activationCriterion/>`
 
 type: [ActivationCriterion](#ActivationCriterion)
 
@@ -300,13 +302,13 @@ type: [ActivationCriterion](#ActivationCriterion)
 #<a name="ServicesRepository"/>ServicesRepository
 ## linknx
 
-Xml tag names: ['<linknx/>']
+Xml tag name: `<linknx/>`
 
 type: [LinknxService](#LinknxService)
 
 ## daemon
 
-Xml tag names: ['<daemon/>']
+Xml tag name: `<daemon/>`
 
 type: [PyknxService](#PyknxService)
 
@@ -314,13 +316,13 @@ type: [PyknxService](#PyknxService)
 #<a name="LinknxService"/>LinknxService
 ## host
 
-Xml tag names: ['<host/>']
+Xml tag name: `<host/>`
 
 type: str
 
 ## port
 
-Xml tag names: ['<port/>']
+Xml tag name: `<port/>`
 
 type: int
 
@@ -332,13 +334,13 @@ Represents the configuration for the communication with the hosting Pyknx daemon
     
 ## host
 
-Xml tag names: ['<host/>']
+Xml tag name: `<host/>`
 
 type: str
 
 ## port
 
-Xml tag names: ['<port/>']
+Xml tag name: `<port/>`
 
 type: int
 
