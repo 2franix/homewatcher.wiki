@@ -1,5 +1,7 @@
 Documentation for Value
-# value
-type: <class 'float'>
-# modeName
-type: <class 'str'>
+## value
+XML tag names: ('value',)
+type: float
+## modeName
+XML tag names: ('mode',)
+type: str

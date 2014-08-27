@@ -1,35 +1,52 @@
 Documentation for Sensor
-# name
-type: <class 'str'>
-# type
-type: <class 'str'>
-# isClass
-type: <class 'bool'>
-# alertName
-type: <class 'str'>
-# enabledObjectId
-type: <class 'str'>
-# watchedObjectId
-type: <class 'str'>
-# activationDelay
+## name
+XML tag names: ('name',)
+type: str
+## type
+XML tag names: ('type',)
+type: str
+## isClass
+XML tag names: ('isClass',)
+type: bool
+## alertName
+XML tag names: ('alert',)
+type: str
+## enabledObjectId
+XML tag names: ('enabledObjectId',)
+type: str
+## watchedObjectId
+XML tag names: ('watchedObjectId',)
+type: str
+## activationDelay
+XML tag names: ('activationDelay',)
 type: [ModeDependentValue](https://github.com/2franix/homewatcher/wiki/__ModeDependentValueDocumentation)
-# prealertTimeout
+## prealertTimeout
+XML tag names: ('prealertTimeout',)
 type: [ModeDependentValue](https://github.com/2franix/homewatcher/wiki/__ModeDependentValueDocumentation)
-# postalertTimeout
+## postalertTimeout
+XML tag names: ('postalertTimeout',)
 type: [ModeDependentValue](https://github.com/2franix/homewatcher/wiki/__ModeDependentValueDocumentation)
-# activationCriterion
+## activationCriterion
+XML tag names: ('activationCriterion',)
 type: [ActivationCriterion](https://github.com/2franix/homewatcher/wiki/__ActivationCriterionDocumentation)
-# triggerValue
-type: <class 'bool'>
-# lowerBound
-type: <class 'float'>
-# upperBound
-type: <class 'float'>
-# hysteresis
-type: <class 'float'>
-# description
-type: <class 'str'>
-# persistenceObjectId
-type: <class 'str'>
-# baseURL
-type: <class 'str'>
+## triggerValue
+XML tag names: ('triggerValue',)
+type: bool
+## lowerBound
+XML tag names: ('lowerBound',)
+type: float
+## upperBound
+XML tag names: ('upperBound',)
+type: float
+## hysteresis
+XML tag names: ('hysteresis',)
+type: float
+## description
+XML tag names: ('description',)
+type: str
+## persistenceObjectId
+XML tag names: ('persistenceObjectId',)
+type: str
+## baseURL
+XML tag names: ('baseURL',)
+type: str
