@@ -5,7 +5,11 @@ This page is a comprehensive documentation of the Xml configuration of Homewatch
 
 The most usual way to proceed is to save the Xml data to a file whose filename is given as an argument of the Homewatcher daemon. Please refer to the [Getting Started page](https://github.com/2franix/homewatcher/wiki/Getting-Started) for details. Advanced user may prefer start a daemon from a Python script. In that case, creating an instance of `homewatcher.configuration.Configuration` programmatically may be suitable as well.
 
-Let's consider and detail the following configuration sample that covers the most commonly used features of Homewatcher:
+Before reading a configuration example, the user should note that the internal state of a running instance of Homewatcher is divided into two categories:
+- some internal variables that represents the deep guts of the implementation are simple Python variables that hide the complexity of the system to the end-user. Those variables are not visible unless you use Homewatcher from a Python script (what most users would not bother doing, for sure)
+- elements of the state that may be of interest for the user, like whether a sensor is active or not, whether an alert has already been triggered, etc, are stored in Linknx objects. That is why the Homewatcher configuration contains attributes that ends with "objectId": those attributes define the names of the Linknx objects to use. This is up to the end-user to define those objects in its Linknx configuration. Those objects are useful to show the state of the alarm system in a supervisor application (like Knxweb, for instance).
+
+Let's consider and detail the following configuration sample that covers the most commonly used features of Homewatcher.  
 ```xml
 {{basic hw configuration sample.xml}}
 ```
