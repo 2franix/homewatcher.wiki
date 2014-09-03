@@ -7,7 +7,75 @@ The most usual way to proceed is to save the Xml data to a file whose filename i
 
 Let's consider and detail the following configuration sample that covers the most commonly used features of Homewatcher:
 ```xml
-{{basic hw configuration sample.xml}}
+<?xml version="1.0" ?>
+<config>
+	<services>
+		<linknx host="localhost" port="1030"/>
+		<daemon host="localhost" port="1031"/>
+	</services>
+	<modes objectId="Mode">
+		<mode name="Presence" value="1">
+			<sensor>GarageTemperatureProbe</sensor>
+			<event type="entered">
+				<action type="send-email" to="notify@bar.com"/>
+				<action type="copy-value" from="Mode" to="AppliedMode"/>
+			</event>
+			<event type="left">
+				<action type="set-value" id="" value=""/>
+			</event>
+		</mode>
+		<mode name="Away" value="2">
+			<sensor>EntranceDoor</sensor>
+			<sensor>GarageDoor</sensor>
+			<sensor>GarageTemperatureProbe</sensor>
+			<event type="entered">
+				<action type="send-email" to="notify@bar.com"/>
+				<action type="copy-value" from="Mode" to="AppliedMode"/>
+			</event>
+		</mode>
+		<mode name="Night" value="3">
+			<sensor>EntranceDoorOpening</sensor>
+			<sensor>GarageTemperatureProbe</sensor>
+			<event type="entered">
+				<action type="send-email" to="notify@bar.com"/>
+				<action type="copy-value" from="Mode" to="AppliedMode"/>
+			</event>
+			<event type="left">
+				<action type="copy-value" from="AppliedMode" to="PreviousMode"/>
+			</event>
+		</mode>
+	</modes>
+	<alerts>
+		<alert name="Intrusion" persistenceObjectId="IntrusionPersistence" inhibitionObjectId="IntrusionInhibition">
+			<event type="activated">
+				<action type="send-email" to="intrusion@foo.com">Intrusion alert!</action>
+				<action type="set-value" id="Siren" value="on"/>
+			</event>
+			<event type="paused">
+				<action type="set-value" id="Siren" value="off"/>
+			</event>
+		</alert>
+		<alert name="Temperature" persistenceObjectId="TemperaturePersistence">
+			<event type="activated">
+				<action type="set-value" id="GarageFan" value="on"/>
+			</event>
+			<event type="paused">
+				<action type="set-value" id="GarageFan" value="off"/>
+			</event>
+		</alert>
+	</alerts>
+	<sensors>
+		<sensor name="EntranceDoor" type="boolean" watchedObjectId="EntranceDoorTrigger" enabledObjectId="EntranceDoorEnabled" alert="Intrusion" activationDelay="60" prealertTimeout="30" postalertTimeout="300"/>
+		<sensor name="GarageDoor" type="boolean" watchedObjectId="GarageDoorTrigger" enabledObjectId="GarageDoorEnabled" alert="Intrusion" activationDelay="10" prealertTimeout="0" postalertTimeout="300">
+			<activationCriterion type="and">
+				<activationCriterion type="sensor" sensor="EntranceDoor" whenTriggered="false"/>
+				<activationCriterion type="sensor" sensor="GarageDoor" whenTriggered="false"/>
+			</activationCriterion>
+		</sensor>
+		<sensor name="GarageTemperatureProbe" alert="Temperature" type="float" activationDelay="0" prealertTimeout="0" postalertTimeout="0" upperBound="45" hysteresis="2"/>
+	</sensors>
+</config>
+
 ```
 
 # `<services/>` Services Section
