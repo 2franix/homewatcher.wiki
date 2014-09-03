@@ -19,14 +19,16 @@ Xml element: `<linknx/>`
 Declares the connection with the Linknx daemon:
 - **host**: name or IP address of the server machine running the Linknx daemon 
 - **port**: TCP port the XML server of Linknx is listening on (see xmlserver directive in Linknx configuration)
+
 This element is optional and defaults to `<linknx host="localhost" port="1028"/>`.
 
 ## Setup of the underlying Pyknx communicator
 Xml element: `<daemon/>`
 
-Homewatcher is built on top of a [Pyknx communicator ](https://github.com/2franix/pyknx) to interact bidirectionally with Linknx. 
+Homewatcher is built on top of a [Pyknx communicator ](https://github.com/2franix/pyknx) to interact bidirectionally with Linknx. This section configures how the communicator will run when the Homewatcher daemon is started (see [hwdaemon.py](https://github.com/2franix/homewatcher/wiki/Standalone-Scripts#hwdaemonpy)).
 - **host**: name or IP address of the interface the Pyknx communicator will bind to. This is very likely to be "localhost".
 - **port**: port the Pyknx communicator will bind to for incoming requests from Linknx.
+
 This element is optional and defaults to `<daemon host="localhost" port="1029"/>`.
 
 # Alarm Modes Declaration
