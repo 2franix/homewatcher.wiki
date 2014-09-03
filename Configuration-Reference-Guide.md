@@ -1,242 +1,50 @@
-#<a name="Configuration"/>Configuration
-## modesRepository
-  
-Xml tag name: `<modes/>`  
-type: [ModesRepository](#ModesRepository)  
-## alerts
-  
-Xml tag name: `<alert/>`  
-type: [Alert](#Alert)  
-## sensorsAndClasses
-  
-Xml tag name: `<sensor/>`  
-type: [Sensor](#Sensor)  
-## servicesRepository
-  
-Xml tag name: `<services/>`  
-type: [ServicesRepository](#ServicesRepository)  
+<!-- Generate the final documentation file with homewatcher.generatedoc.py -->
+Configuration Reference Guide
 
-#<a name="ModesRepository"/>ModesRepository
-## objectId
-  
-Xml tag name: `<objectId/>`  
-type: str  
-## modes
-  
-Xml tag name: `<mode/>`  
-type: [Mode](#Mode)  
+This page is a comprehensive documentation of the Xml configuration of Homewatcher.
 
-#<a name="Mode"/>Mode
-## name
-  
-Xml tag name: `<name/>`  
-type: str  
-## value
-  
-Xml tag name: `<value/>`  
-type: int  
-## sensorNames
-  
-Xml tag name: `<sensor/>`  
-type: str  
-## events
-  
-Xml tag name: `<event/>`  
-type: [ModeEvent](#ModeEvent)  
+The most usual way to proceed is to save the Xml data to a file whose filename is given as an argument of the Homewatcher daemon. Please refer to the [Getting Started page](https://github.com/2franix/homewatcher/wiki/Getting-Started) for details. Advanced user may prefer start a daemon from a Python script. In that case, creating an instance of `homewatcher.configuration.Configuration` programmatically may be suitable as well.
 
-#<a name="ModeEvent"/>ModeEvent
-## type
-  
-Xml tag name: `<type/>`  
-type: str  
-## actions
-  
-Xml tag name: `<action/>`  
-type: [Action](#Action)  
+Let's consider and detail the following configuration sample that covers the most commonly used features of Homewatcher:
+```xml
+{{basic hw configuration sample.xml}}
+```
 
-#<a name="Action"/>Action
-## type
-  
-Xml tag name: `<type/>`  
-type: str  
-## to
-  
-Xml tag name: `<to/>`  
-type: str  
-## subject
-  
-Xml tag name: `<subject/>`  
-type: str  
-## text
-  
-Xml tag name: `<text/>`  
-type: str  
+# `<services/>` Services Section
 
-#<a name="Alert"/>Alert
-## name
-  
-Xml tag name: `<name/>`  
-type: str  
-## persistenceObjectId
-  
-Xml tag name: `<persistenceObjectId/>`  
-type: str  
-## inhibitionObjectId
-  
-Xml tag name: `<inhibitionObjectId/>`  
-type: str  
-## events
-  
-Xml tag name: `<event/>`  
-type: [AlertEvent](#AlertEvent)  
+## `<linknx/>` Connection with Linknx
+Declares the connection with the Linknx daemon:
+- host: name or IP address of the server machine running the Linknx daemon 
+- port: TCP port the XML server of Linknx is listening on (see xmlserver directive in Linknx configuration)
+This element is optional and defaults to `<linknx host="localhost" port="1028"/>`.
 
-#<a name="AlertEvent"/>AlertEvent
-## type
-  
-Xml tag name: `<type/>`  
-type: str  
-## actions
-  
-Xml tag name: `<action/>`  
-type: [Action](#Action)  
+## `<daemon/>` Setup of the underlying Pyknx communicator
+Homewatcher is built on top of a [Pyknx communicator ](https://github.com/2franix/pyknx) to interact bidirectionally with Linknx. 
+- host: name or IP address of the interface the Pyknx communicator will bind to. This is very likely to be "localhost".
+- port: port the Pyknx communicator will bind to for incoming requests from Linknx.
+This element is optional and defaults to `<daemon host="localhost" port="1029"/>`.
 
-#<a name="Sensor"/>Sensor
-## name
-  
-Xml tag name: `<name/>`  
-type: str  
-## type
-  
-Xml tag name: `<type/>`  
-type: str  
-## isClass
-  
-Xml tag name: `<isClass/>`  
-type: bool  
-## alertName
-  
-Xml tag name: `<alert/>`  
-type: str  
-## enabledObjectId
-  
-Xml tag name: `<enabledObjectId/>`  
-type: str  
-## watchedObjectId
-  
-Xml tag name: `<watchedObjectId/>`  
-type: str  
-## activationDelay
-  
-Xml tag name: `<activationDelay/>`  
-type: [ModeDependentValue](#ModeDependentValue)  
-## prealertTimeout
-  
-Xml tag name: `<prealertTimeout/>`  
-type: [ModeDependentValue](#ModeDependentValue)  
-## postalertTimeout
-  
-Xml tag name: `<postalertTimeout/>`  
-type: [ModeDependentValue](#ModeDependentValue)  
-## activationCriterion
-  
-Xml tag name: `<activationCriterion/>`  
-type: [ActivationCriterion](#ActivationCriterion)  
-## triggerValue
-  
-Xml tag name: `<triggerValue/>`  
-type: bool  
-## lowerBound
-  
-Xml tag name: `<lowerBound/>`  
-type: float  
-## upperBound
-  
-Xml tag name: `<upperBound/>`  
-type: float  
-## hysteresis
-  
-Xml tag name: `<hysteresis/>`  
-type: float  
-## description
-  
-Xml tag name: `<description/>`  
-type: str  
-## persistenceObjectId
-  
-Xml tag name: `<persistenceObjectId/>`  
-type: str  
-## baseURL
-  
-Xml tag name: `<baseURL/>`  
-type: str  
+# `<modes/>` Alarm Modes Declaration
+The alarm system can run in various modes, to reflect the different uses of your installation. For instance, you may want to define a mode to use when not at home so that your windows and doors can be monitored and another mode when you are at home.
+This element must have a single attribute "objectId" that declares the name of the Linknx object that will store the integer value associated with the active mode.
 
-#<a name="ModeDependentValue"/>ModeDependentValue
-## values
-  
-Xml tag name: `<value/>`  
-type: [Value](#Value)  
 
-#<a name="Value"/>Value
-## value
-  
-Xml tag name: `<value/>`  
-type: float  
-## modeName
-  
-Xml tag name: `<mode/>`  
-type: str  
+## `<mode/>` Definition of a Mode 
+This element must declare at least two attibutes:
+- name: a string of characters that uniquely identifies the mode.
+- value: an integer value that corresponds that will be stored in the object referred to by `<modes objectId="xxx"/>`.
 
-#<a name="ActivationCriterion"/>ActivationCriterion
- Describes the rule that determine whether a sensor that is involved in a mode can be activated or if its activation should be deferred. 
-## type
-  
-Xml tag name: `<type/>`  
-type: str  
-Accepted Values: ['sensor', 'and', 'or']  
-## sensorName
-  
-Xml tag name: `<sensor/>`  
-type: str  
-## whenTriggered
-  
-Xml tag name: `<whenTriggered/>`  
-type: bool  
-## children
-  
-Xml tag name: `<activationCriterion/>`  
-type: [ActivationCriterion](#ActivationCriterion)  
+Optionally, the mode can define the names of sensors to be active when the mode is active. This is specified with the `<sensor/>` children elements.
 
-#<a name="ServicesRepository"/>ServicesRepository
-## linknx
-  
-Xml tag name: `<linknx/>`  
-type: [LinknxService](#LinknxService)  
-## daemon
-  
-Xml tag name: `<daemon/>`  
-type: [PyknxService](#PyknxService)  
+### Mode Events
+It is possible to execute custom actions when modes become active or inactive, by means of the optional `<event/>` children elements which must define the "type" attribute. It value is either "entered" or "left" to execute actions when the mode becomes respectively active and inactive.
+Actions to execute when event is fired are declared with `<action/>` elements. Action's execution is delegated to Linknx, therefore *the syntax for actions is the same as for Linknx actions*.
 
-#<a name="LinknxService"/>LinknxService
-## host
-  
-Xml tag name: `<host/>`  
-type: str  
-## port
-  
-Xml tag name: `<port/>`  
-type: int  
+# `<alerts/>` Alert Types Definition
+This section declares the various types of alerts that can be raised by Homewatcher and the actions to execute on each states of those alerts.
 
-#<a name="PyknxService"/>PyknxService
-Represents the configuration for the communication with the hosting Pyknx daemon.
-
-    The Pyknx daemon is the underlying process for Homewatcher that handles the communication with the Linknx daemon.
-    
-## host
-  
-Xml tag name: `<host/>`  
-type: str  
-## port
-  
-Xml tag name: `<port/>`  
-type: int  
-
+## `<alert/>` Definition of an Alert
+This element declares the following attributes:
+- name: a string of characters that uniquely identifies the alert.
+- persistenceObjectId: the name of the Linknx 1.001 object to use to store the fact that the alert has been active in the past. This object is optional and is used to keep track of alerts even when they have left their 'active' state. This object is put to "on" by Homewatcher when the alert first enters in the "active" state. Then it remains "on" until the object is manually switched off in Linknx. Please note that defining this object is mandatory to benefit from the "resumed" status of the alert. If not defined, when the alert reaches its "paused" state, it goes immediately to the "stopped" one. If not defined and a sensor associated with this alert is triggered in the future, this will be considered a new alert, not the continuation of the previous one.
+- inhibitionObjectId: the name of the Linknx 1.001 object to use to prevent the alert from being raised, even if a sensor associated to it gets triggered. This is useful to temporarily deactivate an alert.

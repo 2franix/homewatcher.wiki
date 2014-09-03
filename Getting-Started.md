@@ -103,7 +103,7 @@ pyknxwrite.py Mode 1
 pyknxwrite.py Mode 2
 ```
 For instance, make sure the door is closed and switch to the 'Away' mode. Open the entrance door and check that the entrance light is now on. I agree this is not very dissuasive to repulse intruders but this is the proof that everything works!  
-This sample configuration demonstrates only a little subset of Homewacher's capabilities. Refer to the [full reference guide for configuration](https://github.com/2franix/homewatcher/wiki/Configuration-Reference-Guide) to get the most of it.   
+This sample configuration demonstrates only a little subset of Homewacher's capabilities. Refer to the [full reference guide for configuration](https://github.com/2franix/homewatcher/wiki/Configuration-Reference-Guide) to make the most of it.   
 Amongst features that are worth understanding:
 - specifying a delay before a sensor becomes actually activated after a mode has been activated. For instance, it may be useful to wait for a few seconds before watching the garage door in order to be able to open it and drive the car out of it
 - preventing a sensor from being activated if a criterion is not matched. For instance, do not start activation timer for the garage door until the entrance door is closed.
