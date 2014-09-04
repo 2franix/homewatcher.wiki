@@ -3,9 +3,7 @@ This page is a comprehensive documentation of the Xml configuration of Homewatch
 
 The most usual way to proceed is to save the Xml data to a file whose filename is given as an argument of the Homewatcher daemon. Please refer to the [Getting Started page](https://github.com/2franix/homewatcher/wiki/Getting-Started) for details. Advanced user may prefer start a daemon from a Python script. In that case, creating an instance of `homewatcher.configuration.Configuration` programmatically may be suitable as well.
 
-Before reading a configuration example, the user should note that the internal state of a running instance of Homewatcher is divided into two categories:
-- some internal variables that represents the deep guts of the implementation are simple Python variables that hide the complexity of the system to the end-user. Those variables are not visible unless you use Homewatcher from a Python script (what most users would not bother doing, for sure)
-- elements of the state that may be of interest for the user, like whether a sensor is active or not, whether an alert has already been triggered, etc, are stored in Linknx objects. That is why the Homewatcher configuration contains attributes that ends with "objectId": those attributes define the names of the Linknx objects to use. This is up to the end-user to define those objects in its Linknx configuration. Those objects are useful to show the state of the alarm system in a supervisor application (like Knxweb, for instance).
+Before reading a configuration example, the user should note that part of the internal state of a running instance of Homewatcher is stored in Linknx objects. Such objects are referred to with their identifier specified in attributes that ends with "objectId". Few of them are mandatory, most are optional. This is up to the end-user to define those objects in its Linknx configuration to make things work. Those objects reflects the state of the alarm system that may be of interest for the end-user (like whether a sensor is enabled or whether an alert has already been raised, for instance) and may be helpful to link Homewatcher with a supervisor application.
 
 ***
 
@@ -35,8 +33,7 @@ Xml element: `<daemon/>`
 
 Homewatcher is built on top of a [Pyknx communicator ](https://github.com/2franix/pyknx) to interact bidirectionally with Linknx. This section configures how the communicator will run when the Homewatcher daemon is started (see [hwdaemon.py](https://github.com/2franix/homewatcher/wiki/Standalone-Scripts#hwdaemonpy)).
 
-Attributes:  
-- **host**: name or IP address of the interface the Pyknx communicator will bind to. This is very likely to be "localhost".
+reflects the state of the alarm system that may be of interest for the end-user (like whether a sensor is enabled or whether an alert has already been raised, for instance) and may be helpful to link Homewatcher with a supervisor application.s very likely to be "localhost".
 - **port**: port the Pyknx communicator will bind to for incoming requests from Linknx.
 
 This element is optional and defaults to `<daemon host="localhost" port="1029"/>`.
@@ -64,12 +61,12 @@ Children elements:
 Xml element: `<event/>`
 
 Attributes:  
-- type: either *entered* or *left* to execute actions when the mode becomes respectively active and inactive
+- **type**: either *entered* or *left* to execute actions when the mode becomes respectively active and inactive
 
 Children elements:
-- `<action/>`: declaration of the action to execute when event is fired. Action's execution is delegated to Linknx, therefore **the syntax for actions is the same as for [Linknx actions](http://sourceforge.net/p/linknx/wiki/Action%27s_syntax/)**.
+- **`<action/>`**: declaration of the action to execute when event is fired. Action's execution is delegated to Linknx, therefore **the syntax for actions is the same as for [Linknx actions](http://sourceforge.net/p/linknx/wiki/Action%27s_syntax/)**.
 
-# Alert Types Definition
+# Alerts Definition
 Xml element: `<alerts/>`
 
 This section declares the various types of alerts that can be raised by Homewatcher and the actions to execute on each states of those alerts.
@@ -83,4 +80,15 @@ Attributes:
 - **inhibitionObjectId**: the name of the Linknx 1.001 object to use to prevent the alert from being raised, even if a sensor associated to it gets triggered. This is useful to temporarily deactivate an alert.
 
 Children elements:
-- **`<event>`**: declares the actions to be executed when the alert switches to a given status.
+- **`<event>`**: declares the actions to be executed when alert's status changes. Refert to the alert lifecycle flowchart below to determine which event is of interest for you.
+
+![Alert Lifecycle flowchart could not be found.](https://github.com/2franix/homewatcher/wiki/Alert Lifecycle.gif)
+
+### Alert Events
+Xml element: `<event/>`
+
+Attributes:
+- **type**: string of characters that identifies the status change to hook on. It is one of *started*, *sensor joined*, *sensor left*, *activated*, *paused*, *resumed*, *stopped*
+
+Children elements:
+- **`<action/>`**: declaration of the action to execute when event is fired. Action's execution is delegated to Linknx, therefore **the syntax for actions is the same as for [Linknx actions](http://sourceforge.net/p/linknx/wiki/Action%27s_syntax/)**.
