@@ -2,7 +2,7 @@
 <!-- Generate the final documentation file with homewatcher.generatedoc.py -->
 This page is a comprehensive documentation of the Xml configuration of Homewatcher.
 
-![Alert Lifecycle image not found.](Alert Lifecycle.gif)
+![Alert Lifecycle image not found.](https://github.com/2franix/homewatcher/wiki/Alert Lifecycle.gif)
 
 The most usual way to proceed is to save the Xml data to a file whose filename is given as an argument of the Homewatcher daemon. Please refer to the [Getting Started page](https://github.com/2franix/homewatcher/wiki/Getting-Started) for details. Advanced user may prefer start a daemon from a Python script. In that case, creating an instance of `homewatcher.configuration.Configuration` programmatically may be suitable as well.
 
