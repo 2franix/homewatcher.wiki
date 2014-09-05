@@ -120,7 +120,7 @@ Attributes:
 
 - **persistenceObjectId**: this optional attribute plays a role similar to the persistence object for alerts. If defined, the Linknx object referred to by the name in the attribute is set to *on* when the sensor enters its *alert* phase. It is switched back off either manually or when the alert's persistence object is switched off.
 - **triggerValue**: this attribute is meaningful for *boolean* sensors only. It is optional and defaults to "true". If its value is "true" (resp. "false"), the sensor is triggered when the *watchedObject* is "on" (resp. "false).
-- **lowerBound** and **upperBound**: those attributes applies to *float* sensors. At least one of them must be defined. They represent the lower and upper bounds of an acceptable *watched* real value. If the *watched* value is out of these bounds, the sensor is triggered.
+- **lowerBound** and **upperBound**: those attributes apply to *float* sensors. At least one of them must be defined. They represent the lower and upper bounds of an acceptable *watched* real value. If the *watched* value is out of these bounds, the sensor is triggered.
 - **hysteresis**: this attribute is meaningful for *float* sensors only. It represents the "neutral zone" of the sensor around its bounds, once it is triggered. For instance, if the upper bound is 30 and hysteresis is 2, once sensor is triggered, the monitored value must become less than 30-2=28 for the sensor to be released.
 
 Children elements:
@@ -141,5 +141,5 @@ Those elements allow for type-dependent values according to the following syntax
 </activationDelay>
 ```
 This sample declares an activation delay that should last 12 seconds when switching to a mode named "Away", 10 seconds when switching to "Night" and 0 second for all other modes.  
-Both attribute-style and element-style definition can be mixed. In that case, the attribute definition declares the default value and `<value/>` children must all define a targeted **mode**.
+Both attribute-style and element-style definitions can be mixed. In that case, the attribute definition declares the value to apply to all modes and `<value/>` children must all define the **mode** to override.
 ***
