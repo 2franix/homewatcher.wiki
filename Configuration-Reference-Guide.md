@@ -6,6 +6,8 @@ The most usual way to proceed is to save the Xml data to a file whose filename i
 
 Before reading a configuration example, the user should note that part of the internal state of a running instance of Homewatcher is stored in Linknx objects. Such objects are referred to with their identifier specified in attributes that end with "objectId". Few of them are mandatory, most are optional but in both cases, this is up to the end-user to define the appropriate objects in its Linknx configuration to make things work. Those objects reflects the state of the alarm system that may be of interest for the end-user (like whether a sensor is enabled or whether an alert has already been raised, for instance) and may be helpful to link Homewatcher with a supervisor application.
 
+As a general rule, a configuration that is incomplete or inconsistent will be rejected by Homewatcher at startup with a message explaining the problem. That should limit the risk of setting up an unsupported configuration.
+
 ***
 
 # Basic Features
@@ -151,6 +153,7 @@ Attributes:
 Children elements:
 - **`<event/>`**: declares the actions to be executed when alert's status changes. Refer to the alert lifecycle flowchart below to determine which event is of interest for you.
 
+<a name="AlertLifecycleFlowChart"/>
 ![Alert Lifecycle flowchart could not be found.](https://github.com/2franix/homewatcher/wiki/Alert Lifecycle.jpg)
 
 ### Alert Events
@@ -161,3 +164,45 @@ Attributes:
 
 Children elements:
 - **`<action/>`**: declaration of the action to execute when event is fired. Action's execution is delegated to Linknx, therefore **the syntax for actions is the same as for [Linknx actions](http://sourceforge.net/p/linknx/wiki/Action%27s_syntax/)**.
+
+# Sensors Definition
+Xml element: `<sensors/>`
+
+This section declares all sensors of the Homewatcher instance. The concept of sensor is quite virtual and some sensors may even not correspond to real, concrete KNX devices of your installation. For instance, with some additional scripts and binding, it is possible to use a simple video device connected to a motion detection software as a motion detection sensor.
+## Definition of a Sensor
+Xml element: `<sensor/>`
+
+Attributes:
+- **name**: a string of characters that uniquely identifies the sensor.
+- **type**: type of sensor. This value rules the behaviour of the sensor. It is one of *boolean* or *float* and both types are described below. For advanced usage, it is also possible to set this attribute to the name of any other `<sensor isClass="true"/>` declaration. Please refer to the advanced configuration features section for details.
+- **alert**: name of the alert object this sensor is associated with. Each sensor is related to one and only one alert type. When the sensor is triggered, it raises this alert.
+- **enabledObjectId**: identifier of the Linknx object of type 1.001 that is used to store the current *enabled* state of the sensor. When a sensor is enabled, it raises its corresponding alert when triggered. When disabled, it does not raise the alert. Sensors are automatically enabled and disabled according to the mode object currently active. See the `<sensor/>` inner element of a [mode definition](#definition-of-a-mode) for details. Please note that this attribute is mandatory even if you are not interested in getting access to this enabled state with a supervisor, for instance. This limitation may be removed in future versions.
+- **watchedObjectId**: identifier of the Linknx object that provides the sensor with a value to monitor. For a *boolean* sensor, this object must be of type 1.001 (for instance, the one that reflects the current status of a KNX opening sensor in your house). For a **float** sensor, it must contain a real value.
+- **activationDelay**: number of seconds to wait to activate this sensor after a mode that includes it has become active. This attributes defaults to "0". For instance, if the mode is changed with a device inside the protected area, it is advisable to set the activation delay to at least a few seconds, to let you get out of it without firing the alert.
+- **prealertTimeout**: after the sensor has been triggered (if it is enabled), this attribute defines the number of seconds to wait before alert should become *active*. This attribute is optional and defaults to "0". Refer to the [alert lifecycle flow chart](#AlertLifecycleFlowChart) for details. Once a sensor has been triggered and has entered its *prealert* phase, it **will** raise the alert at the end once *prealertTimeout* is reached, unless it is disabled meanwhile (either by switching to another mode that does not include it or by setting the alert's persistence object to *off*). Note that **releasing the sensor's trigger during the prealert does not cancel** the pending alert.
+- **postalertTimeout**: this attribute defines the number of seconds the sensor's *alert* phase lasts. It is optional and defaults to "0". The corresponding alert will stick to its *activated* status as long as at least one of its related sensors is running its *alert* phase. Once all sensors have reached their respective *postalertTimeout*, the alert goes either to the *paused* status if the persistent alert feature is available or directly to the *stopped* status otherwise.
+- **persistenceObjectId**: this optional attribute plays a role similar to the persistence object for alerts. If defined, the Linknx object referred to by the name in the attribute is set to *on* when the sensor enters its *alert* phase. It switched back off either manually or when the alert's persistence object is switched off.
+
+- **triggerValue**: this attribute is meaningful for *boolean* sensors only. It is optional and defaults to "true". If its value is "true" (resp. "false"), the sensor is triggered when the *watchedObject* is "on" (resp. "false).
+
+- **lowerBound** and **upperBound**: those attributes applies to *float* sensors. At least one of them must be defined. They represent the lower and upper bounds of an acceptable *watched* real value. If the *watched* value is out of these bounds, the sensor is triggered.
+- **hysteresis**: this attribute is meaningful for *float* sensors only. It represents the "neutral zone" of the sensor around its bounds, once it is triggered. For instance, if the upper bound is 30 and hysteresis is 2, once sensor is triggered, the monitored value must become less than 30-2=28 for the sensor to be released.
+
+Children elements:
+- `<activationCriterion/>`: optional element that allows to prevent sensor from being enabled until a given criterion is not satisfied. If the criterion is not satisfied, the delay specified with *activationDelay* is not consumed. This delay starts as soon as the criterion is valid and aborts if it gets invalid before the *activationDelay* timeout is reached. By default, a sensor always defines a criterion that is equivalent to `<activationCriterion type="sensor" sensor="{name}" whenTriggered="false"/>` where {name} is replaced with the sensor's name. That means that sensor cannot be enabled if it is triggered at the time it should be activated. That prevents alert from being immediately raised because of sensors that were already triggered when they were disabled. Defining an explicit activation criterion for a sensor disables the default behaviour. That is why the "GarageDoor" sensor in the sample configuration redefines the default criterion.
+
+There are additional recognized children elements that can be used to replace their simplistic attribute equivalent:
+- `<activationDelay/>`
+- `<prealertTimeout/>`
+- `<postalertTimeout/>`
+Those elements allows for type-dependent values according to the following syntax:
+```xml
+<activationDelay>
+	<value>0</value>
+	<value mode="Away">12</value>
+	<value mode="Night">10</value>
+</activationDelay>
+```
+This sample declares an activation delay that should last 12 seconds when switching to a mode named "Away", 10 seconds when switching to "Night" and 0 second for all other modes.  
+Both attribute-style and element-style definition can be mixed. In that case, the attribute definition declares the default value and `<value/>` children must all define a targeted **mode**.
+
