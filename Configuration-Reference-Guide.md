@@ -85,10 +85,10 @@ Let's consider and detail the following configuration sample that covers the mos
 
 ```
 
-# Services Section
+## Services Section
 Xml element: `<services/>`
 
-## Connection with Linknx
+### Connection with Linknx
 Xml element: `<linknx/>`
 
 Declares the connection with the Linknx daemon.
@@ -99,7 +99,7 @@ Attributes:
 
 This element is optional and defaults to `<linknx host="localhost" port="1028"/>`.
 
-## Setup of the underlying Pyknx communicator
+### Setup of the underlying Pyknx communicator
 Xml element: `<daemon/>`
 
 Homewatcher is built on top of a [Pyknx communicator ](https://github.com/2franix/pyknx) to interact bidirectionally with Linknx. This section configures how the communicator will run when the Homewatcher daemon is started (see [hwdaemon.py](https://github.com/2franix/homewatcher/wiki/Standalone-Scripts#hwdaemonpy)).
@@ -109,7 +109,7 @@ reflects the state of the alarm system that may be of interest for the end-user 
 
 This element is optional and defaults to `<daemon host="localhost" port="1029"/>`.
 
-# Alarm Modes Declaration
+## Alarm Modes Declaration
 Xml element: `<modes/>`
 
 The alarm system can run in various modes, to reflect the different uses of your installation. For instance, you may want to define a mode to use when not at home so that your windows and doors can be monitored and another mode when you are at home.
@@ -117,7 +117,7 @@ The alarm system can run in various modes, to reflect the different uses of your
 Attributes:  
 - **objectId**: declares the name of the Linknx object that will store the integer value associated with the active mode.
 
-## Definition of a Mode 
+### Definition of a Mode 
 Xml element: `<mode/>`
 
 Attributes:  
@@ -128,7 +128,7 @@ Children elements:
 - **`<sensor/>`**: define the names of sensors to be active when the mode is active.
 - **`<event/>`**: declares the actions to be executed when mode is switched on or off. See [Mode Events](#mode-events)
 
-### Mode Events
+#### Mode Events
 Xml element: `<event/>`
 
 Attributes:  
@@ -137,12 +137,12 @@ Attributes:
 Children elements:
 - **`<action/>`**: declaration of the action to execute when event is fired. Action's execution is delegated to Linknx, therefore **the syntax for actions is the same as for [Linknx actions](http://sourceforge.net/p/linknx/wiki/Action%27s_syntax/)**.
 
-# Alerts Definition
+## Alerts Definition
 Xml element: `<alerts/>`
 
 This section declares the various types of alerts that can be raised by Homewatcher and the actions to execute on each states of those alerts.
 
-## Definition of an Alert
+### Definition of an Alert
 Xml element: `<alert/>`
 
 Attributes:  
@@ -156,7 +156,7 @@ Children elements:
 <a name="AlertLifecycleFlowChart"/>
 ![Alert Lifecycle flowchart could not be found.](https://github.com/2franix/homewatcher/wiki/Alert Lifecycle.jpg)
 
-### Alert Events
+#### Alert Events
 Xml element: `<event/>`
 
 Attributes:
@@ -165,31 +165,37 @@ Attributes:
 Children elements:
 - **`<action/>`**: declaration of the action to execute when event is fired. Action's execution is delegated to Linknx, therefore **the syntax for actions is the same as for [Linknx actions](http://sourceforge.net/p/linknx/wiki/Action%27s_syntax/)**.
 
-# Sensors Definition
+## Sensors Definition
 Xml element: `<sensors/>`
 
 This section declares all sensors of the Homewatcher instance. The concept of sensor is quite virtual and some sensors may even not correspond to real, concrete KNX devices of your installation. For instance, with some additional scripts and binding, it is possible to use a simple video device connected to a motion detection software as a motion detection sensor.
-## Definition of a Sensor
+### Definition of a Sensor
 Xml element: `<sensor/>`
 
 Attributes:
 - **name**: a string of characters that uniquely identifies the sensor.
 - **type**: type of sensor. This value rules the behaviour of the sensor. It is one of *boolean* or *float* and both types are described below.
 
->For advanced usage, it is also possible to set this attribute to the name of any other `<sensor isClass="true"/>` declaration. Please refer to the advanced configuration features section for details.
+>For advanced usage, it is also possible to set this attribute to the name of any other `<sensor isClass="true"/>` declaration. Please refer to the [advanced configuration features](#advanced-features) section for details.
+
+#### *boolean* sensor
+This type represents a sensor that has a binary state: it is on or off. It is design to work with a Linknx object of type 1.001, though other types that may be interpreted as boolean values **may** work as well. By default, the sensor is assumed to be *triggered* when its underlying Linknx object is set to *on* but this can be tuned by means of the **triggerValue** attribute (see below).
+
+#### *float* sensor
+This type represents a sensor based on a Linknx object that provides a floating point real value (integers work fine as well, of course). This is a kind of probe that gets triggered when the value goes beyond either the upper or lower bound (see the **lowerBound** and **upperBound** attributes below).
 
 - **alert**: name of the alert object this sensor is associated with. Each sensor is related to one and only one alert type. When the sensor is triggered, it raises this alert.
 - **enabledObjectId**: identifier of the Linknx object of type 1.001 that is used to store the current *enabled* state of the sensor. When a sensor is enabled, it raises its corresponding alert when triggered. When disabled, it does not raise the alert. Sensors are automatically enabled and disabled according to the mode object currently active. See the `<sensor/>` inner element of a [mode definition](#definition-of-a-mode) for details. Please note that this attribute is mandatory even if you are not interested in getting access to this enabled state with a supervisor, for instance. This limitation may be removed in future versions.
 - **watchedObjectId**: identifier of the Linknx object that provides the sensor with a value to monitor. For a *boolean* sensor, this object must be of type 1.001 (for instance, the one that reflects the current status of a KNX opening sensor in your house). For a **float** sensor, it must contain a real value.
 - **activationDelay**: number of seconds to wait to activate this sensor after a mode that includes it has become active. This attributes defaults to "0". For instance, if the mode is changed with a device inside the protected area, it is advisable to set the activation delay to at least a few seconds, to let you get out of it without firing the alert.
-- **prealertTimeout**: after the sensor has been triggered (if it is enabled), this attribute defines the number of seconds to wait before alert should become *active*. This attribute is optional and defaults to "0". Refer to the [alert lifecycle flow chart](#AlertLifecycleFlowChart) for details. Once a sensor has been triggered and has entered its *prealert* phase, it **will** raise the alert at the end once *prealertTimeout* is reached, unless it is disabled meanwhile (either by switching to another mode that does not include it or by setting the alert's persistence object to *off*). Note that **releasing the sensor's trigger during the prealert does not cancel** the pending alert.
+- **prealertTimeout**: after the sensor has been triggered (if it is enabled), this attribute defines the number of seconds to wait before alert should become *active*. This attribute is optional and defaults to "0". Refer to the [alert lifecycle flow chart](#AlertLifecycleFlowChart) for details. Once a sensor has been triggered and has entered its *prealert* phase, it **will** raise the alert once *prealertTimeout* is reached, unless it is disabled meanwhile (either by switching to another mode that does not include it or by setting the alert's persistence object to *off*). Note that **releasing the sensor's trigger during the prealert does not cancel** the pending alert.
 - **postalertTimeout**: this attribute defines the number of seconds the sensor's *alert* phase lasts. It is optional and defaults to "0". The corresponding alert will stick to its *activated* status as long as at least one of its related sensors is running its *alert* phase. Once all sensors have reached their respective *postalertTimeout*, the alert goes either to the *paused* status if the persistent alert feature is available or directly to the *stopped* status otherwise.
 
 > There is much to learn about *activationDelay*, *prealertTimeout* and *postalertTimeout* by using their Xml element equivalents. See at the end of this section.
 
 - **persistenceObjectId**: this optional attribute plays a role similar to the persistence object for alerts. If defined, the Linknx object referred to by the name in the attribute is set to *on* when the sensor enters its *alert* phase. It is switched back off either manually or when the alert's persistence object is switched off.
-- **triggerValue**: this attribute is meaningful for *boolean* sensors only. It is optional and defaults to "true". If its value is "true" (resp. "false"), the sensor is triggered when the *watchedObject* is "on" (resp. "false).
-- **lowerBound** and **upperBound**: those attributes applies to *float* sensors. At least one of them must be defined. They represent the lower and upper bounds of an acceptable *watched* real value. If the *watched* value is out of these bounds, the sensor is triggered.
+- **triggerValue**: this attribute is meaningful for *boolean* sensors only. It is optional and defaults to *true*. If its value is *true* (resp. *false*), the sensor is triggered when the *watchedObject* is *on* (resp. *off*).
+- **lowerBound** and **upperBound**: those attributes apply to *float* sensors. At least one of them must be defined. They represent the lower and upper bounds of an acceptable *watched* real value. If the *watched* value is out of these bounds, the sensor is triggered.
 - **hysteresis**: this attribute is meaningful for *float* sensors only. It represents the "neutral zone" of the sensor around its bounds, once it is triggered. For instance, if the upper bound is 30 and hysteresis is 2, once sensor is triggered, the monitored value must become less than 30-2=28 for the sensor to be released.
 
 Children elements:
@@ -210,5 +216,43 @@ Those elements allow for type-dependent values according to the following syntax
 </activationDelay>
 ```
 This sample declares an activation delay that should last 12 seconds when switching to a mode named "Away", 10 seconds when switching to "Night" and 0 second for all other modes.  
-Both attribute-style and element-style definition can be mixed. In that case, the attribute definition declares the default value and `<value/>` children must all define a targeted **mode**.
+Both attribute-style and element-style definitions can be mixed. In that case, the attribute definition declares the value to apply to all modes and `<value/>` children must all define the **mode** to override.
 ***
+
+# Advanced Features
+
+## Sensor Classes
+In a non-trivial configuration, it is very likely that some sensors have very similar definitions. For instance, if all windows and doors are equipped with opening sensor devices, each of them is quite identical to the others in terms of behaviour, thus of definition in the Xml. Duplicating Xml lines may sound acceptable when designing the installation but it will lead to a kind of maintenance hell is you have ten or more sensors that behave the same.
+
+The answer to this problem is *class inheritance*. Software developers would certainly have already understood what it is all about. For normal people, let me explain that with an example. Consider the following configuration sample:
+```xml
+<sensors>
+	<sensor name="EntranceDoor" type="boolean" watchedObjectId="EntranceDoorTrigger" enabledObjectId="EntranceDoorEnabled" alert="Intrusion" activationDelay="60" prealertTimeout="30" postalertTimeout="300"/>
+	<sensor name="GarageDoor" type="boolean" watchedObjectId="GarageDoorTrigger" enabledObjectId="GarageDoorEnabled" alert="Intrusion" activationDelay="10" prealertTimeout="0" postalertTimeout="300">
+		<activationCriterion type="and">
+			<activationCriterion type="sensor" sensor="EntranceDoor" whenTriggered="false"/>
+			<activationCriterion type="sensor" sensor="GarageDoor" whenTriggered="false"/>
+		</activationCriterion>
+	</sensor>
+	<sensor name="GarageTemperatureProbe" alert="Temperature" type="float" activationDelay="0" prealertTimeout="0" postalertTimeout="0" upperBound="45" hysteresis="2"/>
+</sensors>
+
+```
+Note: the sample above does only contain the section dedicated to sensors declaration, since it represents the section for which the concept of sensor classes apply.
+
+In this example, sensors *sensor1* and *sensor2* are very similar. Same type, same delays and their names are built based on the same scheme. How about shortening this mess? Have a look to the sample below:
+```xml
+<sensors>
+	<sensor name="EntranceDoor" type="boolean" watchedObjectId="EntranceDoorTrigger" enabledObjectId="EntranceDoorEnabled" alert="Intrusion" activationDelay="60" prealertTimeout="30" postalertTimeout="300"/>
+	<sensor name="GarageDoor" type="boolean" watchedObjectId="GarageDoorTrigger" enabledObjectId="GarageDoorEnabled" alert="Intrusion" activationDelay="10" prealertTimeout="0" postalertTimeout="300">
+		<activationCriterion type="and">
+			<activationCriterion type="sensor" sensor="EntranceDoor" whenTriggered="false"/>
+			<activationCriterion type="sensor" sensor="GarageDoor" whenTriggered="false"/>
+		</activationCriterion>
+	</sensor>
+	<sensor name="GarageTemperatureProbe" alert="Temperature" type="float" activationDelay="0" prealertTimeout="0" postalertTimeout="0" upperBound="45" hysteresis="2"/>
+</sensors>
+
+```
+This sample is *strictly equivalent* to the previous one once loaded in Homewatcher. Let me explain its meaning:
+-*isClass* attribute: this optional attribute defaults to *false*. When *true*, it declares a sensor can act as a template for the definition of other concrete sensors. Such *class* sensors are not concrete sensors that can be enabled to participate in an alert. As a consequence, such sensors do not have to define all mandatory attributes.
