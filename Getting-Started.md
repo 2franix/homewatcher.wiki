@@ -8,10 +8,10 @@ You also have to install a Python environment, **version 3** or any later versio
 Pip is a package manager for Python. It is the easiest way to install Pyknx and Homewatcher though you can install those two packages by other means. Again, on Linux boxes, it is very likely that either Pip is packaged with Python 3 or as a separate package. I recommend installing those packages if you have no preference.
 
 # Pyknx and Homewatcher packages
-Both Pyknx and Homewatcher are presented as Python packages (i.e a set of modules in a dedicated namespace) that are intended to be deployed within you Python environment. These packages are available on the Python Package Index (PyPI). If you installed Pip in the previous step, you can install Pyknx and Homewatcher with
-`pip install --pre pyknx`
-`pip install --pre homewatcher`
-> Pay attention for a few seconds: Pyknx has been enhanced to fulfill the needs for Homewatcher. Make sure to install the version 2 of Pyknx or Homewatcher will not work. The --pre option is currently required to get the "pre-release" versions of Pyknx v2 and Homewatcher. Both of them are still in beta phase and without the --pre option, Pip would install the version 1 of Pyknx and tell you that no version of Homewatcher can be installed.
+Both Pyknx and Homewatcher are presented as Python packages (i.e a set of modules in a dedicated namespace) that are intended to be deployed within you Python environment. These packages are available on the Python Package Index (PyPI). If you installed Pip in the previous step, you can install Pyknx and Homewatcher with  
+`pip install --pre pyknx`  
+`pip install --pre homewatcher`  
+> Pay attention : Pyknx has been enhanced in version 2 to fulfill the needs for Homewatcher. Make sure to install the version 2 of Pyknx or Homewatcher will not work. The --pre option is currently required to get the "pre-release" versions of Pyknx v2 and Homewatcher. Both of them are still in beta phase and without the --pre option, Pip would install the version 1 of Pyknx and tell you that no version of Homewatcher can be installed.
 
 # First configuration
 ## Linknx
@@ -75,6 +75,8 @@ Again, notice the use of a non-default port for the daemon so that you can run t
 
 Notice how the sensor is linked with an alert and how a mode defines which sensors are to be active.  
 The "Mode" object that we defined in Linknx is used to store the currently active mode. This allows for other application (e.g Knxweb) to get the information. Similarly, the enabled/disabled status of each sensor is stored in a dedicated Linknx object. Again, that allows a supervisor to get and display the information. 
+
+For a more comprehensive documentation about the meaning of this configuration sample, please refer to the [Configuration Reference Guide](Configuration-Reference-Guide) page.
 
 ## Adapt Linknx configuration.
 In order to have Homewatcher receive events from Linknx whenever the objects that are of interest for the alarm system change, the original configuration for Linknx has to be slightly patched. This step is smoothly handled by the hwconf.py utility:
