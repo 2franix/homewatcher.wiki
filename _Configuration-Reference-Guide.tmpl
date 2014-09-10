@@ -153,7 +153,7 @@ Both attribute-style and element-style definitions can be mixed. In that case, t
 # Advanced Features
 
 ## Sensor Classes
-In a non-trivial configuration, it is very likely that some sensors have very similar definitions. For instance, if all windows and doors are equipped with opening sensor devices, each of them is quite identical to the others in terms of behaviour, thus of definition in the Xml. Duplicating Xml lines may sound acceptable when designing the installation but it will lead to a kind of maintenance hell is you have ten or more sensors that behave the same.
+In a non-trivial configuration, it is very likely that some sensors have similar definitions. For instance, if all windows and doors are equipped with opening sensor devices, each of them is quite identical to the others in terms of behaviour, thus of definition in the Xml. Duplicating Xml lines may sound acceptable when designing the installation but it will lead to a kind of maintenance hell is you have ten or more sensors that behave the same.
 
 The answer to this problem is *class inheritance*. Software developers would certainly have already understood what it is all about. For normal people, let me explain that with an example. Consider the following configuration sample:
 ```xml
@@ -167,11 +167,14 @@ In this example, sensors *EntranceDoor*, *GardenDoor* and *GarageDoor* are very 
 ```
 This sample is *strictly equivalent* to the previous one once loaded in Homewatcher. Here are some details:
 - *isClass* attribute: this optional attribute defaults to *false*. When *true*, it declares a sensor that is aimed at being a template for the definition of other concrete sensors. Such *class* sensors are not concrete sensors that can be enabled to participate in an alert. As a consequence, they are not required to define all mandatory attributes.
-- *type=Door*: Entrancedoor (as well as GardenDoor and GarageDoor) is now based on the "Door" sensor class, which is in turn based on the built-in "boolean" class. This implies that EntranceDoor inherits its attributes from its base class "Door", unless it redefine the attributes (which is not the case for EntranceDoor). GarageDoor inherits all attributes from Door except *activationDelay*, *prealertTimeout* and the definition of the *activationCriterion
- which are overriden for this very sensor.
-- GarageDoor does not have to redefine the default postalert timeout since it is inherited from Door. Its declaration is limited to specifying a shorter timeout when in Night mode.
-- *watchedObjectId="{name}Trigger"*: in the value of this attribute, *{name}* is replaced by the value of the attribute *name* of the concrete sensor. For the sensor named "EntranceDoor", this attributes evaluates to "EntranceDoorTrigger" and so on. Any Xml attribute defined on the concrete can be used as a parameter for other attributes, even attributes that do not have a real meaning for Homewatcher. For instance, the sample below is still equivalent to the previous ones:
+- *type=Door*: Entrancedoor (as well as GardenDoor and GarageDoor) is now based on the "Door" sensor class, which is in turn based on the built-in "boolean" class. This implies that EntranceDoor inherits its attributes from its base class "Door", unless it redefines the attributes (which is not the case for EntranceDoor). GarageDoor inherits all attributes from Door except *activationDelay*, *prealertTimeout* and the definition of the *activationCriterion* which are overriden for this very sensor.
+- GarageDoor does not have to redefine the default postalert timeout of 300s since it is inherited from Door. Its declaration is limited to specifying a shorter timeout when in Night mode.
+- *watchedObjectId="{name}Trigger"*: in the value of this attribute, *{name}* is replaced by the value of the attribute *name* of the concrete sensor. For the sensor named "EntranceDoor", this attributes evaluates to "EntranceDoorTrigger" and so on. Any Xml attribute defined on the concrete sensor can be used as a parameter for other attributes, even custom attributes that do not have a real meaning for Homewatcher. For instance, the sample below is still equivalent to the previous ones:
 ```xml
 {{factored sample with location.xml}}
 ```
-Notice the attribute "location" that is not recognized as a configuration keyword by Homewatcher but still can be used as a parameter for other attributes.
+Notice the attribute *location* that is not recognized as a configuration keyword by Homewatcher but that can be used as a parameter for other attributes.
+
+***
+
+If you use the inheritance mechanism, it can be of help to see what the actual configuration understood by Homewatcher looks like. That can help diagnose mistakes in the configuration. To do so, you can use the [pyknxresolve.py](Standalone-Scripts#hwresolvepy) utility script.
