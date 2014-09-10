@@ -228,31 +228,61 @@ The answer to this problem is *class inheritance*. Software developers would cer
 ```xml
 <sensors>
 	<sensor name="EntranceDoor" type="boolean" watchedObjectId="EntranceDoorTrigger" enabledObjectId="EntranceDoorEnabled" alert="Intrusion" activationDelay="60" prealertTimeout="30" postalertTimeout="300"/>
+	<sensor name="GardenDoor" type="boolean" watchedObjectId="GardenDoorTrigger" enabledObjectId="GardenDoorEnabled" alert="Intrusion" activationDelay="60" prealertTimeout="30" postalertTimeout="300"/>
 	<sensor name="GarageDoor" type="boolean" watchedObjectId="GarageDoorTrigger" enabledObjectId="GarageDoorEnabled" alert="Intrusion" activationDelay="10" prealertTimeout="0" postalertTimeout="300">
+		<postalertTimeout>
+			<value>300</value>
+			<value mode="Night">100</value>
+		</postalertTimeout>
 		<activationCriterion type="and">
 			<activationCriterion type="sensor" sensor="EntranceDoor" whenTriggered="false"/>
 			<activationCriterion type="sensor" sensor="GarageDoor" whenTriggered="false"/>
 		</activationCriterion>
 	</sensor>
-	<sensor name="GarageTemperatureProbe" alert="Temperature" type="float" activationDelay="0" prealertTimeout="0" postalertTimeout="0" upperBound="45" hysteresis="2"/>
 </sensors>
 
 ```
 Note: the sample above does only contain the section dedicated to sensors declaration, since it represents the section for which the concept of sensor classes apply.
 
-In this example, sensors *sensor1* and *sensor2* are very similar. Same type, same delays and their names are built based on the same scheme. How about shortening this mess? Have a look to the sample below:
+In this example, sensors *EntranceDoor*, *GardenDoor* and *GarageDoor* are very similar. Same type, same delays and the Linknx object they are bound to have names built on the same scheme. This can be simplified into:
 ```xml
 <sensors>
-	<sensor name="EntranceDoor" type="boolean" watchedObjectId="EntranceDoorTrigger" enabledObjectId="EntranceDoorEnabled" alert="Intrusion" activationDelay="60" prealertTimeout="30" postalertTimeout="300"/>
-	<sensor name="GarageDoor" type="boolean" watchedObjectId="GarageDoorTrigger" enabledObjectId="GarageDoorEnabled" alert="Intrusion" activationDelay="10" prealertTimeout="0" postalertTimeout="300">
+	<sensor isClass="true" name="Door" type="boolean" watchedObjectId="{name}Trigger" enabledObjectId="{name}Enabled" alert="Intrusion" activationDelay="60" prealertTimeout="30" postalertTimeout="300"/>
+	<sensor name="EntranceDoor" type="Door"/>
+	<sensor name="GardenDoor" type="Door"/>
+	<sensor name="GarageDoor" type="Door" activationDelay="10" prealertTimeout="0">
+		<postalertTimeout>
+			<value mode="Night">100</value>
+		</postalertTimeout>
 		<activationCriterion type="and">
 			<activationCriterion type="sensor" sensor="EntranceDoor" whenTriggered="false"/>
 			<activationCriterion type="sensor" sensor="GarageDoor" whenTriggered="false"/>
 		</activationCriterion>
 	</sensor>
-	<sensor name="GarageTemperatureProbe" alert="Temperature" type="float" activationDelay="0" prealertTimeout="0" postalertTimeout="0" upperBound="45" hysteresis="2"/>
 </sensors>
 
 ```
-This sample is *strictly equivalent* to the previous one once loaded in Homewatcher. Let me explain its meaning:
--*isClass* attribute: this optional attribute defaults to *false*. When *true*, it declares a sensor can act as a template for the definition of other concrete sensors. Such *class* sensors are not concrete sensors that can be enabled to participate in an alert. As a consequence, such sensors do not have to define all mandatory attributes.
+This sample is *strictly equivalent* to the previous one once loaded in Homewatcher. Here are some details:
+- *isClass* attribute: this optional attribute defaults to *false*. When *true*, it declares a sensor that is aimed at being a template for the definition of other concrete sensors. Such *class* sensors are not concrete sensors that can be enabled to participate in an alert. As a consequence, they are not required to define all mandatory attributes.
+- *type=Door*: Entrancedoor (as well as GardenDoor and GarageDoor) is now based on the "Door" sensor class, which is in turn based on the built-in "boolean" class. This implies that EntranceDoor inherits its attributes from its base class "Door", unless it redefine the attributes (which is not the case for EntranceDoor). GarageDoor inherits all attributes from Door except *activationDelay*, *prealertTimeout* and the definition of the *activationCriterion
+ which are overriden for this very sensor.
+- GarageDoor does not have to redefine the default postalert timeout since it is inherited from Door. Its declaration is limited to specifying a shorter timeout when in Night mode.
+- *watchedObjectId="{name}Trigger"*: in the value of this attribute, *{name}* is replaced by the value of the attribute *name* of the concrete sensor. For the sensor named "EntranceDoor", this attributes evaluates to "EntranceDoorTrigger" and so on. Any Xml attribute defined on the concrete can be used as a parameter for other attributes, even attributes that do not have a real meaning for Homewatcher. For instance, the sample below is still equivalent to the previous ones:
+```xml
+<sensors>
+	<sensor isClass="true" name="Door" type="boolean" watchedObjectId="{location}DoorTrigger" enabledObjectId="{location}Enabled" alert="Intrusion" activationDelay="60" prealertTimeout="30" postalertTimeout="300"/>
+	<sensor name="EntranceDoor" type="Door" location="Entrance"/>
+	<sensor name="GardenDoor" type="Door" location="Garden"/>
+	<sensor name="GarageDoor" type="Door" location="Garage" activationDelay="10" prealertTimeout="0">
+		<postalertTimeout>
+			<value mode="Night">100</value>
+		</postalertTimeout>
+		<activationCriterion type="and">
+			<activationCriterion type="sensor" sensor="EntranceDoor" whenTriggered="false"/>
+			<activationCriterion type="sensor" sensor="GarageDoor" whenTriggered="false"/>
+		</activationCriterion>
+	</sensor>
+</sensors>
+
+```
+Notice the attribute "location" that is not recognized as a configuration keyword by Homewatcher but still can be used as a parameter for other attributes.
