@@ -3,13 +3,13 @@ The lifecycle of an alert object is ruled by the schematics below:
 
 # Details of alert statuses
 ## Stopped
-This is the "off" state of the alert: no alert is raised, no sensor is in prealert state. This state continues until an enabled sensor gets triggered.
+This is the "off" state of the alert: no alert is raised, no sensor is in prealert state. This state continues until an enabled sensor gets triggered and moves the alert to [Started](#started).
 
 ## Started
 This state corresponds to the initialization of the alert. One or more sensors are triggered and are running their "[prealert]" phase. During this phase, the alert is cancelable by switching to a mode in which the sensor is no more enabled.
 This state ends when:
-- a sensor reaches its prealert timeout. In that case, the alert switches to the [Active](#Active) status.
-- mode is changed to a mode that does not enable any of the sensors currently in "prealert". The new status is then [Stopped](#Stopped).
+- a sensor reaches its prealert timeout. In that case, the alert switches to the [Active](#active) status.
+- mode is changed to a mode that does not enable any of the sensors currently in "prealert". The new status is then [Stopped](#stopped).
 
 ## Active
 This state is the true alert phase. The *activated* event is likely to be the best to implement the actions to do when the alert really takes place (trigger a siren, make lights blink, etc).
@@ -19,8 +19,8 @@ This state ends when one of the following events occur:
 - if the "persistent alert" feature is available, the persistent alert object has been switched off by an external source (from a supervisor, from an external script that interacts with Linknx, from a physical device of the installation...)
 
 The Next state is one of:
-- [Paused](#Paused) if the persistent alert feature is available and the persistent alert object has not been switched off during the [Active](#Active) state.
-- [Stopped](#Stopped) if the persistent alert feature is unavailable or if the persistent alert object has been switched off during Alert.
+- [Paused](#paused) if the persistent alert feature is available and the persistent alert object has not been switched off during the [Active](#Active) state.
+- [Stopped](#stopped) if the persistent alert feature is unavailable or if the persistent alert object has been switched off during Alert.
 
 ## Paused
 This state can only occur if the persistent alert feature is available, i.e if the *persistenceObjectId* attribute of the alert was set to a valid Linknx object. If not set, the alert switches to the Stopped state instead of reaching Paused.
