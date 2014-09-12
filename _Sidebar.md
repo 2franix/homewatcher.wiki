@@ -5,5 +5,7 @@
 
 [Configuration Reference Guide](https://github.com/2franix/homewatcher/wiki/Configuration-Reference-Guide)
 
+[Alert Lifecycle](https://github.com/2franix/homewatcher/wiki/Alert-Lifecycle)
+
 [Standalone Scripts](https://github.com/2franix/homewatcher/wiki/Standalone-Scripts)
 
