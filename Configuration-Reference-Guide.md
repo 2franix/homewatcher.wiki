@@ -174,15 +174,9 @@ Xml element: `<sensor/>`
 
 Attributes:
 - **name**: a string of characters that uniquely identifies the sensor.
-- **type**: type of sensor. This value rules the behaviour of the sensor. It is one of *boolean* or *float* and both types are described below.
+- **type**: type of sensor. This value rules the behaviour of the sensor. It is one of [*boolean*](#details-of-boolean-sensors) or [*float*](#details-of-float-sensors). Both types are described below.
 
 >For advanced usage, it is also possible to set this attribute to the name of any other `<sensor isClass="true"/>` declaration. Please refer to the [advanced configuration features](#advanced-features) section for details.
-
-#### *boolean* sensor
-This type represents a sensor that has a binary state: it is on or off. It is design to work with a Linknx object of type 1.001, though other types that may be interpreted as boolean values **may** work as well. By default, the sensor is assumed to be *triggered* when its underlying Linknx object is set to *on* but this can be tuned by means of the **triggerValue** attribute (see below).
-
-#### *float* sensor
-This type represents a sensor based on a Linknx object that provides a floating point real value (integers work fine as well, of course). This is a kind of probe that gets triggered when the value goes beyond either the upper or lower bound (see the **lowerBound** and **upperBound** attributes below).
 
 - **alert**: name of the alert object this sensor is associated with. Each sensor is related to one and only one alert type. When the sensor is triggered, it raises this alert.
 - **enabledObjectId**: identifier of the Linknx object of type 1.001 that is used to store the current *enabled* state of the sensor. When a sensor is enabled, it raises its corresponding alert when triggered. When disabled, it does not raise the alert. Sensors are automatically enabled and disabled according to the mode object currently active. See the `<sensor/>` inner element of a [mode definition](#definition-of-a-mode) for details. Please note that this attribute is mandatory even if you are not interested in getting access to this enabled state with a supervisor, for instance. This limitation may be removed in future versions.
@@ -200,6 +194,12 @@ This type represents a sensor based on a Linknx object that provides a floating 
 
 Children elements:
 - `<activationCriterion/>`: optional element that allows to prevent sensor from being enabled until a given criterion is not satisfied. If the criterion is not satisfied, the delay specified with *activationDelay* is not consumed. This delay starts as soon as the criterion is valid and aborts if it gets invalid before the *activationDelay* timeout is reached. By default, a sensor always defines a criterion that is equivalent to `<activationCriterion type="sensor" sensor="{name}" whenTriggered="false"/>` where {name} is replaced with the sensor's name. That means that sensor cannot be enabled if it is triggered at the time it should be activated. That prevents alert from being immediately raised because of sensors that were already triggered when they were disabled. Defining an explicit activation criterion for a sensor disables the default behaviour. That is why the "GarageDoor" sensor in the sample configuration redefines the default criterion.
+
+#### Details of *boolean* sensors
+This type represents a sensor that has a binary state: it is on or off. It is design to work with a Linknx object of type 1.001, though other types that may be interpreted as boolean values **may** work as well. By default, the sensor is assumed to be *triggered* when its underlying Linknx object is set to *on* but this can be tuned by means of the **triggerValue** attribute (see below).
+
+#### Details of *float* sensors
+This type represents a sensor based on a Linknx object that provides a floating point real value (integers work fine as well, of course). This is a kind of probe that gets triggered when the value goes beyond either the upper or lower bound (see the **lowerBound** and **upperBound** attributes below).
 
 ***
 There are additional recognized children elements that can be used to replace their simplistic attribute equivalent:
@@ -266,7 +266,7 @@ This sample is *strictly equivalent* to the previous one once loaded in Homewatc
 - *isClass* attribute: this optional attribute defaults to *false*. When *true*, it declares a sensor that is aimed at being a template for the definition of other concrete sensors. Such *class* sensors are not concrete sensors that can be enabled to participate in an alert. As a consequence, they are not required to define all mandatory attributes.
 - *type=Door*: Entrancedoor (as well as GardenDoor and GarageDoor) is now based on the "Door" sensor class, which is in turn based on the built-in "boolean" class. This implies that EntranceDoor inherits its attributes from its base class "Door", unless it redefines the attributes (which is not the case for EntranceDoor). GarageDoor inherits all attributes from Door except *activationDelay*, *prealertTimeout* and the definition of the *activationCriterion* which are overriden for this very sensor.
 - GarageDoor does not have to redefine the default postalert timeout of 300s since it is inherited from Door. Its declaration is limited to specifying a shorter timeout when in Night mode.
-- *watchedObjectId="{name}Trigger"*: in the value of this attribute, *{name}* is replaced by the value of the attribute *name* of the concrete sensor. For the sensor named "EntranceDoor", this attributes evaluates to "EntranceDoorTrigger" and so on. Any Xml attribute defined on the concrete sensor can be used as a parameter for other attributes, even custom attributes that do not have a real meaning for Homewatcher. For instance, the sample below is still equivalent to the previous ones:
+- *watchedObjectId="{name}Trigger"*: in the value of this attribute, *{name}* is replaced with the value of the attribute *name* of the concrete sensor. For the sensor named "EntranceDoor", this attributes evaluates to "EntranceDoorTrigger" and so on. Any Xml attribute defined on the concrete sensor can be used as a parameter for other attributes, even custom attributes that do not have a real meaning for Homewatcher. For instance, the sample below is still equivalent to the previous ones:
 ```xml
 <sensors>
 	<sensor isClass="true" name="Door" type="boolean" watchedObjectId="{location}DoorTrigger" enabledObjectId="{location}Enabled" alert="Intrusion" activationDelay="60" prealertTimeout="30" postalertTimeout="300"/>
