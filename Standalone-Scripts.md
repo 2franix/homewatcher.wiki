@@ -18,7 +18,7 @@ See `hwconf.py --help` to get help about its usage but in common cases, the foll
 Note that hwconf.py can also read and write to standard output if you need to build more complex command lines.
 
 # hwresolve.py
-This script takes an input configuration Xml for Homewatcher and writes its equivalent configuration whose sensors do not make use of the [*class inheritance*](Configuration-Reference-Guide#sensor-classes) feature. Though more verbose, the output configuration is in general more human-readable, especially when tracking mistakes.
+This script takes an input configuration Xml for Homewatcher and writes an equivalent configuration without making use of [*class inheritance*](Configuration-Reference-Guide#sensor-classes) for sensors. Though more verbose, the output configuration is in general more human-readable, especially when tracking mistakes.
 
 Example:
 `hwresolve.py <homewatcher_config_file>`
