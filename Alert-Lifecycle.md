@@ -15,7 +15,7 @@ Note that other sensor may be triggered while the alert is in its started state.
 
 ## Active
 This state is the true alert phase. The *activated* event is likely to be the best to implement the actions to do when the alert really takes place (trigger a siren, make lights blink, etc).
-When the alert gets active, all sensors that were in prealert leave their prealert state immediately to join the alert. In other words, the prealert does no more make sense if the alert is live.
+When the alert gets active, all sensors that were in prealert leave their prealert state immediately to join the alert. In other words, the first sensor that enters alert make all other sensors join the alert.
 
 During this phase, if a sensor is released and triggered again, it resets its postalert timer, keeping the alert active.
 
