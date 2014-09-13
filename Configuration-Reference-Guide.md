@@ -122,17 +122,17 @@ Xml element: `<mode/>`
 
 Attributes:  
 - **name**: a string of characters that uniquely identifies the mode.
-- **value**: an integer value that corresponds that will be stored in the object referred to by `<modes objectId="xxx"/>`.
+- **value**: the integer value to assign to the object referred to by `<modes objectId="xxx"/>` when mode is active.
 
 Children elements:  
-- **`<sensor/>`**: define the names of sensors to be active when the mode is active.
+- **`<sensor/>`**: defines the names of sensors to be active when the mode is active.
 - **`<event/>`**: declares the actions to be executed when mode is switched on or off. See [Mode Events](#mode-events)
 
 #### Mode Events
 Xml element: `<event/>`
 
 Attributes:  
-- **type**: either *entered* or *left* to execute actions when the mode becomes respectively active and inactive
+- **type**: either *entered* or *left* to execute actions when the mode becomes respectively active and inactive.
 
 Children elements:
 - **`<action/>`**: declaration of the action to execute when event is fired. Action's execution is delegated to Linknx, therefore **the syntax for actions is the same as for [Linknx actions](http://sourceforge.net/p/linknx/wiki/Action%27s_syntax/)**.
@@ -140,15 +140,15 @@ Children elements:
 ## Alerts Definition
 Xml element: `<alerts/>`
 
-This section declares the various types of alerts that can be raised by Homewatcher and the actions to execute on each states of those alerts.
+This section declares the various types of alerts that can be raised by Homewatcher and the actions to execute when alerts reach specific states.
 
 ### Definition of an Alert
 Xml element: `<alert/>`
 
 Attributes:  
 - **name**: a string of characters that uniquely identifies the alert.
-- **persistenceObjectId**: the name of the Linknx 1.001 object to use to store the fact that the alert has been active in the past. This object is optional and is used to keep track of alerts even when they have left their 'active' state. This object is put to "on" by Homewatcher when the alert first enters in the "active" state. Then it remains "on" until the object is manually switched off in Linknx. Please note that defining this object is mandatory to benefit from the "resumed" status of the alert. If not defined, when the alert reaches its "paused" state, it goes immediately to the "stopped" one. If not defined and a sensor associated with this alert is triggered in the future, this will be considered a new alert, not the continuation of the previous one.
-- **inhibitionObjectId**: the name of the Linknx 1.001 object to use to prevent the alert from being raised, even if a sensor associated to it gets triggered. This is useful to temporarily deactivate an alert.
+- **persistenceObjectId**: the name of the Linknx 1.001 object to use to store the fact that the alert has been fired in the past. This object is optional and is used to keep track of alerts even when they have left their *active* state. This object is put to "on" by Homewatcher when the alert becomes active for the first time. Then it remains "on" until the object is manually switched off in Linknx. Please note that defining this object is mandatory when one wants to benefit from the *paused* status of the alert. If not defined, when the alert leaves its *active* state, it goes immediately to the *stopped* one. If not defined and a sensor associated with this alert is triggered in the future, this will be considered a new alert, not the continuation of the previous one. Refer to the [alert lifecycle flowchart](Alert-Lifecycle) for details.
+- **inhibitionObjectId**: the name of the Linknx 1.001 object to use to prevent the alert from being raised, even if a sensor associated with it gets triggered. This is useful to temporarily deactivate an alert.
 
 Children elements:
 - **`<event/>`**: declares the actions to be executed when alert's status changes. Refer to the [alert lifecycle flowchart](Alert-Lifecycle) to determine which event is of interest for you.
@@ -160,7 +160,7 @@ Attributes:
 - **type**: string of characters that identifies the status change to hook on. It is one of *started*, *sensor joined*, *sensor left*, *activated*, *paused*, *resumed*, *stopped*
 
 Children elements:
-- **`<action/>`**: declaration of the action to execute when event is fired. Action's execution is delegated to Linknx, therefore **the syntax for actions is the same as for [Linknx actions](http://sourceforge.net/p/linknx/wiki/Action%27s_syntax/)**.
+- **`<action/>`**: declaration of the action to execute when event is fired. Action's execution is delegated to Linknx, that is why **the syntax for actions is the same as for [Linknx actions](http://sourceforge.net/p/linknx/wiki/Action%27s_syntax/)**.
 
 ## Sensors Definition
 Xml element: `<sensors/>`
@@ -193,10 +193,10 @@ Children elements:
 - `<activationCriterion/>`: optional element that allows to prevent sensor from being enabled until a given criterion is not satisfied. If the criterion is not satisfied, the delay specified with *activationDelay* is not consumed. This delay starts as soon as the criterion is valid and aborts if it gets invalid before the *activationDelay* timeout is reached. By default, a sensor always defines a criterion that is equivalent to `<activationCriterion type="sensor" sensor="{name}" whenTriggered="false"/>` where {name} is replaced with the sensor's name. That means that sensor cannot be enabled if it is triggered at the time it should be activated. That prevents alert from being immediately raised because of sensors that were already triggered when they were disabled. Defining an explicit activation criterion for a sensor disables the default behaviour. That is why the "GarageDoor" sensor in the sample configuration redefines the default criterion.
 
 #### Details of *boolean* sensors
-This type represents a sensor that has a binary state: it is on or off. It is design to work with a Linknx object of type 1.001, though other types that may be interpreted as boolean values **may** work as well. By default, the sensor is assumed to be *triggered* when its underlying Linknx object is set to *on* but this can be tuned by means of the **triggerValue** attribute (see below).
+This type represents a sensor that has a binary state: it is on or off. It is design to work with a Linknx object of type 1.001, though other types that may be interpreted as boolean values **may** work as well. By default, the sensor is assumed to be *triggered* when its underlying Linknx object is set to *on* but this can be tuned by means of the **triggerValue** attribute.
 
 #### Details of *float* sensors
-This type represents a sensor based on a Linknx object that provides a floating point real value (integers work fine as well, of course). This is a kind of probe that gets triggered when the value goes beyond either the upper or lower bound (see the **lowerBound** and **upperBound** attributes below).
+This type represents a sensor based on a Linknx object that provides a floating point real value (integers work fine as well, of course). This is a kind of probe that gets triggered when the value goes beyond either the upper or lower bound (see the **lowerBound** and **upperBound** attributes).
 
 ***
 There are additional recognized children elements that can be used to replace their simplistic attribute equivalent:
@@ -219,7 +219,7 @@ Both attribute-style and element-style definitions can be mixed. In that case, t
 # Advanced Features
 
 ## Sensor Classes
-In a non-trivial configuration, it is very likely that some sensors have similar definitions. For instance, if all windows and doors are equipped with opening sensor devices, each of them is quite identical to the others in terms of behaviour, thus of definition in the Xml. Duplicating Xml lines may sound acceptable when designing the installation but it will lead to a kind of maintenance hell is you have ten or more sensors that behave the same.
+In a non-trivial configuration, it is very likely that some sensors have similar definitions. For instance, if all windows and doors are equipped with opening sensor devices, each of them is quite identical to the others in terms of behaviour and so is the definition in the Xml. Duplicating Xml lines may sound acceptable when designing the installation but it will lead to a kind of maintenance hell is you have ten or more sensors that behave the same.
 
 The answer to this problem is *class inheritance*. Software developers would certainly have already understood what it is all about. For normal people, let me explain that with an example. Consider the following configuration sample:
 ```xml
