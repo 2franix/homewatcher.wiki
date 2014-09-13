@@ -112,7 +112,7 @@ This element is optional and defaults to `<daemon host="localhost" port="1029"/>
 ## Alarm Modes Declaration
 Xml element: `<modes/>`
 
-The alarm system can run in various modes, to reflect the different uses of your installation. For instance, you may want to define a mode to use when not at home so that your windows and doors can be monitored and another mode when you are at home.
+The alarm system can run in various modes, to reflect the different ways you use your installation. For instance, you may want to define a mode to use when not at home so that your windows and doors can be monitored and another mode when you are at home.
 
 Attributes:  
 - **objectId**: declares the name of the Linknx object that will store the integer value associated with the active mode.
