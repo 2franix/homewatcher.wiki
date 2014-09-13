@@ -12,7 +12,7 @@ To know what to do, hwconf needs:
 - the original Linknx configuration
 - the Homewatcher configuration
 
-See `hwconf.py --help` to get help about its usage but in common cases, the following will work best:
+See `hwconf.py --help` to get help about its usage but in common cases, the following will work best:  
 `hwconf.py -i <homewatcher_config_file> -o <modified_linknx_config> <input_linknx_config>`
 
 Note that hwconf.py can also read and write to standard output if you need to build more complex command lines.
