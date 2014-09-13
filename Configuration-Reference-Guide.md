@@ -104,10 +104,10 @@ Xml element: `<daemon/>`
 
 Homewatcher is built on top of a [Pyknx communicator ](https://github.com/2franix/pyknx) to interact bidirectionally with Linknx. This section configures how the communicator will run when the Homewatcher daemon is started (see [hwdaemon.py](https://github.com/2franix/homewatcher/wiki/Standalone-Scripts#hwdaemonpy)).
 
-reflects the state of the alarm system that may be of interest for the end-user (like whether a sensor is enabled or whether an alert has already been raised, for instance) and may be helpful to link Homewatcher with a supervisor application.s very likely to be "localhost".
-- **port**: port the Pyknx communicator will bind to for incoming requests from Linknx.
+- **host**: name of the interface the Homewatcher daemon should listen on. It is very likely to be *localhost*.
+- **port**: port the Homewatcher daemon will bind to for incoming requests from Linknx.
 
-This element is optional and defaults to `<daemon host="localhost" port="1029"/>`.
+This element is optional and defaults to `<daemon host="localhost" port="1029"/>` which should suits to almost every configuration.
 
 ## Alarm Modes Declaration
 Xml element: `<modes/>`
