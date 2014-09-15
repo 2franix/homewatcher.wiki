@@ -1,11 +1,11 @@
 <sensors>
-	<sensor isClass="true" name="Door" type="boolean" watchedObjectId="{name}Trigger" enabledObjectId="{name}Enabled" alert="Intrusion" activationDelay="60" prealertTimeout="30" postalertTimeout="300"/>
+	<sensor isClass="true" name="Door" type="boolean" watchedObjectId="{name}Trigger" enabledObjectId="{name}Enabled" alert="Intrusion" activationDelay="60" prealertDuration="30" alertDuration="300"/>
 	<sensor name="EntranceDoor" type="Door"/>
 	<sensor name="GardenDoor" type="Door"/>
-	<sensor name="GarageDoor" type="Door" activationDelay="10" prealertTimeout="0">
-		<postalertTimeout>
+	<sensor name="GarageDoor" type="Door" activationDelay="10" prealertDuration="0">
+		<alertDuration>
 			<value mode="Night">100</value>
-		</postalertTimeout>
+		</alertDuration>
 		<activationCriterion type="and">
 			<activationCriterion type="sensor" sensor="EntranceDoor" whenTriggered="false"/>
 			<activationCriterion type="sensor" sensor="GarageDoor" whenTriggered="false"/>

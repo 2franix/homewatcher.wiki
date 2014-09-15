@@ -1,11 +1,11 @@
 <sensors>
-	<sensor name="EntranceDoor" type="boolean" watchedObjectId="EntranceDoorTrigger" enabledObjectId="EntranceDoorEnabled" alert="Intrusion" activationDelay="60" prealertTimeout="30" postalertTimeout="300"/>
-	<sensor name="GardenDoor" type="boolean" watchedObjectId="GardenDoorTrigger" enabledObjectId="GardenDoorEnabled" alert="Intrusion" activationDelay="60" prealertTimeout="30" postalertTimeout="300"/>
-	<sensor name="GarageDoor" type="boolean" watchedObjectId="GarageDoorTrigger" enabledObjectId="GarageDoorEnabled" alert="Intrusion" activationDelay="10" prealertTimeout="0" postalertTimeout="300">
-		<postalertTimeout>
+	<sensor name="EntranceDoor" type="boolean" watchedObjectId="EntranceDoorTrigger" enabledObjectId="EntranceDoorEnabled" alert="Intrusion" activationDelay="60" prealertDuration="30" alertDuration="300"/>
+	<sensor name="GardenDoor" type="boolean" watchedObjectId="GardenDoorTrigger" enabledObjectId="GardenDoorEnabled" alert="Intrusion" activationDelay="60" prealertDuration="30" alertDuration="300"/>
+	<sensor name="GarageDoor" type="boolean" watchedObjectId="GarageDoorTrigger" enabledObjectId="GarageDoorEnabled" alert="Intrusion" activationDelay="10" prealertDuration="0" alertDuration="300">
+		<alertDuration>
 			<value>300</value>
 			<value mode="Night">100</value>
-		</postalertTimeout>
+		</alertDuration>
 		<activationCriterion type="and">
 			<activationCriterion type="sensor" sensor="EntranceDoor" whenTriggered="false"/>
 			<activationCriterion type="sensor" sensor="GarageDoor" whenTriggered="false"/>
