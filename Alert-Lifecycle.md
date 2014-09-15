@@ -6,7 +6,8 @@ The lifecycle of an alert object is ruled by the schematics below:
 This is the "off" state of the alert: no alert is raised, no sensor is in prealert state. This state continues until an enabled sensor gets triggered and moves the alert to [Started](#started).
 
 ## Started
-This state corresponds to the initialization of the alert. One or more sensors are triggered and are running their "[prealert]" phase. During this phase, the alert is cancelable by switching to a mode in which the sensor is no more enabled.
+This state corresponds to the initialization of the alert. One or more sensors are triggered and are running their prealert phase. During this phase, the alert is cancelable by switching to a mode in which the sensor is no more enabled.
+
 This state ends when:
 - a sensor reaches the end of its prealert phase. In that case, the alert switches to the [Active](#active) status.
 - mode is changed to a mode that does not enable any of the sensors currently in "prealert". The new status is then [Stopped](#stopped).
@@ -20,8 +21,10 @@ When the alert gets active, all sensors that were in prealert leave their preale
 During this phase, if a sensor is released and triggered again, it resets its alert timer, keeping the alert active.
 
 This state ends when one of the following events occur:
-- all sensors have reached the end of their alert phase, should they be released or triggered.
+- **all** sensors have reached the end of their alert phase, should they be released or triggered.
 - if the "persistent alert" feature is available, the persistent alert object has been switched off by an external source (from a supervisor, from an external script that interacts with Linknx, from a physical device of the installation...)
+
+> Keep in mind that the schematics only shows the *sensor joined* and *sensor left* events that respectively trigger the beginning and the end of the Started status. Those events may be repeated if additional sensors join or leave the alert while it is already active. For instance, if an additional sensor gets triggered, a *sensor joined* event is raised to notify that.
 
 The Next state is one of:
 - [Paused](#paused) if the persistent alert feature is available and the persistent alert object has not been switched off during the [Active](#Active) state.
