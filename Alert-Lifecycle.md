@@ -24,15 +24,15 @@ This state ends when one of the following events occur:
 - **all** sensors have reached the end of their alert phase, should they be released or triggered.
 - if the "persistent alert" feature is available, the persistent alert object has been switched off by an external source (from a supervisor, from an external script that interacts with Linknx, from a physical device of the installation...)
 
-> Keep in mind that the schematics only shows the *sensor joined* and *sensor left* events that respectively trigger the beginning and the end of the Started status. Those events may be repeated if additional sensors join or leave the alert while it is already active. For instance, if an additional sensor gets triggered, a *sensor joined* event is raised to notify that.
+> Keep in mind that the schematics only shows the *sensor joined* and *sensor left* events that respectively trigger the beginning and the end of the Started status. Those events may be repeated if additional sensors join or leave the alert while it is already active. For instance, if an additional sensor gets triggered, a *sensor joined* event is raised to notify that. As a consequence, these events are not the right ones to implement actions that are expected to be executed only once per alert activation. Use *activated* and *paused* for that.
 
 The Next state is one of:
 - [Paused](#paused) if the persistent alert feature is available and the persistent alert object has not been switched off during the [Active](#Active) state.
 - [Stopped](#stopped) if the persistent alert feature is unavailable or if the persistent alert object has been switched off during Alert.
 
 ## Paused
-This state can only occur if the persistent alert feature is available, i.e if the *persistenceObjectId* attribute of the alert was set to a valid Linknx object. If not set, the alert switches to the Stopped state instead of reaching Paused.
-This state corresponds to a sleeping state of the alert, meaning that it has been fired, has been active for some time and is now in a standby mode because no sensor has been triggered for a while.
+This state corresponds to a sleeping state of the alert, meaning that it has been fired, has been active for some time and is now in a standby mode because no sensor has been triggered for a while.  
+Note that the persistence alert feature must be available -i.e the *persistenceObjectId* attribute of the alert must be set to a valid Linknx object- for the Paused status to be usable. Otherwise, the alert would jump from Active to Stopped. But in both cases, the *paused* event is raised so that it is a convenient event to hook on if you have to undo some symmetric action you did in the *activated* event.
 
 It ends when:
 - a sensor gets triggered again. In that case, the alert is resumed and becomes active immediately. There is no initialization phase like during the Started status.
