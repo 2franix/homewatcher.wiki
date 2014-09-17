@@ -157,7 +157,7 @@ Children elements:
 Xml element: `<event/>`
 
 Attributes:
-- **type**: string of characters that identifies the status change to hook on. It is one of *started*, *sensor joined*, *sensor left*, *activated*, *paused*, *resumed*, *stopped*
+- **type**: string of characters that identifies the status change to hook on. It is one of *prealert started*, *sensor joined*, *sensor left*, *activated*, *paused*, *resumed*, *stopped*
 
 Children elements:
 - **`<action/>`**: declaration of the action to execute when event is fired. Action's execution is delegated to Linknx, therefore **the syntax for actions is the same as for [Linknx actions](http://sourceforge.net/p/linknx/wiki/Action%27s_syntax/)**.
