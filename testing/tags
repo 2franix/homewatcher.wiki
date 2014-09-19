@@ -1,0 +1,12 @@
+!_TAG_FILE_FORMAT	2	/extended format; --format=1 will not append ;" to lines/
+!_TAG_FILE_SORTED	1	/0=unsorted, 1=sorted, 2=foldcase/
+!_TAG_PROGRAM_AUTHOR	Darren Hiebert	/dhiebert@users.sourceforge.net/
+!_TAG_PROGRAM_NAME	Exuberant Ctags	//
+!_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
+!_TAG_PROGRAM_VERSION	5.9~svn20110310	//
+ConfigurationSamplesTestCase	configurationsamplestests.py	/^class ConfigurationSamplesTestCase(homewatcher.testing.base.TestCaseBase):$/;"	c	inherits:homewatcher.testing.base.TestCaseBase
+GettingStartedTestCase	gettingstartedtests.py	/^class GettingStartedTestCase(homewatcher.testing.base.TestCaseBase):$/;"	c	inherits:homewatcher.testing.base.TestCaseBase
+setUp	configurationsamplestests.py	/^    def setUp(self):$/;"	m	class:ConfigurationSamplesTestCase	access:public
+setUp	gettingstartedtests.py	/^    def setUp(self):$/;"	m	class:GettingStartedTestCase	access:public
+testConfigSamples	configurationsamplestests.py	/^    def testConfigSamples(self):$/;"	m	class:ConfigurationSamplesTestCase	access:public
+testLightWhenOpeningDoor	gettingstartedtests.py	/^    def testLightWhenOpeningDoor(self):$/;"	m	class:GettingStartedTestCase	access:public

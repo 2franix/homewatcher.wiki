@@ -1,0 +1,38 @@
+2014-09-18 15:35:30,964 [DEBUG] [MainThread] [logger.py:59] Logger initialized with fileLogInfo=('test_files/WikiTestCase.testConfigSamples.log', 10) stdoutLogLevel=20 usesDetailedLogging=True.
+2014-09-18 15:35:30,965 [INFO] [MainThread] [base.py:75] *******Start WikiTestCase.testConfigSamples*************
+2014-09-18 15:35:30,965 [INFO] [MainThread] [base.py:287] Set up finished.
+2014-09-18 15:35:30,965 [INFO] [MainThread] [base.py:135] Pause to make sure everything gets ready. (no assertions) (during 0.5 seconds)
+2014-09-18 15:35:31,468 [INFO] [MainThread] [configurationsamplestests.py:52] Checking config in ./../factored sample.xml
+2014-09-18 15:35:31,481 [DEBUG] [MainThread] [configuration.py:591] ModeDependentValue([Value(30.0,None)]) inherits from ModeDependentValue([Value(0,None)])
+2014-09-18 15:35:31,481 [DEBUG] [MainThread] [configuration.py:597] That gives ModeDependentValue([Value(30.0,None)])
+2014-09-18 15:35:31,481 [DEBUG] [MainThread] [configuration.py:591] ModeDependentValue([Value(300.0,None)]) inherits from ModeDependentValue([Value(0,None)])
+2014-09-18 15:35:31,482 [DEBUG] [MainThread] [configuration.py:597] That gives ModeDependentValue([Value(300.0,None)])
+2014-09-18 15:35:31,482 [DEBUG] [MainThread] [configuration.py:591] ModeDependentValue([Value(60.0,None)]) inherits from ModeDependentValue([Value(0,None)])
+2014-09-18 15:35:31,482 [DEBUG] [MainThread] [configuration.py:597] That gives ModeDependentValue([Value(60.0,None)])
+2014-09-18 15:35:31,483 [DEBUG] [MainThread] [configuration.py:591] ModeDependentValue([Value(30.0,None)]) inherits from ModeDependentValue([Value(0,None)])
+2014-09-18 15:35:31,483 [DEBUG] [MainThread] [configuration.py:597] That gives ModeDependentValue([Value(30.0,None)])
+2014-09-18 15:35:31,483 [DEBUG] [MainThread] [configuration.py:591] ModeDependentValue([Value(300.0,None)]) inherits from ModeDependentValue([Value(0,None)])
+2014-09-18 15:35:31,483 [DEBUG] [MainThread] [configuration.py:597] That gives ModeDependentValue([Value(300.0,None)])
+2014-09-18 15:35:31,483 [DEBUG] [MainThread] [configuration.py:591] ModeDependentValue([Value(60.0,None)]) inherits from ModeDependentValue([Value(0,None)])
+2014-09-18 15:35:31,483 [DEBUG] [MainThread] [configuration.py:597] That gives ModeDependentValue([Value(60.0,None)])
+2014-09-18 15:35:31,484 [DEBUG] [MainThread] [configuration.py:591] ModeDependentValue([Value(0.0,None)]) inherits from ModeDependentValue([Value(30.0,None)])
+2014-09-18 15:35:31,484 [DEBUG] [MainThread] [configuration.py:597] That gives ModeDependentValue([Value(0.0,None)])
+2014-09-18 15:35:31,484 [DEBUG] [MainThread] [configuration.py:591] ModeDependentValue([Value(100.0,Night)]) inherits from ModeDependentValue([Value(300.0,None)])
+2014-09-18 15:35:31,484 [DEBUG] [MainThread] [configuration.py:597] That gives ModeDependentValue([Value(100.0,Night), Value(300.0,None)])
+2014-09-18 15:35:31,485 [DEBUG] [MainThread] [configuration.py:591] ModeDependentValue([Value(10.0,None)]) inherits from ModeDependentValue([Value(60.0,None)])
+2014-09-18 15:35:31,485 [DEBUG] [MainThread] [configuration.py:597] That gives ModeDependentValue([Value(10.0,None)])
+2014-09-18 15:35:31,485 [DEBUG] [MainThread] [configuration.py:591] ModeDependentValue([Value(0.0,None)]) inherits from ModeDependentValue([Value(0,None)])
+2014-09-18 15:35:31,485 [DEBUG] [MainThread] [configuration.py:597] That gives ModeDependentValue([Value(0.0,None)])
+2014-09-18 15:35:31,485 [DEBUG] [MainThread] [configuration.py:591] ModeDependentValue([Value(100.0,Night), Value(300.0,None)]) inherits from ModeDependentValue([Value(0,None)])
+2014-09-18 15:35:31,485 [DEBUG] [MainThread] [configuration.py:597] That gives ModeDependentValue([Value(100.0,Night), Value(300.0,None)])
+2014-09-18 15:35:31,486 [DEBUG] [MainThread] [configuration.py:591] ModeDependentValue([Value(10.0,None)]) inherits from ModeDependentValue([Value(0,None)])
+2014-09-18 15:35:31,486 [DEBUG] [MainThread] [configuration.py:597] That gives ModeDependentValue([Value(10.0,None)])
+2014-09-18 15:35:31,486 [INFO] [MainThread] [base.py:106] Tearing down...
+2014-09-18 15:35:31,487 [INFO] [MainThread] [base.py:296] Tearing down...
+2014-09-18 15:35:31,487 [INFO] [MainThread] [base.py:298] Stopping communicator...
+2014-09-18 15:35:31,487 [INFO] [MainThread] [base.py:300] communicator is stopped.
+2014-09-18 15:35:31,487 [INFO] [MainThread] [base.py:302] linknx is stopped.
+2014-09-18 15:35:31,487 [INFO] [MainThread] [base.py:310] *******End of WikiTestCase.testConfigSamples*************
+
+
+

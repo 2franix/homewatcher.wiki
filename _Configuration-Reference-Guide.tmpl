@@ -13,7 +13,7 @@ As a general rule, a configuration that is incomplete or inconsistent will be re
 
 Let's consider and detail the following configuration sample that covers the most commonly used features of Homewatcher.  
 ```xml
-{{basic hw configuration sample.xml}}
+{{Configuration-Reference-Guide.basic.homewatcher.conf.xml}}
 ```
 
 ## Services Section
@@ -154,13 +154,13 @@ In a non-trivial configuration, it is very likely that some sensors have similar
 
 The answer to this problem is *class inheritance*. Software developers would certainly have already understood what it is all about. For normal people, let me explain that with an example. Consider the following configuration sample:
 ```xml
-{{verbose sample.xml}}
+{{Configuration-Reference-Guide.verbose.homewatcher.conf.xml}}
 ```
 Note: the sample above does only contain the section dedicated to sensors declaration, since it represents the section for which the concept of sensor classes apply.
 
 In this example, sensors *EntranceDoor*, *GardenDoor* and *GarageDoor* are very similar. Same type, same delays and the Linknx object they are bound to have names built on the same scheme. This can be simplified into:
 ```xml
-{{factored sample.xml}}
+{{Configuration-Reference-Guide.factored.homewatcher.conf.xml}}
 ```
 This sample is *strictly equivalent* to the previous one once loaded in Homewatcher. Here are some details:
 - *isClass* attribute: this optional attribute defaults to *false*. When *true*, it declares a sensor that is aimed at being a template for the definition of other concrete sensors. Such *class* sensors are not concrete sensors that can be enabled to participate in an alert. As a consequence, they are not required to define all mandatory attributes.
@@ -168,7 +168,7 @@ This sample is *strictly equivalent* to the previous one once loaded in Homewatc
 - GarageDoor does not have to redefine the alert duration of 300s since it is inherited from Door. Its declaration is limited to specifying a shorter timeout when in Night mode.
 - *watchedObjectId="{name}Trigger"*: in the value of this attribute, *{name}* is replaced with the value of the attribute *name* of the concrete sensor. For the sensor named "EntranceDoor", this attributes evaluates to "EntranceDoorTrigger" and so on. Any Xml attribute defined on the concrete sensor can be used as a parameter for other attributes, even custom attributes that do not have a real meaning for Homewatcher. For instance, the sample below is still equivalent to the previous ones:
 ```xml
-{{factored sample with location.xml}}
+{{Configuration-Reference-Guide.factored with location.homewatcher.conf.xml}}
 ```
 Notice the attribute *location* that is not recognized as a configuration keyword by Homewatcher but that can be used as a parameter for other attributes.
 

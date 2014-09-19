@@ -1,0 +1,333 @@
+2014-09-19 14:22:44,957 [DEBUG] [MainThread] [logger.py:59] Logger initialized with fileLogInfo=('test_files/GettingStartedTestCase.testLightWhenOpeningDoor.log', 10) stdoutLogLevel=20 usesDetailedLogging=True.
+2014-09-19 14:22:44,958 [INFO] [MainThread] [base.py:75] *******Start GettingStartedTestCase.testLightWhenOpeningDoor*************
+2014-09-19 14:22:44,961 [INFO] [MainThread] [base.py:276] linknx started with pid 2741
+2014-09-19 14:22:44,964 [INFO] [MainThread] [linknx.py:180] Start connecting to linknx.
+2014-09-19 14:22:44,966 [DEBUG] [MainThread] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:44,967 [INFO] [MainThread] [linknx.py:192] Linknx is not yet ready...  (attempt 1/10)
+2014-09-19 14:22:45,971 [DEBUG] [MainThread] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><read><config></config></read>
+2014-09-19 14:22:45,973 [DEBUG] [MainThread] [linknx.py:49] Linknx answered <?xml version="1.0" encoding="utf-8" ?>
+<read status="success">
+	<config>
+		<objects>
+			<object type="1.001" id="EntranceDoorEnabled" gad="0/0/4" init="off" flags="rt">Value indicating whether the entrance door surveillance is currently on or off</object>
+			<object type="1.001" id="EntranceDoorTrigger" gad="0/0/2" init="request">Entrance door opening sensor</object>
+			<object type="1.001" id="EntranceLight" gad="0/0/1" init="request">Entrance light bulb</object>
+			<object type="5.xxx" id="Mode" gad="0/0/3" init="1" flags="u">Integer value that represents the alarm mode currently active</object>
+		</objects>
+		<rules>
+			<rule id="homewatcherEntranceDoorTrigger" init="false">
+				<condition type="object" id="EntranceDoorTrigger" trigger="true" />
+				<actionlist type="if-true">
+					<action type="ioport-tx" data="onWatchedObjectChanged|objectId=EntranceDoorTrigger$" ioport="homewatcher" />
+				</actionlist>
+			</rule>
+			<rule id="homewatcherMode" init="false">
+				<condition type="object" id="Mode" trigger="true" />
+				<actionlist type="if-true">
+					<action type="ioport-tx" data="onModeObjectChanged|objectId=Mode$" ioport="homewatcher" />
+				</actionlist>
+			</rule>
+		</rules>
+		<services>
+			<smsgateway />
+			<emailserver />
+			<xmlserver type="inet" port="1030" />
+			<knxconnection url="" />
+			<exceptiondays />
+			<ioports>
+				<ioport id="homewatcher" type="tcp" host="127.0.0.1" port="1031" />
+			</ioports>
+		</services>
+		<logging />
+	</config>
+</read>
+
+2014-09-19 14:22:45,976 [DEBUG] [MainThread] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:45,977 [DEBUG] [MainThread] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:45,977 [INFO] [MainThread] [linknx.py:189] Linknx is up and ready, let's start.
+2014-09-19 14:22:45,978 [INFO] [Communicator Listening Thread] [communicator.py:140] Listening on ('localhost', 1031)
+2014-09-19 14:22:46,279 [DEBUG] [MainThread] [communicator.py:224] _loadUserFile: moduleName=linknxuserfile fileExt=.py dirName=/mnt/data/documents.private/cyrille/develop/domotique/src/homewatcher/homewatcher
+2014-09-19 14:22:46,292 [DEBUG] [MainThread] [communicator.py:226] Imported /mnt/data/documents.private/cyrille/develop/domotique/src/homewatcher/homewatcher/linknxuserfile.py
+2014-09-19 14:22:46,292 [INFO] [MainThread] [communicator.py:313] Initializing user script...
+2014-09-19 14:22:46,292 [DEBUG] [MainThread] [communicator.py:348] Calling user callback initializeUserScript with context {'hwconfig': './../Getting-Started.homewatcher.conf.xml'}
+2014-09-19 14:22:46,293 [INFO] [MainThread] [linknxuserfile.py:34] hw config is ./../Getting-Started.homewatcher.conf.xml
+2014-09-19 14:22:46,296 [DEBUG] [MainThread] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><read><objects><object id="Mode"/></objects></read>
+2014-09-19 14:22:46,297 [DEBUG] [MainThread] [linknx.py:49] Linknx answered <?xml version="1.0" encoding="utf-8" ?>
+<read status="success">
+	<objects>
+		<object id="Mode" value="1" />
+	</objects>
+</read>
+
+2014-09-19 14:22:46,298 [DEBUG] [MainThread] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:46,298 [DEBUG] [MainThread] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:46,298 [INFO] [MainThread] [alarm.py:1012] Current alarm mode is now Presence (value=1)
+2014-09-19 14:22:46,299 [DEBUG] [MainThread] [alarm.py:637] Firing event Entered mode {mode}
+2014-09-19 14:22:46,299 [DEBUG] [MainThread] [alarm.py:651] Event Entered mode {mode} is now finished.
+2014-09-19 14:22:46,299 [DEBUG] [MainThread] [sensor.py:275] isEnabled=False for EntranceDoor (No description), activationTimer is None
+2014-09-19 14:22:46,300 [DEBUG] [MainThread] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><read><objects><object id="EntranceDoorEnabled"/></objects></read>
+2014-09-19 14:22:46,301 [DEBUG] [MainThread] [linknx.py:49] Linknx answered <?xml version="1.0" encoding="utf-8" ?>
+<read status="success">
+	<objects>
+		<object id="EntranceDoorEnabled" value="off" />
+	</objects>
+</read>
+
+2014-09-19 14:22:46,302 [DEBUG] [MainThread] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:46,302 [DEBUG] [MainThread] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:46,302 [DEBUG] [MainThread] [alarm.py:365] Status of Alert('Intrusion') is already up-to-date, nothing to change.
+2014-09-19 14:22:46,302 [DEBUG] [MainThread] [communicator.py:351] Callback initializeUserScript returned None
+2014-09-19 14:22:46,302 [INFO] [MainThread] [communicator.py:320] User script initialized.
+2014-09-19 14:22:46,303 [INFO] [MainThread] [base.py:287] Set up finished.
+2014-09-19 14:22:46,303 [INFO] [MainThread] [base.py:135] Pause to make sure everything gets ready. (no assertions) (during 0.5 seconds)
+2014-09-19 14:22:46,806 [DEBUG] [MainThread] [linknx.py:404] Attempting to set value of Mode to 2
+2014-09-19 14:22:46,807 [DEBUG] [MainThread] [linknx.py:408] Value has been converted to 2
+2014-09-19 14:22:46,809 [DEBUG] [MainThread] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><?xml version="1.0" ?><write><object id="Mode" value="2"/></write>
+2014-09-19 14:22:46,812 [DEBUG] [MainThread] [linknx.py:49] Linknx answered <write status='success'/>
+
+2014-09-19 14:22:46,812 [DEBUG] [Communicator Listening Thread] [communicator.py:155] Data received: onModeObjectChanged|objectId=Mode
+2014-09-19 14:22:46,815 [DEBUG] [Communicator Listening Thread] [communicator.py:348] Calling user callback onModeObjectChanged with context {'objectId': 'Mode'}
+2014-09-19 14:22:46,815 [DEBUG] [MainThread] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:46,817 [DEBUG] [MainThread] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:46,818 [DEBUG] [Communicator Listening Thread] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><read><objects><object id="Mode"/></objects></read>
+2014-09-19 14:22:46,819 [INFO] [MainThread] [base.py:135] Waiting for linknx to handle mode change (no assertions) (during 1.5 seconds)
+2014-09-19 14:22:46,821 [DEBUG] [Communicator Listening Thread] [linknx.py:49] Linknx answered <?xml version="1.0" encoding="utf-8" ?>
+<read status="success">
+	<objects>
+		<object id="Mode" value="2" />
+	</objects>
+</read>
+
+2014-09-19 14:22:46,823 [DEBUG] [Communicator Listening Thread] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:46,823 [DEBUG] [Communicator Listening Thread] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:46,824 [DEBUG] [Communicator Listening Thread] [linknxuserfile.py:59] Alarm mode changed to 2
+2014-09-19 14:22:46,825 [DEBUG] [Communicator Listening Thread] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><read><objects><object id="Mode"/></objects></read>
+2014-09-19 14:22:46,826 [DEBUG] [Communicator Listening Thread] [linknx.py:49] Linknx answered <?xml version="1.0" encoding="utf-8" ?>
+<read status="success">
+	<objects>
+		<object id="Mode" value="2" />
+	</objects>
+</read>
+
+2014-09-19 14:22:46,828 [DEBUG] [Communicator Listening Thread] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:46,828 [DEBUG] [Communicator Listening Thread] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:46,829 [DEBUG] [Communicator Listening Thread] [alarm.py:924] onModeValueChanged value=2
+2014-09-19 14:22:46,830 [DEBUG] [Communicator Listening Thread] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><read><objects><object id="Mode"/></objects></read>
+2014-09-19 14:22:46,832 [DEBUG] [Communicator Listening Thread] [linknx.py:49] Linknx answered <?xml version="1.0" encoding="utf-8" ?>
+<read status="success">
+	<objects>
+		<object id="Mode" value="2" />
+	</objects>
+</read>
+
+2014-09-19 14:22:46,833 [DEBUG] [Communicator Listening Thread] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:46,834 [DEBUG] [Communicator Listening Thread] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:46,834 [DEBUG] [Communicator Listening Thread] [alarm.py:637] Firing event Left mode {mode}
+2014-09-19 14:22:46,835 [DEBUG] [Communicator Listening Thread] [alarm.py:651] Event Left mode {mode} is now finished.
+2014-09-19 14:22:46,835 [INFO] [Communicator Listening Thread] [alarm.py:1012] Current alarm mode is now Away (value=2)
+2014-09-19 14:22:46,836 [DEBUG] [Communicator Listening Thread] [alarm.py:637] Firing event Entered mode {mode}
+2014-09-19 14:22:46,837 [DEBUG] [Communicator Listening Thread] [alarm.py:651] Event Entered mode {mode} is now finished.
+2014-09-19 14:22:46,838 [DEBUG] [Communicator Listening Thread] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><read><objects><object id="EntranceDoorEnabled"/></objects></read>
+2014-09-19 14:22:46,839 [DEBUG] [Communicator Listening Thread] [linknx.py:49] Linknx answered <?xml version="1.0" encoding="utf-8" ?>
+<read status="success">
+	<objects>
+		<object id="EntranceDoorEnabled" value="off" />
+	</objects>
+</read>
+
+2014-09-19 14:22:46,841 [DEBUG] [Communicator Listening Thread] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:46,841 [DEBUG] [Communicator Listening Thread] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:46,843 [DEBUG] [Communicator Listening Thread] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><read><objects><object id="EntranceDoorEnabled"/></objects></read>
+2014-09-19 14:22:46,844 [DEBUG] [Communicator Listening Thread] [linknx.py:49] Linknx answered <?xml version="1.0" encoding="utf-8" ?>
+<read status="success">
+	<objects>
+		<object id="EntranceDoorEnabled" value="off" />
+	</objects>
+</read>
+
+2014-09-19 14:22:46,846 [DEBUG] [Communicator Listening Thread] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:46,846 [DEBUG] [Communicator Listening Thread] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:46,847 [DEBUG] [Communicator Listening Thread] [sensor.py:330] getActivationDelay of 0 for EntranceDoor (No description), currentMode=Away (value=2)
+2014-09-19 14:22:46,849 [DEBUG] [Activation timer (id=140670413062776)] [timer.py:46] Starting EntranceDoor (No description) => Activation timer (id=140670413062776) id=140670413062776
+2014-09-19 14:22:46,850 [DEBUG] [Communicator Listening Thread] [alarm.py:365] Status of Alert('Intrusion') is already up-to-date, nothing to change.
+2014-09-19 14:22:46,851 [DEBUG] [Activation timer (id=140670413062776)] [timer.py:100] EntranceDoor (No description) => Activation timer (id=140670413062776) id=140670413062776 started for 0 seconds.
+2014-09-19 14:22:46,852 [DEBUG] [Activation timer (id=140670413062776)] [timer.py:59] Timeout reached for EntranceDoor (No description) => Activation timer (id=140670413062776) id=140670413062776.
+2014-09-19 14:22:46,853 [DEBUG] [Communicator Listening Thread] [communicator.py:351] Callback onModeObjectChanged returned None
+2014-09-19 14:22:46,854 [DEBUG] [Activation timer (id=140670413062776)] [sensor.py:275] isEnabled=True for EntranceDoor (No description), activationTimer is EntranceDoor (No description) => Activation timer (id=140670413062776) id=140670413062776
+2014-09-19 14:22:46,856 [DEBUG] [Activation timer (id=140670413062776)] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><read><objects><object id="EntranceDoorEnabled"/></objects></read>
+2014-09-19 14:22:46,857 [DEBUG] [Activation timer (id=140670413062776)] [linknx.py:49] Linknx answered <?xml version="1.0" encoding="utf-8" ?>
+<read status="success">
+	<objects>
+		<object id="EntranceDoorEnabled" value="off" />
+	</objects>
+</read>
+
+2014-09-19 14:22:46,858 [DEBUG] [Activation timer (id=140670413062776)] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:46,859 [DEBUG] [Activation timer (id=140670413062776)] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:46,859 [DEBUG] [Activation timer (id=140670413062776)] [linknx.py:404] Attempting to set value of EntranceDoorEnabled to True
+2014-09-19 14:22:46,860 [DEBUG] [Activation timer (id=140670413062776)] [linknx.py:408] Value has been converted to on
+2014-09-19 14:22:46,862 [DEBUG] [Activation timer (id=140670413062776)] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><?xml version="1.0" ?><write><object id="EntranceDoorEnabled" value="on"/></write>
+2014-09-19 14:22:46,863 [DEBUG] [Activation timer (id=140670413062776)] [linknx.py:49] Linknx answered <write status='success'/>
+
+2014-09-19 14:22:46,864 [DEBUG] [Activation timer (id=140670413062776)] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:46,865 [DEBUG] [Activation timer (id=140670413062776)] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:46,865 [INFO] [Activation timer (id=140670413062776)] [sensor.py:295] Sensor EntranceDoor is now enabled
+2014-09-19 14:22:46,866 [DEBUG] [Activation timer (id=140670413062776)] [timer.py:72] EntranceDoor (No description) => Activation timer (id=140670413062776) id=140670413062776 is now terminated.
+2014-09-19 14:22:48,326 [INFO] [MainThread] [base.py:135] Waiting for email notification (no assertions) (during 1.0 seconds)
+2014-09-19 14:22:49,331 [DEBUG] [MainThread] [linknx.py:404] Attempting to set value of EntranceDoorTrigger to False
+2014-09-19 14:22:49,331 [DEBUG] [MainThread] [linknx.py:408] Value has been converted to off
+2014-09-19 14:22:49,334 [DEBUG] [MainThread] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><?xml version="1.0" ?><write><object id="EntranceDoorTrigger" value="off"/></write>
+2014-09-19 14:22:49,336 [DEBUG] [Communicator Listening Thread] [communicator.py:155] Data received: onWatchedObjectChanged|objectId=EntranceDoorTrigger
+2014-09-19 14:22:49,336 [DEBUG] [Communicator Listening Thread] [communicator.py:348] Calling user callback onWatchedObjectChanged with context {'objectId': 'EntranceDoorTrigger'}
+2014-09-19 14:22:49,337 [DEBUG] [MainThread] [linknx.py:49] Linknx answered <write status='success'/>
+
+2014-09-19 14:22:49,339 [DEBUG] [MainThread] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:49,340 [DEBUG] [Communicator Listening Thread] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><read><objects><object id="EntranceDoorTrigger"/></objects></read>
+2014-09-19 14:22:49,342 [DEBUG] [MainThread] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:49,343 [DEBUG] [Communicator Listening Thread] [linknx.py:49] Linknx answered <?xml version="1.0" encoding="utf-8" ?>
+<read status="success">
+	<objects>
+		<object id="EntranceDoorTrigger" value="off" />
+	</objects>
+</read>
+
+2014-09-19 14:22:49,346 [DEBUG] [Communicator Listening Thread] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:49,347 [DEBUG] [MainThread] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><read><objects><object id="EntranceLight"/></objects></read>
+2014-09-19 14:22:49,348 [DEBUG] [Communicator Listening Thread] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:49,349 [DEBUG] [Communicator Listening Thread] [communicator.py:351] Callback onWatchedObjectChanged returned None
+2014-09-19 14:22:49,350 [DEBUG] [MainThread] [linknx.py:49] Linknx answered <?xml version="1.0" encoding="utf-8" ?>
+<read status="success">
+	<objects>
+		<object id="EntranceLight" value="off" />
+	</objects>
+</read>
+
+2014-09-19 14:22:49,351 [DEBUG] [MainThread] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:49,352 [DEBUG] [MainThread] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:49,353 [INFO] [MainThread] [base.py:135] Initializing... (no assertions) (during 1.0 seconds)
+2014-09-19 14:22:50,357 [DEBUG] [MainThread] [linknx.py:404] Attempting to set value of EntranceDoorTrigger to True
+2014-09-19 14:22:50,358 [DEBUG] [MainThread] [linknx.py:408] Value has been converted to on
+2014-09-19 14:22:50,360 [DEBUG] [MainThread] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><?xml version="1.0" ?><write><object id="EntranceDoorTrigger" value="on"/></write>
+2014-09-19 14:22:50,362 [DEBUG] [MainThread] [linknx.py:49] Linknx answered <write status='success'/>
+
+2014-09-19 14:22:50,364 [DEBUG] [Communicator Listening Thread] [communicator.py:155] Data received: onWatchedObjectChanged|objectId=EntranceDoorTrigger
+2014-09-19 14:22:50,365 [DEBUG] [Communicator Listening Thread] [communicator.py:348] Calling user callback onWatchedObjectChanged with context {'objectId': 'EntranceDoorTrigger'}
+2014-09-19 14:22:50,366 [DEBUG] [MainThread] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:50,368 [DEBUG] [MainThread] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:50,369 [DEBUG] [Communicator Listening Thread] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><read><objects><object id="EntranceDoorTrigger"/></objects></read>
+2014-09-19 14:22:50,370 [INFO] [MainThread] [base.py:135] Opening door... (no assertions) (during 0.3 seconds)
+2014-09-19 14:22:50,371 [DEBUG] [Communicator Listening Thread] [linknx.py:49] Linknx answered <?xml version="1.0" encoding="utf-8" ?>
+<read status="success">
+	<objects>
+		<object id="EntranceDoorTrigger" value="on" />
+	</objects>
+</read>
+
+2014-09-19 14:22:50,373 [DEBUG] [Communicator Listening Thread] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:50,373 [DEBUG] [Communicator Listening Thread] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:50,374 [INFO] [Communicator Listening Thread] [sensor.py:377] EntranceDoor is triggered.
+2014-09-19 14:22:50,376 [DEBUG] [Communicator Listening Thread] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><read><objects><object id="EntranceDoorEnabled"/></objects></read>
+2014-09-19 14:22:50,377 [DEBUG] [Communicator Listening Thread] [linknx.py:49] Linknx answered <?xml version="1.0" encoding="utf-8" ?>
+<read status="success">
+	<objects>
+		<object id="EntranceDoorEnabled" value="on" />
+	</objects>
+</read>
+
+2014-09-19 14:22:50,378 [DEBUG] [Communicator Listening Thread] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:50,379 [DEBUG] [Communicator Listening Thread] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:50,380 [INFO] [Communicator Listening Thread] [alarm.py:494] Sensor EntranceDoor (No description) joins Alert('Intrusion')
+2014-09-19 14:22:50,380 [DEBUG] [Communicator Listening Thread] [alarm.py:367] Updating status of Alert('Intrusion')
+2014-09-19 14:22:50,381 [DEBUG] [Communicator Listening Thread] [alarm.py:384] New status for Alert('Intrusion') is initializing
+2014-09-19 14:22:50,382 [DEBUG] [Communicator Listening Thread] [alarm.py:397] Updating status for Alert('Intrusion'): joiningSensors=set(), leavingSensors=set()
+2014-09-19 14:22:50,382 [INFO] [Communicator Listening Thread] [alarm.py:352] Firing event prealert started for Alert('Intrusion')
+2014-09-19 14:22:50,383 [DEBUG] [Communicator Listening Thread] [alarm.py:637] Firing event Alert Intrusion: prealert started
+2014-09-19 14:22:50,383 [DEBUG] [Communicator Listening Thread] [alarm.py:651] Event Alert Intrusion: prealert started is now finished.
+2014-09-19 14:22:50,385 [DEBUG] [Prealert timer (id=140670371220728)] [timer.py:46] Starting EntranceDoor (No description) => Prealert timer (id=140670371220728) id=140670371220728
+2014-09-19 14:22:50,386 [DEBUG] [Communicator Listening Thread] [communicator.py:351] Callback onWatchedObjectChanged returned None
+2014-09-19 14:22:50,387 [DEBUG] [Prealert timer (id=140670371220728)] [timer.py:100] EntranceDoor (No description) => Prealert timer (id=140670371220728) id=140670371220728 started for 0 seconds.
+2014-09-19 14:22:50,387 [DEBUG] [Prealert timer (id=140670371220728)] [timer.py:59] Timeout reached for EntranceDoor (No description) => Prealert timer (id=140670371220728) id=140670371220728.
+2014-09-19 14:22:50,388 [DEBUG] [Prealert timer (id=140670371220728)] [alarm.py:367] Updating status of Alert('Intrusion')
+2014-09-19 14:22:50,388 [DEBUG] [Prealert timer (id=140670371220728)] [alarm.py:384] New status for Alert('Intrusion') is active
+2014-09-19 14:22:50,389 [DEBUG] [Prealert timer (id=140670371220728)] [alarm.py:397] Updating status for Alert('Intrusion'): joiningSensors={EntranceDoor (No description)}, leavingSensors=set()
+2014-09-19 14:22:50,389 [INFO] [Prealert timer (id=140670371220728)] [alarm.py:352] Firing event sensor joined for Alert('Intrusion')
+2014-09-19 14:22:50,390 [DEBUG] [Prealert timer (id=140670371220728)] [alarm.py:637] Firing event Alert Intrusion: sensor joined
+2014-09-19 14:22:50,390 [DEBUG] [Prealert timer (id=140670371220728)] [alarm.py:642] Executing actions [Action of type=set-value]
+2014-09-19 14:22:50,392 [DEBUG] [Prealert timer (id=140670371220728)] [linknx.py:169] Action execution has been sent to linknx.
+2014-09-19 14:22:50,393 [DEBUG] [SendMessageThread (id=140670370798392)] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><execute><action id="EntranceLight" type="set-value" value="on"/></execute>
+2014-09-19 14:22:50,394 [DEBUG] [Prealert timer (id=140670371220728)] [alarm.py:651] Event Alert Intrusion: sensor joined is now finished.
+2014-09-19 14:22:50,395 [DEBUG] [SendMessageThread (id=140670370798392)] [linknx.py:49] Linknx answered <execute status='success'/>
+
+2014-09-19 14:22:50,396 [DEBUG] [SendMessageThread (id=140670370798392)] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:50,397 [INFO] [Prealert timer (id=140670371220728)] [alarm.py:352] Firing event activated for Alert('Intrusion')
+2014-09-19 14:22:50,398 [DEBUG] [SendMessageThread (id=140670370798392)] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:50,399 [DEBUG] [Prealert timer (id=140670371220728)] [alarm.py:637] Firing event Alert Intrusion: activated
+2014-09-19 14:22:50,399 [DEBUG] [Prealert timer (id=140670371220728)] [alarm.py:651] Event Alert Intrusion: activated is now finished.
+2014-09-19 14:22:50,400 [DEBUG] [Prealert timer (id=140670371220728)] [timer.py:85] Stopping EntranceDoor (No description) => Prealert timer (id=140670371220728) id=140670371220728.
+2014-09-19 14:22:50,402 [DEBUG] [Prealert timer (id=140670371220728)] [timer.py:67] EntranceDoor (No description) => Prealert timer (id=140670371220728) id=140670371220728 is canceled.
+2014-09-19 14:22:50,402 [DEBUG] [Alert timer (id=140670370798336)] [timer.py:46] Starting EntranceDoor (No description) => Alert timer (id=140670370798336) id=140670370798336
+2014-09-19 14:22:50,403 [DEBUG] [Prealert timer (id=140670371220728)] [timer.py:72] EntranceDoor (No description) => Prealert timer (id=140670371220728) id=140670371220728 is now terminated.
+2014-09-19 14:22:50,404 [DEBUG] [Alert timer (id=140670370798336)] [timer.py:100] EntranceDoor (No description) => Alert timer (id=140670370798336) id=140670370798336 started for 0 seconds.
+2014-09-19 14:22:50,404 [DEBUG] [Alert timer (id=140670370798336)] [timer.py:59] Timeout reached for EntranceDoor (No description) => Alert timer (id=140670370798336) id=140670370798336.
+2014-09-19 14:22:50,405 [DEBUG] [Alert timer (id=140670370798336)] [alarm.py:367] Updating status of Alert('Intrusion')
+2014-09-19 14:22:50,405 [DEBUG] [Alert timer (id=140670370798336)] [alarm.py:384] New status for Alert('Intrusion') is stopped
+2014-09-19 14:22:50,406 [DEBUG] [Alert timer (id=140670370798336)] [alarm.py:397] Updating status for Alert('Intrusion'): joiningSensors=set(), leavingSensors={EntranceDoor (No description)}
+2014-09-19 14:22:50,406 [INFO] [Alert timer (id=140670370798336)] [alarm.py:352] Firing event sensor left for Alert('Intrusion')
+2014-09-19 14:22:50,407 [DEBUG] [Alert timer (id=140670370798336)] [alarm.py:637] Firing event Alert Intrusion: sensor left
+2014-09-19 14:22:50,408 [DEBUG] [Alert timer (id=140670370798336)] [alarm.py:651] Event Alert Intrusion: sensor left is now finished.
+2014-09-19 14:22:50,408 [INFO] [Alert timer (id=140670370798336)] [alarm.py:352] Firing event paused for Alert('Intrusion')
+2014-09-19 14:22:50,409 [DEBUG] [Alert timer (id=140670370798336)] [alarm.py:637] Firing event Alert Intrusion: paused
+2014-09-19 14:22:50,409 [DEBUG] [Alert timer (id=140670370798336)] [alarm.py:651] Event Alert Intrusion: paused is now finished.
+2014-09-19 14:22:50,410 [INFO] [Alert timer (id=140670370798336)] [alarm.py:352] Firing event stopped for Alert('Intrusion')
+2014-09-19 14:22:50,410 [DEBUG] [Alert timer (id=140670370798336)] [alarm.py:637] Firing event Alert Intrusion: stopped
+2014-09-19 14:22:50,411 [DEBUG] [Alert timer (id=140670370798336)] [alarm.py:651] Event Alert Intrusion: stopped is now finished.
+2014-09-19 14:22:50,411 [DEBUG] [Alert timer (id=140670370798336)] [timer.py:72] EntranceDoor (No description) => Alert timer (id=140670370798336) id=140670370798336 is now terminated.
+2014-09-19 14:22:50,673 [DEBUG] [MainThread] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><read><objects><object id="EntranceLight"/></objects></read>
+2014-09-19 14:22:50,674 [DEBUG] [MainThread] [linknx.py:49] Linknx answered <?xml version="1.0" encoding="utf-8" ?>
+<read status="success">
+	<objects>
+		<object id="EntranceLight" value="on" />
+	</objects>
+</read>
+
+2014-09-19 14:22:50,675 [DEBUG] [MainThread] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:50,676 [DEBUG] [MainThread] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:50,677 [INFO] [MainThread] [base.py:106] Tearing down...
+2014-09-19 14:22:50,678 [INFO] [MainThread] [base.py:296] Tearing down...
+2014-09-19 14:22:50,679 [INFO] [MainThread] [base.py:298] Stopping communicator...
+2014-09-19 14:22:50,680 [DEBUG] [MainThread] [communicator.py:348] Calling user callback finalizeUserScript with context {}
+2014-09-19 14:22:50,681 [INFO] [MainThread] [alarm.py:879] Terminating homewatcher daemon...
+2014-09-19 14:22:50,683 [DEBUG] [MainThread] [sensor.py:275] isEnabled=False for EntranceDoor (No description), activationTimer is EntranceDoor (No description) => Activation timer (id=140670413062776) id=140670413062776
+2014-09-19 14:22:50,685 [DEBUG] [MainThread] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><read><objects><object id="EntranceDoorEnabled"/></objects></read>
+2014-09-19 14:22:50,686 [DEBUG] [MainThread] [linknx.py:49] Linknx answered <?xml version="1.0" encoding="utf-8" ?>
+<read status="success">
+	<objects>
+		<object id="EntranceDoorEnabled" value="on" />
+	</objects>
+</read>
+
+2014-09-19 14:22:50,687 [DEBUG] [MainThread] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:50,688 [DEBUG] [MainThread] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:50,689 [DEBUG] [MainThread] [linknx.py:404] Attempting to set value of EntranceDoorEnabled to False
+2014-09-19 14:22:50,690 [DEBUG] [MainThread] [linknx.py:408] Value has been converted to off
+2014-09-19 14:22:50,692 [DEBUG] [MainThread] [linknx.py:46] Message sent to linknx: <?xml version="1.0" encoding="utf-8"?><?xml version="1.0" ?><write><object id="EntranceDoorEnabled" value="off"/></write>
+2014-09-19 14:22:50,693 [DEBUG] [MainThread] [linknx.py:49] Linknx answered <write status='success'/>
+
+2014-09-19 14:22:50,693 [DEBUG] [MainThread] [linknx.py:53] Linknx Answer Status = success
+2014-09-19 14:22:50,694 [DEBUG] [MainThread] [linknx.py:67] Thread is now stopped.
+2014-09-19 14:22:50,694 [DEBUG] [MainThread] [alarm.py:365] Status of Alert('Intrusion') is already up-to-date, nothing to change.
+2014-09-19 14:22:50,694 [INFO] [MainThread] [sensor.py:295] Sensor EntranceDoor is now disabled
+2014-09-19 14:22:50,694 [DEBUG] [MainThread] [communicator.py:351] Callback finalizeUserScript returned None
+2014-09-19 14:22:50,694 [INFO] [MainThread] [communicator.py:330] User script finalized.
+2014-09-19 14:22:50,695 [INFO] [MainThread] [communicator.py:180] Stopping listener thread...
+2014-09-19 14:22:55,489 [DEBUG] [Communicator Listening Thread] [communicator.py:174] Closing socket...
+2014-09-19 14:22:55,489 [INFO] [Communicator Listening Thread] [communicator.py:176] Socket closed. Listening terminated.
+2014-09-19 14:22:55,701 [DEBUG] [MainThread] [communicator.py:348] Calling user callback endUserScript with context {}
+2014-09-19 14:22:55,702 [DEBUG] [MainThread] [communicator.py:351] Callback endUserScript returned None
+2014-09-19 14:22:55,702 [INFO] [MainThread] [communicator.py:343] User script ended.
+2014-09-19 14:22:55,703 [INFO] [MainThread] [base.py:300] communicator is stopped.
+2014-09-19 14:22:55,704 [INFO] [MainThread] [base.py:302] linknx is stopped.
+2014-09-19 14:22:55,704 [INFO] [MainThread] [base.py:310] *******End of GettingStartedTestCase.testLightWhenOpeningDoor*************
+
+
+

@@ -25,7 +25,7 @@
 			</event>
 		</mode>
 		<mode name="Night" value="3">
-			<sensor>EntranceDoorOpening</sensor>
+			<sensor>EntranceDoor</sensor>
 			<sensor>GarageTemperatureProbe</sensor>
 			<event type="entered">
 				<action type="send-email" to="notify@bar.com"/>
@@ -63,6 +63,6 @@
 				<activationCriterion type="sensor" sensor="GarageDoor" whenTriggered="false"/>
 			</activationCriterion>
 		</sensor>
-		<sensor name="GarageTemperatureProbe" alert="Temperature" type="float" activationDelay="0" prealertDuration="0" alertDuration="0" upperBound="45" hysteresis="2"/>
+		<sensor name="GarageTemperatureProbe" alert="Temperature" type="float" watchedObjectId="GarageTemperatureValue" enabledObjectId="GarageTemperatureProbeEnabled" activationDelay="0" prealertDuration="0" alertDuration="0" upperBound="45" hysteresis="2"/>
 	</sensors>
 </config>

@@ -41,7 +41,7 @@ Let's consider and detail the following configuration sample that covers the mos
 			</event>
 		</mode>
 		<mode name="Night" value="3">
-			<sensor>EntranceDoorOpening</sensor>
+			<sensor>EntranceDoor</sensor>
 			<sensor>GarageTemperatureProbe</sensor>
 			<event type="entered">
 				<action type="send-email" to="notify@bar.com"/>
@@ -79,7 +79,7 @@ Let's consider and detail the following configuration sample that covers the mos
 				<activationCriterion type="sensor" sensor="GarageDoor" whenTriggered="false"/>
 			</activationCriterion>
 		</sensor>
-		<sensor name="GarageTemperatureProbe" alert="Temperature" type="float" activationDelay="0" prealertDuration="0" alertDuration="0" upperBound="45" hysteresis="2"/>
+		<sensor name="GarageTemperatureProbe" alert="Temperature" type="float" watchedObjectId="GarageTemperatureValue" enabledObjectId="GarageTemperatureProbeEnabled" activationDelay="0" prealertDuration="0" alertDuration="0" upperBound="45" hysteresis="2"/>
 	</sensors>
 </config>
 
@@ -223,40 +223,44 @@ In a non-trivial configuration, it is very likely that some sensors have similar
 
 The answer to this problem is *class inheritance*. Software developers would certainly have already understood what it is all about. For normal people, let me explain that with an example. Consider the following configuration sample:
 ```xml
-<sensors>
-	<sensor name="EntranceDoor" type="boolean" watchedObjectId="EntranceDoorTrigger" enabledObjectId="EntranceDoorEnabled" alert="Intrusion" activationDelay="60" prealertDuration="30" alertDuration="300"/>
-	<sensor name="GardenDoor" type="boolean" watchedObjectId="GardenDoorTrigger" enabledObjectId="GardenDoorEnabled" alert="Intrusion" activationDelay="60" prealertDuration="30" alertDuration="300"/>
-	<sensor name="GarageDoor" type="boolean" watchedObjectId="GarageDoorTrigger" enabledObjectId="GarageDoorEnabled" alert="Intrusion" activationDelay="10" prealertDuration="0" alertDuration="300">
-		<alertDuration>
-			<value>300</value>
-			<value mode="Night">100</value>
-		</alertDuration>
-		<activationCriterion type="and">
-			<activationCriterion type="sensor" sensor="EntranceDoor" whenTriggered="false"/>
-			<activationCriterion type="sensor" sensor="GarageDoor" whenTriggered="false"/>
-		</activationCriterion>
-	</sensor>
-</sensors>
+<config>
+	<sensors>
+		<sensor name="EntranceDoor" type="boolean" watchedObjectId="EntranceDoorTrigger" enabledObjectId="EntranceDoorEnabled" alert="Intrusion" activationDelay="60" prealertDuration="30" alertDuration="300"/>
+		<sensor name="GardenDoor" type="boolean" watchedObjectId="GardenDoorTrigger" enabledObjectId="GardenDoorEnabled" alert="Intrusion" activationDelay="60" prealertDuration="30" alertDuration="300"/>
+		<sensor name="GarageDoor" type="boolean" watchedObjectId="GarageDoorTrigger" enabledObjectId="GarageDoorEnabled" alert="Intrusion" activationDelay="10" prealertDuration="0">
+			<alertDuration>
+				<value>300</value>
+				<value mode="Night">100</value>
+			</alertDuration>
+			<activationCriterion type="and">
+				<activationCriterion type="sensor" sensor="EntranceDoor" whenTriggered="false"/>
+				<activationCriterion type="sensor" sensor="GarageDoor" whenTriggered="false"/>
+			</activationCriterion>
+		</sensor>
+	</sensors>
+</config>
 
 ```
 Note: the sample above does only contain the section dedicated to sensors declaration, since it represents the section for which the concept of sensor classes apply.
 
 In this example, sensors *EntranceDoor*, *GardenDoor* and *GarageDoor* are very similar. Same type, same delays and the Linknx object they are bound to have names built on the same scheme. This can be simplified into:
 ```xml
-<sensors>
-	<sensor isClass="true" name="Door" type="boolean" watchedObjectId="{name}Trigger" enabledObjectId="{name}Enabled" alert="Intrusion" activationDelay="60" prealertDuration="30" alertDuration="300"/>
-	<sensor name="EntranceDoor" type="Door"/>
-	<sensor name="GardenDoor" type="Door"/>
-	<sensor name="GarageDoor" type="Door" activationDelay="10" prealertDuration="0">
-		<alertDuration>
-			<value mode="Night">100</value>
-		</alertDuration>
-		<activationCriterion type="and">
-			<activationCriterion type="sensor" sensor="EntranceDoor" whenTriggered="false"/>
-			<activationCriterion type="sensor" sensor="GarageDoor" whenTriggered="false"/>
-		</activationCriterion>
-	</sensor>
-</sensors>
+<config>
+	<sensors>
+		<sensor isClass="true" name="Door" type="boolean" watchedObjectId="{name}Trigger" enabledObjectId="{name}Enabled" alert="Intrusion" activationDelay="60" prealertDuration="30" alertDuration="300"/>
+		<sensor name="EntranceDoor" type="Door"/>
+		<sensor name="GardenDoor" type="Door"/>
+		<sensor name="GarageDoor" type="Door" activationDelay="10" prealertDuration="0">
+			<alertDuration>
+				<value mode="Night">100</value>
+			</alertDuration>
+			<activationCriterion type="and">
+				<activationCriterion type="sensor" sensor="EntranceDoor" whenTriggered="false"/>
+				<activationCriterion type="sensor" sensor="GarageDoor" whenTriggered="false"/>
+			</activationCriterion>
+		</sensor>
+	</sensors>
+</config>
 
 ```
 This sample is *strictly equivalent* to the previous one once loaded in Homewatcher. Here are some details:
@@ -265,20 +269,22 @@ This sample is *strictly equivalent* to the previous one once loaded in Homewatc
 - GarageDoor does not have to redefine the alert duration of 300s since it is inherited from Door. Its declaration is limited to specifying a shorter timeout when in Night mode.
 - *watchedObjectId="{name}Trigger"*: in the value of this attribute, *{name}* is replaced with the value of the attribute *name* of the concrete sensor. For the sensor named "EntranceDoor", this attributes evaluates to "EntranceDoorTrigger" and so on. Any Xml attribute defined on the concrete sensor can be used as a parameter for other attributes, even custom attributes that do not have a real meaning for Homewatcher. For instance, the sample below is still equivalent to the previous ones:
 ```xml
-<sensors>
-	<sensor isClass="true" name="Door" type="boolean" watchedObjectId="{location}DoorTrigger" enabledObjectId="{location}Enabled" alert="Intrusion" activationDelay="60" prealertDuration="30" alertDuration="300"/>
-	<sensor name="EntranceDoor" type="Door" location="Entrance"/>
-	<sensor name="GardenDoor" type="Door" location="Garden"/>
-	<sensor name="GarageDoor" type="Door" location="Garage" activationDelay="10" prealertDuration="0">
-		<alertDuration>
-			<value mode="Night">100</value>
-		</alertDuration>
-		<activationCriterion type="and">
-			<activationCriterion type="sensor" sensor="EntranceDoor" whenTriggered="false"/>
-			<activationCriterion type="sensor" sensor="GarageDoor" whenTriggered="false"/>
-		</activationCriterion>
-	</sensor>
-</sensors>
+<config>
+	<sensors>
+		<sensor isClass="true" name="Door" type="boolean" watchedObjectId="{location}DoorTrigger" enabledObjectId="{location}Enabled" alert="Intrusion" activationDelay="60" prealertDuration="30" alertDuration="300"/>
+		<sensor name="EntranceDoor" type="Door" location="Entrance"/>
+		<sensor name="GardenDoor" type="Door" location="Garden"/>
+		<sensor name="GarageDoor" type="Door" location="Garage" activationDelay="10" prealertDuration="0">
+			<alertDuration>
+				<value mode="Night">100</value>
+			</alertDuration>
+			<activationCriterion type="and">
+				<activationCriterion type="sensor" sensor="EntranceDoor" whenTriggered="false"/>
+				<activationCriterion type="sensor" sensor="GarageDoor" whenTriggered="false"/>
+			</activationCriterion>
+		</sensor>
+	</sensors>
+</config>
 
 ```
 Notice the attribute *location* that is not recognized as a configuration keyword by Homewatcher but that can be used as a parameter for other attributes.

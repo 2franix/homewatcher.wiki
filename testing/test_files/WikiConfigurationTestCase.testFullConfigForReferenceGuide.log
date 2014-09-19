@@ -1,0 +1,13 @@
+2014-09-18 14:07:51,790 [DEBUG] [MainThread] [logger.py:59] Logger initialized with fileLogInfo=('test_files/WikiConfigurationTestCase.testFullConfigForReferenceGuide.log', 10) stdoutLogLevel=20 usesDetailedLogging=True.
+2014-09-18 14:07:51,790 [INFO] [MainThread] [base.py:75] *******Start WikiConfigurationTestCase.testFullConfigForReferenceGuide*************
+2014-09-18 14:07:51,790 [INFO] [MainThread] [base.py:282] Set up finished.
+2014-09-18 14:07:51,790 [INFO] [MainThread] [base.py:130] Pause to make sure everything gets ready. (no assertions) (during 0.5 seconds)
+2014-09-18 14:07:52,300 [INFO] [MainThread] [base.py:106] Tearing down...
+2014-09-18 14:07:52,301 [INFO] [MainThread] [base.py:291] Tearing down...
+2014-09-18 14:07:52,302 [INFO] [MainThread] [base.py:293] Stopping communicator...
+2014-09-18 14:07:52,302 [INFO] [MainThread] [base.py:295] communicator is stopped.
+2014-09-18 14:07:52,303 [INFO] [MainThread] [base.py:297] linknx is stopped.
+2014-09-18 14:07:52,304 [INFO] [MainThread] [base.py:305] *******End of WikiConfigurationTestCase.testFullConfigForReferenceGuide*************
+
+
+
