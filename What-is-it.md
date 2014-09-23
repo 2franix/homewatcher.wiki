@@ -16,3 +16,6 @@ First, please note that you do not **have** to understand how it works if you do
 Homewatcher relies on [Pyknx](https://github.com/2franix/pyknx) which is a Python binding for Linknx. Pyknx allows for execution of Python code whenever an object's value changes. Please refer to Pyknx documentation to better understand how it interacts with Linknx.
 
 Homewatcher is nothing but a set of Python functions embedded in a Pyknxcommunicator instance. The communicator is configured to have those functions called when Linknx objects related to your sensors change.
+
+## Licensing
+Homewatcher is free software and is distributed under the terms of the i[GNU Public License version 3](http://www.gnu.org/licenses/). It is provided for convenience and in the sincere hope that it will be useful. But using Homewatcher does not imply any warranty from me. As the developer of the application, I shall not be responsible of any damage or inconvenience due to the use of it.

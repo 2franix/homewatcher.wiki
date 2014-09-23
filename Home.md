@@ -1,11 +1,8 @@
 Welcome to the Wiki pages of Homewatcher, a Python alarm system for Linknx.
 
-# Warning
-As of September 2014, Homewatcher and its documentation pages are still in beta phase despite:
-- the development is now very close to completion. Check out the [issues](https://github.com/2franix/homewatcher/issues) to watch the ongoing effort to come to an acceptable release.
-- all features have been thoroughly tested with acceptance tests as they were implemented.
-
-I am the first user of this application for my own alarm system. And I do not want the siren to wake me up during the night because of a bug. Not even once. Quality matters and I care about it. Should you get stuck with unclear documentation with an unexpected behaviour, feel free to contact me so that I can help you.
+# Warning 
+As of today, Homewatcher is still considered beta software even if all functionalities are constantly tested against acceptance tests. I am quite confident that the overall quality is good enough to make it a usable product but until there is enough feedback from end user, please keep in mind that things may go wrong.  
+In case of trouble with documentation, installation or configuration, feel free to get in touch with me so that I can help you. I develop Homewatcher on my -rare but dense- spare time and I will do my best to handle any request in reasonable time.
 
 # Table of Contents
 [What is it?](https://github.com/2franix/homewatcher/wiki/What-is-it)

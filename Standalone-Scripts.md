@@ -26,3 +26,6 @@ Example:
 # hwdaemon.py
 This script represents the Homewatcher daemon executable. It reads its configuration from the Xml file passed as argument and listens to messages from Linknx that notify object changes.
 
+# hwversion.py
+This script output the version of the Homewatcher package.
+
