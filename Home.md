@@ -14,3 +14,5 @@ In case of trouble with documentation, installation or configuration, feel free 
 [Configuration Reference Guide](https://github.com/2franix/homewatcher/wiki/Configuration-Reference-Guide)
 
 [Standalone Scripts](https://github.com/2franix/homewatcher/wiki/Standalone-Scripts)
+
+[Changelog](https://github.com/2franix/homewatcher/wiki/Changelog)

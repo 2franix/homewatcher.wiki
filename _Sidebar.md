@@ -10,3 +10,4 @@
 
 [Standalone Scripts](https://github.com/2franix/homewatcher/wiki/Standalone-Scripts)
 
+[Changelog](https://github.com/2franix/homewatcher/wiki/Changelog)
