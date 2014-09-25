@@ -61,5 +61,9 @@ class GettingStartedTestCase(homewatcher.testing.base.TestCaseBase):
         self.waitDuring(0.3, 'Opening door...')
         self.assertTrue(entranceLight.value)
 
+    def testLinknxHostName(self):
+        """ Was a bug: linknx address specified in homewatcher's config is not used when testing. We have to test it explicitly. """
+        self.assertEqual(self.linknx.address, self.alarmDaemon.configuration.servicesRepository.linknx.address)
+
 if __name__ == '__main__':
     unittest.main()

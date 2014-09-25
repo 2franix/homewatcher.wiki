@@ -8,9 +8,9 @@ You also have to install a Python environment, **version 3** or any later versio
 Pip is a package manager for Python. It is the easiest way to install Pyknx and Homewatcher though you can install those two packages by other means. Again, on Linux boxes, it is very likely that either Pip is packaged with Python 3 or as a separate package. I recommend installing those packages if you have no preference.
 
 # Pyknx and Homewatcher packages
-Both Pyknx and Homewatcher are presented as Python packages (i.e a set of modules in a dedicated namespace) that are intended to be deployed within you Python environment. These packages are available on the Python Package Index (PyPI). If you installed Pip in the previous step, you can install Pyknx and Homewatcher with  
-`pip install --pre pyknx`  
-`pip install --pre homewatcher`  
+Both Pyknx and Homewatcher are presented as Python packages (i.e a set of modules in a dedicated namespace) that are intended to be deployed within you Python environment. These packages are available on the Python Package Index (PyPI). For instance, if you installed Pip in the previous step on a Debian box, you can install Pyknx and Homewatcher with  
+`pip3 install --pre pyknx`  
+`pip3 install --pre homewatcher`  
 > Pay attention : Pyknx has been enhanced in version 2 to fulfill the needs for Homewatcher. Make sure to install the version 2 of Pyknx or Homewatcher will not work. The --pre option is currently required to get the "pre-release" versions of Pyknx v2 and Homewatcher. Both of them are still in beta phase and without the --pre option, Pip would install the version 1 of Pyknx and tell you that no version of Homewatcher can be installed.
 
 # First configuration
@@ -49,7 +49,7 @@ For a more comprehensive documentation about the meaning of this configuration s
 In order to have Homewatcher receive events from Linknx whenever the objects that are of interest for the alarm system change, the original configuration for Linknx has to be slightly patched. This step is smoothly handled by the hwconf.py utility:
 
 ```
-hwconf.py -i Homewatcher.conf.xml -o linknx.conf.patched.xml linknx.conf.xml
+hwconf.py -i homewatcher.conf.xml -o linknx.conf.patched.xml linknx.conf.xml
 ```
 
 This command reads the original configuration for both Linknx and Homewatcher and outputs to the file linknx.conf.patched.xml the configuration to load in Linknx to be able to run Homewatcher.
@@ -66,12 +66,22 @@ You can append a trailing '&' to this command if you want to detach the process 
 That's all! Now, experiment the modes "Presence" and "Away" by switching the "Mode" object. There are numerous ways to change the value of an object but since you have Pyknx, the simplest one is to run:
 ```
 # Set the alarm mode to 'Presence'
-pyknxwrite.py Mode 1
+pyknxwrite.py -p 1030 Mode 1
 
 # Set the alarm mode to 'Away'
-pyknxwrite.py Mode 2
+pyknxwrite.py -p 1030 Mode 2
 ```
-For instance, make sure the door is closed and switch to the 'Away' mode. Open the entrance door and check that the entrance light is now on. I agree this is not very dissuasive to repulse intruders but this is the proof that everything works!  
+For instance, make sure the door is closed and switch to the 'Away' mode. Open the entrance door:
+```
+pyknxwrite.py -p 1030 EntranceDoorTrigger on
+```
+ 
+and check that the entrance light is now on:
+```
+pyknxread.py -p 1030 EntranceLight
+```
+
+I agree this is not very dissuasive to repulse intruders but this is the proof that everything works!  
 This sample configuration demonstrates only a little subset of Homewacher's capabilities. Refer to the [full reference guide for configuration](https://github.com/2franix/homewatcher/wiki/Configuration-Reference-Guide) to make the most of it.   
 Amongst features that are worth understanding:
 - specifying a delay before a sensor becomes actually activated after a mode has been activated. For instance, it may be useful to wait for a few seconds before watching the garage door in order to be able to open it and drive the car out of it
