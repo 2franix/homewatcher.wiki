@@ -99,8 +99,6 @@ Everything is ready. You can now start Linknx with the configuration file linknx
 hwdaemon.py homewatcher.conf.xml
 ```
 
-You can append a trailing '&' to this command if you want to detach the process and make it run as a background service. I suggest you do not do that for now as Homewatcher will output messages to the console which may be of help in case something goes wrong.
-
 That's all! Now, experiment the modes "Presence" and "Away" by switching the "Mode" object. There are numerous ways to change the value of an object but since you have Pyknx, the simplest one is to run:
 ```
 # Set the alarm mode to 'Presence'
