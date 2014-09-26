@@ -1,9 +1,10 @@
 <!-- Generate the final documentation file with homewatcher.generatedoc.py -->
 This page is a comprehensive documentation of the Xml configuration of Homewatcher.
 
-The most usual way to proceed is to save the Xml data to a file whose filename is given as an argument of the Homewatcher daemon. Please refer to the [Getting Started page](https://github.com/2franix/homewatcher/wiki/Getting-Started) for details. Advanced user may prefer start a daemon from a Python script. In that case, creating an instance of `homewatcher.configuration.Configuration` programmatically may be suitable as well.
+The most usual way to proceed is to save the Xml data to a file whose name is given as an argument of the Homewatcher daemon. Please refer to the [Getting Started page](https://github.com/2franix/homewatcher/wiki/Getting-Started) for details. Advanced user may prefer to start a daemon from a Python script. In that case, creating an instance of `homewatcher.configuration.Configuration` programmatically may be suitable as well.
 
 Before reading a configuration example, the user should note that part of the internal state of a running instance of Homewatcher is stored in Linknx objects. Such objects are referred to with their identifier specified in attributes that end with "objectId". Few of them are mandatory, most are optional but in both cases, this is up to the end-user to define the appropriate objects in its Linknx configuration to make things work. Those objects reflects the state of the alarm system that may be of interest for the end-user (like whether a sensor is enabled or whether an alert has already been raised, for instance) and may be helpful to link Homewatcher with a supervisor application.
+> In a future release, some bindings with Linknx objects may become optional without losing the associated functionality. For instance, if knowing if a sensor is enabled or not is not of interest for you, you may want to get rid of the *enabledObjectId* attribute in your configuration. As of version 1, this attribute is mandatory. See [issue #14](https://github.com/2franix/homewatcher/issues/14) for details.
 
 As a general rule, a configuration that is incomplete or inconsistent will be rejected by Homewatcher at startup with a message explaining the problem. That should limit the risk of setting up an unsupported configuration.
 
@@ -19,6 +20,8 @@ Let's consider and detail the following configuration sample that covers the mos
 ## Services Section
 Xml element: `<services/>`
 
+Declares services that are connected to Homewatcher.
+
 ### Connection with Linknx
 Xml element: `<linknx/>`
 
@@ -33,10 +36,10 @@ This element is optional and defaults to `<linknx host="localhost" port="1028"/>
 ### Setup of the underlying Pyknx communicator
 Xml element: `<daemon/>`
 
-Homewatcher is built on top of a [Pyknx communicator ](https://github.com/2franix/pyknx) to interact bidirectionally with Linknx. This section configures how the communicator will run when the Homewatcher daemon is started (see [hwdaemon.py](https://github.com/2franix/homewatcher/wiki/Standalone-Scripts#hwdaemonpy)).
+Homewatcher is built on top of a [Pyknx communicator ](https://github.com/2franix/pyknx) to interact bidirectionally with Linknx. This section configures how the communicator runs when the Homewatcher daemon is started (see [hwdaemon.py](https://github.com/2franix/homewatcher/wiki/Standalone-Scripts#hwdaemonpy)).
 
-reflects the state of the alarm system that may be of interest for the end-user (like whether a sensor is enabled or whether an alert has already been raised, for instance) and may be helpful to link Homewatcher with a supervisor application.s very likely to be "localhost".
-- **port**: port the Pyknx communicator will bind to for incoming requests from Linknx.
+- **host**: name or IP address of the network interface the Homewatcher daemon listens on. 
+- **port**: port the Pyknx communicator will bind to for incoming requests from Linknx.  
 
 This element is optional and defaults to `<daemon host="localhost" port="1029"/>`.
 
