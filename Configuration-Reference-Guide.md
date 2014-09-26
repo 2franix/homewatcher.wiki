@@ -180,7 +180,7 @@ This type represents a sensor that has a binary state: it is on or off. It is de
 #### Details of *float* sensors
 This type represents a sensor based on a Linknx object that provides a floating point real value (integers work fine as well, of course). This is a kind of probe that gets triggered when the value goes beyond either the upper or lower bound.
 
-Attributes:
+#### Attributes
 - **name**: a string of characters that uniquely identifies the sensor.
 - **type**: type of sensor. This value rules the behaviour of the sensor. It is one of [*boolean*](#details-of-boolean-sensors) or [*float*](#details-of-float-sensors). Both types are described below.
 
@@ -200,7 +200,7 @@ Attributes:
 - **lowerBound** and **upperBound**: those attributes apply to *float* sensors. At least one of them must be defined. They represent the lower and upper bounds of an acceptable *watched* real value. If the *watched* value goes out of any defined bound, the sensor is triggered.
 - **hysteresis**: this attribute is meaningful for *float* sensors only. It represents the "neutral zone" of the sensor around its bounds, once it is triggered. For instance, if the upper bound is 30 and hysteresis is 2, once sensor is triggered, the monitored value must become less than 30-2=28 for the sensor to be released.
 
-Children elements:
+#### Children elements
 - `<activationCriterion/>`: optional element that allows to prevent sensor from being enabled until a given criterion is not satisfied. If the criterion is not satisfied, the delay specified with *activationDelay* is not consumed. This delay starts as soon as the criterion is valid and aborts if it gets invalid before the *activationDelay* timeout is reached.  
 By default, a sensor always defines a criterion that is equivalent to `<activationCriterion type="sensor" sensor="{name}" whenTriggered="false"/>` where {name} is replaced with the sensor's name. That means that sensor cannot be enabled if it is triggered at the time it should be activated. That prevents alert from being immediately raised because of sensors that were already triggered before changing the alarm mode. Defining an explicit activation criterion for a sensor disables the default behaviour. That is why the "GarageDoor" sensor in the sample configuration redefines the default criterion.
 
@@ -249,7 +249,7 @@ The answer to this problem is *class inheritance*. Software developers would cer
 ```
 >Note: for simplicity sake, the sample above is not a valid configuration as it does only contain the section dedicated to sensors declaration, which is the one for which the concept of sensor classes apply.
 
-In this example, sensors *EntranceDoor*, *GardenDoor* and *GarageDoor* are very similar. Same type, same delays and the Linknx object they are bound to have names built on the same scheme. This can be simplified into:
+In this example, sensors *EntranceDoor*, *GardenDoor* and *GarageDoor* are very similar. Same type, same delays and the Linknx objects they are bound to have names built on the same pattern. This can be simplified to:
 ```xml
 <config>
 	<sensors>
@@ -270,7 +270,7 @@ In this example, sensors *EntranceDoor*, *GardenDoor* and *GarageDoor* are very 
 
 ```
 This sample is *strictly equivalent* to the previous one once loaded in Homewatcher. Here are some details:
-- *isClass* attribute: this optional attribute defaults to *false*. When *true*, it declares a sensor that is aimed at being a template for the definition of other concrete sensors. Such *class* sensors are not concrete sensors that can be enabled to participate in an alert. As a consequence, they are not required to define all mandatory attributes.
+- *isClass* attribute: this optional attribute defaults to *false*. When *true*, it declares a sensor that is aimed at being a template for the definition of other concrete sensors. Such *class* sensors are not concrete sensors that can be enabled to participate in an alert. As a consequence, they are not required to define all mandatory attributes. Other sensor that specify this sensor class in their **type** attribute inherit the attributes of this class, unless they explicitly redefine them. And of course, sensor classes can be themselves based on other sensor classes (anyway, the built-in **boolean** and **float** types are nothing but classes!)  
 - *type=Door*: Entrancedoor (as well as GardenDoor and GarageDoor) is now based on the "Door" sensor class, which is in turn based on the built-in "boolean" class. This implies that EntranceDoor inherits its attributes from its base class "Door", unless it redefines the attributes (which is not the case for EntranceDoor). GarageDoor inherits all attributes from Door except *activationDelay*, *prealertDuration* and the definition of the *activationCriterion* which are overriden for this very sensor.
 - GarageDoor does not have to redefine the alert duration of 300s since it is inherited from Door. Its declaration is limited to specifying a shorter timeout when in Night mode.
 - *watchedObjectId="{name}Trigger"*: in the value of this attribute, *{name}* is replaced with the value of the attribute *name* of the concrete sensor. For the sensor named "EntranceDoor", this attributes evaluates to "EntranceDoorTrigger" and so on. Any Xml attribute defined on the concrete sensor can be used as a parameter for other attributes, even custom attributes that do not have a real meaning for Homewatcher. For instance, the sample below is still equivalent to the previous ones:
@@ -297,4 +297,4 @@ Notice the attribute *location* that is not recognized as a configuration keywor
 
 ***
 
-If you use the inheritance mechanism, it can be of help to see what the actual configuration understood by Homewatcher looks like. That can help diagnose mistakes in the configuration. To do so, you can use the [hwresolve.py](Standalone-Scripts#hwresolvepy) utility script.
+>If you use the inheritance mechanism, it can be of help to see what the actual configuration understood by Homewatcher looks like. That can help diagnose mistakes in the configuration. To do so, you can use the [hwresolve.py](Standalone-Scripts#hwresolvepy) utility script.
