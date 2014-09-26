@@ -55,7 +55,7 @@ hwconf.py -i homewatcher.conf.xml -o linknx.conf.patched.xml linknx.conf.xml
 ```
 
 This command reads the original configuration for both Linknx and Homewatcher and outputs to the file linknx.conf.patched.xml the configuration to load in Linknx to be able to run Homewatcher.
->>> Note that it could be possible to adapt Homewatcher in order to get rid of this step. See issue #13.
+> Note that it could be possible to adapt Homewatcher in order to get rid of this step. See issue #13.
 
 ## Let's start!
 Everything is ready. You can now start Linknx with the configuration file linknx.conf.patched.xml then start the Homewatcher daemon with the following command:
