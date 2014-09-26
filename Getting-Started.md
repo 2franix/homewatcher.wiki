@@ -46,7 +46,7 @@ Notice the use of a non-default port for Linknx's xml server so that you can try
 We are going to define a configuration for Homewatcher that setups the following features:
 - The alarm system will provide two modes: "Presence" to be used when the owners are at home (This mode will somehow correspond to the "off" state of the alarm) and "Away" to be used whenever nobody is at home.
 - A sensor named "EntranceDoor" will be watching the physical device represented by EntranceDoorTrigger.
-- When in "Away" mode, opening the entrance door will fire the "Intrusion" alert immediately. As a consequence, Homewatcher will tell Linknx to put the entrance light on. For sure, any other object can be changed as well. You can imagine that Homewatcher puts a loud siren on, sends an email, etc. In this very simple example, let's stick to putting lights on.
+- When in "Away" mode, opening the entrance door will fire the "Intrusion" alert immediately. As a consequence, Homewatcher will tell Linknx to put the entrance light on. For sure, any other object can be changed as well. You can imagine that Homewatcher puts a loud siren on, sends an email, etc.
 
 Here is the configuration sample that translates the description above to reality:
 
@@ -81,9 +81,9 @@ Save this configuration to the file homewatcher.conf.xml for future reference in
 Again, notice the use of a non-default port for the daemon so that you can run this test next to a production instance of Homewatcher.
 
 Notice how the sensor is linked with an alert and how a mode defines which sensors are to be active.  
-The "Mode" object that we defined in Linknx is used to store the currently active mode. This allows for other application (e.g Knxweb) to get the information. Similarly, the enabled/disabled status of each sensor is stored in a dedicated Linknx object. Again, that allows a supervisor to get and display the information. 
+The "Mode" object that we defined in Linknx is used to store the currently active mode. This allows other applications (e.g a supervisor like Knxweb) to get the information. Similarly, the enabled/disabled status of each sensor is stored in a dedicated Linknx object. Again, that allows a supervisor to get and display the information. 
 
-For a more comprehensive documentation about the meaning of this configuration sample, please refer to the [Configuration Reference Guide](Configuration-Reference-Guide) page.
+For a more comprehensive documentation about the meaning of this configuration sample and all other cool features of Homewatcher, please refer to the [Configuration Reference Guide](Configuration-Reference-Guide) page.
 
 ## Adapt Linknx configuration.
 In order to have Homewatcher receive events from Linknx whenever the objects that are of interest for the alarm system change, the original configuration for Linknx has to be slightly patched. This step is smoothly handled by the hwconf.py utility:
@@ -93,6 +93,7 @@ hwconf.py -i homewatcher.conf.xml -o linknx.conf.patched.xml linknx.conf.xml
 ```
 
 This command reads the original configuration for both Linknx and Homewatcher and outputs to the file linknx.conf.patched.xml the configuration to load in Linknx to be able to run Homewatcher.
+>>> Note that it could be possible to adapt Homewatcher in order to get rid of this step. See issue #13.
 
 ## Let's start!
 Everything is ready. You can now start Linknx with the configuration file linknx.conf.patched.xml then start the Homewatcher daemon with the following command:
