@@ -36,17 +36,17 @@ This element is optional and defaults to `<linknx host="localhost" port="1028"/>
 ### Setup of the underlying Pyknx communicator
 Xml element: `<daemon/>`
 
-Homewatcher is built on top of a [Pyknx communicator ](https://github.com/2franix/pyknx) to interact bidirectionally with Linknx. This section configures how the communicator runs when the Homewatcher daemon is started (see [hwdaemon.py](https://github.com/2franix/homewatcher/wiki/Standalone-Scripts#hwdaemonpy)).
+Homewatcher is built on top of a [Pyknx communicator ](https://github.com/2franix/pyknx) to interact bidirectionally with Linknx. This section configures how Linknx will connect to this Pyknx communicator when the Homewatcher daemon is running (see [hwdaemon.py](https://github.com/2franix/homewatcher/wiki/Standalone-Scripts#hwdaemonpy)).
 
 - **host**: name or IP address of the network interface the Homewatcher daemon listens on. 
-- **port**: port the Pyknx communicator will bind to for incoming requests from Linknx.  
+- **port**: port the daemon binds to for incoming requests from Linknx.  
 
 This element is optional and defaults to `<daemon host="localhost" port="1029"/>`.
 
 ## Alarm Modes Declaration
 Xml element: `<modes/>`
 
-The alarm system can run in various modes, to reflect the different uses of your installation. For instance, you may want to define a mode to use when not at home so that your windows and doors can be monitored and another mode when you are at home.
+The alarm system can run in various modes, to reflect the different use cases of your installation. For instance, you may want to define a mode to use when you are not at home so that your windows and doors can be monitored and another mode when you are at home.
 
 Attributes:  
 - **objectId**: declares the name of the Linknx object that will store the integer value associated with the active mode.
@@ -56,7 +56,7 @@ Xml element: `<mode/>`
 
 Attributes:  
 - **name**: a string of characters that uniquely identifies the mode.
-- **value**: an integer value that corresponds that will be stored in the object referred to by `<modes objectId="xxx"/>`.
+- **value**: an integer value that is stored in the object referred to by `<modes objectId="xxx"/>` when the mode is the active one.
 
 Children elements:  
 - **`<sensor/>`**: define the names of sensors to be active when the mode is active.
@@ -66,7 +66,7 @@ Children elements:
 Xml element: `<event/>`
 
 Attributes:  
-- **type**: either *entered* or *left* to execute actions when the mode becomes respectively active and inactive
+- **type**: defines when this event is raised. It is either *entered* or *left* to execute actions when the mode becomes respectively active and inactive
 
 Children elements:
 - **`<action/>`**: declaration of the action to execute when event is fired. Action's execution is delegated to Linknx, therefore **the syntax for actions is the same as for [Linknx actions](http://sourceforge.net/p/linknx/wiki/Action%27s_syntax/)**.
@@ -85,13 +85,13 @@ Attributes:
 - **inhibitionObjectId**: the name of the Linknx 1.001 object to use to prevent the alert from being raised, even if a sensor associated to it gets triggered. This is useful to temporarily deactivate an alert.
 
 Children elements:
-- **`<event/>`**: declares the actions to be executed when alert's status changes. Refer to the [alert lifecycle flowchart](Alert-Lifecycle) to determine which event is of interest for you.
+- **`<event/>`**: declares the actions to be executed when alert's status changes. See [alert events](#alert-events).
 
 #### Alert Events
 Xml element: `<event/>`
 
 Attributes:
-- **type**: string of characters that identifies the status change to hook on. It is one of *prealert started*, *sensor joined*, *sensor left*, *activated*, *paused*, *resumed*, *stopped*
+- **type**: string of characters that identifies the status change to hook on. It is one of *prealert started*, *sensor joined*, *sensor left*, *activated*, *deactivated*, *paused*, *resumed*, *stopped*. Refer to the [alert lifecycle flowchart](Alert-Lifecycle) to determine the position of those events in the alert lifecycle.
 
 Children elements:
 - **`<action/>`**: declaration of the action to execute when event is fired. Action's execution is delegated to Linknx, therefore **the syntax for actions is the same as for [Linknx actions](http://sourceforge.net/p/linknx/wiki/Action%27s_syntax/)**.
@@ -110,7 +110,7 @@ Attributes:
 >For advanced usage, it is also possible to set this attribute to the name of any other `<sensor isClass="true"/>` declaration. Please refer to the [advanced configuration features](#advanced-features) section for details.
 
 - **alert**: name of the alert object this sensor is associated with. Each sensor is related to one and only one alert type. When the sensor is triggered, it raises this alert.
-- **enabledObjectId**: identifier of the Linknx object of type 1.001 that is used to store the current *enabled* state of the sensor. When a sensor is enabled, it raises its corresponding alert when triggered. When disabled, it does not raise the alert. Sensors are automatically enabled and disabled according to the mode object currently active. See the `<sensor/>` inner element of a [mode definition](#definition-of-a-mode) for details. Please note that this attribute is mandatory even if you are not interested in getting access to this enabled state with a supervisor, for instance. This limitation may be removed in future versions.
+- **enabledObjectId**: identifier of the Linknx object of type 1.001 that is used to store the current *enabled* state of the sensor. When a sensor is triggered while it is enabled, it raises its corresponding alert. When disabled, it does not raise the alert. Sensors are automatically enabled and disabled according to the mode object currently active. See the `<sensor/>` inner element of a [mode definition](#definition-of-a-mode) for details. Please note that this attribute is mandatory even if you are not interested in getting access to this enabled state with a supervisor, for instance. This limitation may be removed in future versions (see [issue #14](https://github.com/2franix/homewatcher/issues/14)).
 - **watchedObjectId**: identifier of the Linknx object that provides the sensor with a value to monitor. For a *boolean* sensor, this object must be of type 1.001 (for instance, the one that reflects the current status of a KNX opening sensor in your house). For a **float** sensor, it must contain a real value.
 - **activationDelay**: number of seconds to wait to activate this sensor after a mode that includes it has become active. This attributes defaults to "0". For instance, if the mode is changed with a device inside the protected area, it is advisable to set the activation delay to at least a few seconds, to let you get out of it without firing the alert.
 - **prealertDuration**: after the sensor has been triggered (if it is enabled), this attribute defines the number of seconds to wait before alert should become *active*. This attribute is optional and defaults to "0". Refer to the [alert lifecycle flow chart](Alert-Lifecycle) for details. Once a sensor has been triggered and has entered its *prealert* phase, it **will** raise the alert once *prealertDuration* is reached, unless it is disabled meanwhile (either by switching to another mode that does not include it or by setting the alert's persistence object to *off*). Note that **releasing the sensor's trigger during the prealert does not cancel** the pending alert.
