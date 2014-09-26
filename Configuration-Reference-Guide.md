@@ -172,6 +172,14 @@ This section declares all sensors of the Homewatcher instance. The concept of se
 ### Definition of a Sensor
 Xml element: `<sensor/>`
 
+There are two built-in types of sensors: boolean and float.
+
+#### Details of *boolean* sensors
+This type represents a sensor that has a binary state: it is on or off. It is designed to work with a Linknx object of type 1.001, though other types that may be interpreted as boolean values **may** work as well. By default, the sensor is assumed to be *triggered* when its underlying Linknx object is set to *on* but this can be tuned by means of the **triggerValue** attribute.
+
+#### Details of *float* sensors
+This type represents a sensor based on a Linknx object that provides a floating point real value (integers work fine as well, of course). This is a kind of probe that gets triggered when the value goes beyond either the upper or lower bound.
+
 Attributes:
 - **name**: a string of characters that uniquely identifies the sensor.
 - **type**: type of sensor. This value rules the behaviour of the sensor. It is one of [*boolean*](#details-of-boolean-sensors) or [*float*](#details-of-float-sensors). Both types are described below.
@@ -179,27 +187,22 @@ Attributes:
 >For advanced usage, it is also possible to set this attribute to the name of any other `<sensor isClass="true"/>` declaration. Please refer to the [advanced configuration features](#advanced-features) section for details.
 
 - **alert**: name of the alert object this sensor is associated with. Each sensor is related to one and only one alert type. When the sensor is triggered, it raises this alert.
-- **enabledObjectId**: identifier of the Linknx object of type 1.001 that is used to store the current *enabled* state of the sensor. When a sensor is triggered while it is enabled, it raises its corresponding alert. When disabled, it does not raise the alert. Sensors are automatically enabled and disabled according to the mode object currently active. See the `<sensor/>` inner element of a [mode definition](#definition-of-a-mode) for details. Please note that this attribute is mandatory even if you are not interested in getting access to this enabled state with a supervisor, for instance. This limitation may be removed in future versions (see [issue #14](https://github.com/2franix/homewatcher/issues/14)).
-- **watchedObjectId**: identifier of the Linknx object that provides the sensor with a value to monitor. For a *boolean* sensor, this object must be of type 1.001 (for instance, the one that reflects the current status of a KNX opening sensor in your house). For a **float** sensor, it must contain a real value.
+- **enabledObjectId**: identifier of the Linknx object of type 1.001 that is used to store the current *enabled* state of the sensor. If a sensor is triggered while it is enabled, it raises its corresponding alert. When disabled, it does not raise the alert. Sensors are automatically enabled and disabled according to the mode object currently active. See the `<sensor/>` inner element of a [mode definition](#definition-of-a-mode) for details. Please note that this attribute is mandatory even if you are not interested in getting access to this enabled state with a supervisor, for instance. This limitation may be removed in future versions (see [issue #14](https://github.com/2franix/homewatcher/issues/14)).
+- **watchedObjectId**: identifier of the Linknx object that provides the sensor with a value to monitor. For a *boolean* sensor, this object must be of type 1.001 (for instance, the one that reflects the current status of a KNX opening sensor in your house). For a float sensor, it must contain a numerical value.
 - **activationDelay**: number of seconds to wait to activate this sensor after a mode that includes it has become active. This attributes defaults to "0". For instance, if the mode is changed with a device inside the protected area, it is advisable to set the activation delay to at least a few seconds, to let you get out of it without firing the alert.
 - **prealertDuration**: after the sensor has been triggered (if it is enabled), this attribute defines the number of seconds to wait before alert should become *active*. This attribute is optional and defaults to "0". Refer to the [alert lifecycle flow chart](Alert-Lifecycle) for details. Once a sensor has been triggered and has entered its *prealert* phase, it **will** raise the alert once *prealertDuration* is reached, unless it is disabled meanwhile (either by switching to another mode that does not include it or by setting the alert's persistence object to *off*). Note that **releasing the sensor's trigger during the prealert does not cancel** the pending alert.
 - **alertDuration**: this attribute defines the number of seconds the sensor's *alert* phase lasts. It is optional and defaults to "0". The corresponding alert will stick to its *activated* status as long as at least one of its related sensors is running its *alert* phase. Once all sensors have reached their respective *alertDuration*, the alert goes either to the *paused* status if the persistent alert feature is available or directly to the *stopped* status otherwise.
 
 > There is much to learn about *activationDelay*, *prealertDuration* and *alertDuration* by using their Xml element equivalents. See at the end of this section.
 
-- **persistenceObjectId**: this optional attribute plays a role similar to the persistence object for alerts. If defined, the Linknx object referred to by the name in the attribute is set to *on* when the sensor enters its *alert* phase. It is switched back off either manually or when the alert's persistence object is switched off.
+- **persistenceObjectId**: this optional attribute plays a role similar to the persistence object for alerts, but this one is changed on a per-sensor basis. If defined, the Linknx object referred to by the name in the attribute is set to *on* when the sensor enters its *alert* phase. It is switched back off either manually or when the alert's persistence object is switched off.
 - **triggerValue**: this attribute is meaningful for *boolean* sensors only. It is optional and defaults to *true*. If its value is *true* (resp. *false*), the sensor is triggered when the *watchedObject* is *on* (resp. *off*).
-- **lowerBound** and **upperBound**: those attributes apply to *float* sensors. At least one of them must be defined. They represent the lower and upper bounds of an acceptable *watched* real value. If the *watched* value is out of these bounds, the sensor is triggered.
+- **lowerBound** and **upperBound**: those attributes apply to *float* sensors. At least one of them must be defined. They represent the lower and upper bounds of an acceptable *watched* real value. If the *watched* value goes out of any defined bound, the sensor is triggered.
 - **hysteresis**: this attribute is meaningful for *float* sensors only. It represents the "neutral zone" of the sensor around its bounds, once it is triggered. For instance, if the upper bound is 30 and hysteresis is 2, once sensor is triggered, the monitored value must become less than 30-2=28 for the sensor to be released.
 
 Children elements:
-- `<activationCriterion/>`: optional element that allows to prevent sensor from being enabled until a given criterion is not satisfied. If the criterion is not satisfied, the delay specified with *activationDelay* is not consumed. This delay starts as soon as the criterion is valid and aborts if it gets invalid before the *activationDelay* timeout is reached. By default, a sensor always defines a criterion that is equivalent to `<activationCriterion type="sensor" sensor="{name}" whenTriggered="false"/>` where {name} is replaced with the sensor's name. That means that sensor cannot be enabled if it is triggered at the time it should be activated. That prevents alert from being immediately raised because of sensors that were already triggered when they were disabled. Defining an explicit activation criterion for a sensor disables the default behaviour. That is why the "GarageDoor" sensor in the sample configuration redefines the default criterion.
-
-#### Details of *boolean* sensors
-This type represents a sensor that has a binary state: it is on or off. It is design to work with a Linknx object of type 1.001, though other types that may be interpreted as boolean values **may** work as well. By default, the sensor is assumed to be *triggered* when its underlying Linknx object is set to *on* but this can be tuned by means of the **triggerValue** attribute (see below).
-
-#### Details of *float* sensors
-This type represents a sensor based on a Linknx object that provides a floating point real value (integers work fine as well, of course). This is a kind of probe that gets triggered when the value goes beyond either the upper or lower bound (see the **lowerBound** and **upperBound** attributes below).
+- `<activationCriterion/>`: optional element that allows to prevent sensor from being enabled until a given criterion is not satisfied. If the criterion is not satisfied, the delay specified with *activationDelay* is not consumed. This delay starts as soon as the criterion is valid and aborts if it gets invalid before the *activationDelay* timeout is reached.  
+By default, a sensor always defines a criterion that is equivalent to `<activationCriterion type="sensor" sensor="{name}" whenTriggered="false"/>` where {name} is replaced with the sensor's name. That means that sensor cannot be enabled if it is triggered at the time it should be activated. That prevents alert from being immediately raised because of sensors that were already triggered before changing the alarm mode. Defining an explicit activation criterion for a sensor disables the default behaviour. That is why the "GarageDoor" sensor in the sample configuration redefines the default criterion.
 
 ***
 There are additional recognized children elements that can be used to replace their simplistic attribute equivalent:
@@ -207,7 +210,7 @@ There are additional recognized children elements that can be used to replace th
 - `<prealertDuration/>`
 - `<alertDuration/>`
 
-Those elements allow for type-dependent values according to the following syntax:
+Those elements allow for type-dependent values thanks to a more verbose syntax:
 ```xml
 <activationDelay>
 	<value>0</value>
@@ -222,9 +225,9 @@ Both attribute-style and element-style definitions can be mixed. In that case, t
 # Advanced Features
 
 ## Sensor Classes
-In a non-trivial configuration, it is very likely that some sensors have similar definitions. For instance, if all windows and doors are equipped with opening sensor devices, each of them is quite identical to the others in terms of behaviour, thus of definition in the Xml. Duplicating Xml lines may sound acceptable when designing the installation but it will lead to a kind of maintenance hell is you have ten or more sensors that behave the same.
+In a non-trivial configuration, it is very likely that some sensors have similar definitions. For instance, if all windows and doors are equipped with opening sensor devices, each of them is quite identical to the others in terms of behaviour and so is the definition in the Xml. Duplicating Xml lines may sound acceptable when designing the installation but it will lead to a kind of maintenance hell is you have ten or more sensors that behave the same.
 
-The answer to this problem is *class inheritance*. Software developers would certainly have already understood what it is all about. For normal people, let me explain that with an example. Consider the following configuration sample:
+The answer to this problem is *class inheritance*. Software developers would certainly have already understood what it is all about. For normal people, let me explain that with an example:
 ```xml
 <config>
 	<sensors>
@@ -244,7 +247,7 @@ The answer to this problem is *class inheritance*. Software developers would cer
 </config>
 
 ```
-Note: the sample above does only contain the section dedicated to sensors declaration, since it represents the section for which the concept of sensor classes apply.
+>Note: for simplicity sake, the sample above is not a valid configuration as it does only contain the section dedicated to sensors declaration, which is the one for which the concept of sensor classes apply.
 
 In this example, sensors *EntranceDoor*, *GardenDoor* and *GarageDoor* are very similar. Same type, same delays and the Linknx object they are bound to have names built on the same scheme. This can be simplified into:
 ```xml
