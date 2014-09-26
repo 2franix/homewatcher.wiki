@@ -1,7 +1,7 @@
 Welcome to the Wiki pages of Homewatcher, a Python alarm system for Linknx.
 
 # Warning 
-As of today, Homewatcher is still considered beta software even if all functionalities are constantly tested against acceptance tests. I am quite confident that the overall quality is good enough to make it a usable product but until there is enough feedback from end user, please keep in mind that things may go wrong.  
+As of today, Homewatcher is still considered beta software even if all functionalities are thoroughly tested against acceptance tests. I am quite confident that the overall quality is good enough to make it a usable product but until there is significant feedback from end users, please keep in mind that things may go wrong.  
 In case of trouble with documentation, installation or configuration, feel free to get in touch with me so that I can help you. I develop Homewatcher on my -rare but dense- spare time and I will do my best to handle any request in reasonable time.
 
 # Table of Contents
