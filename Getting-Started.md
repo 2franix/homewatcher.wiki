@@ -9,9 +9,7 @@ You also have to install a Python environment, **version 3** or any later versio
 Pip is a package manager for Python. It is the easiest way to install Pyknx and Homewatcher though you can install those two packages by other means. Again, on Linux boxes, it is very likely that either Pip is packaged with Python 3 or as a separate package. I recommend installing those packages if you have no preference.
 
 # Pyknx and Homewatcher packages
-Both Pyknx and Homewatcher are presented as Python packages (i.e a set of modules in a dedicated namespace) that are intended to be deployed within your Python environment. These packages are available on the Python Package Index (PyPI):
--[Pyknx on PyPI](https://pypi.python.org/pypi/pyknx/)
--[Homewatcher on PyPI](https://pypi.python.org/pypi/homewatcher/)
+Both [Pyknx](https://pypi.python.org/pypi/pyknx/) and [Homewatcher](https://pypi.python.org/pypi/homewatcher) are presented as Python packages (i.e a set of modules in a dedicated namespace) that are intended to be deployed within your Python environment. These packages are available on the Python Package Index (PyPI).
 
 But no need to go to PyPI if you installed Pip in the previous step. On a Debian box, you can install Pyknx and Homewatcher with  
 `pip3 install --pre pyknx`  
