@@ -4,16 +4,22 @@ First things first: you have to install eibd and Linknx if not yet done. The con
 # Python
 You also have to install a Python environment, **version 3** or any later version. **Neither Homewatcher nor Pyknx will work with Python 2.** If you plan to install Pyknx and Homewatcher on a GNU/Linux machine, it is very likely that your distribution packages Python 3. Refer to the package manager suitable to your distribution to know how to install them.
 
-# Pip
-Pip is a package manager for Python. It is the easiest way to install Pyknx and Homewatcher though you can install those two packages by other means. Again, on Linux boxes, it is very likely that either Pip is packaged with Python 3 or as a separate package. I recommend installing those packages if you have no preference.
+# Pip (optional)
+Pip is a package manager for Python. It is the easiest way to install Pyknx and Homewatcher though you can install those two packages by other means.
+On Linux boxes, Pip is often packaged with Python 3 or as a separate package. On Debian, run:
+```aptitude install python3-pip```
 
 # Pyknx and Homewatcher packages
-Both [Pyknx](https://pypi.python.org/pypi/pyknx/) and [Homewatcher](https://pypi.python.org/pypi/homewatcher) are presented as Python packages (i.e a set of modules in a dedicated namespace) that are intended to be deployed within your Python environment. These packages are available on the Python Package Index (PyPI).
+Both [Pyknx](https://pypi.python.org/pypi/pyknx/) and [Homewatcher](https://pypi.python.org/pypi/homewatcher) are presented as self-installing Python packages (i.e a set of modules in a dedicated namespace) that are intended to be deployed within your Python environment. These packages are available on the Python Package Index (PyPI).
 
-But no need to go to PyPI if you installed Pip in the previous step. On a Debian box, you can install Pyknx and Homewatcher with  
+You can install them with Pip or by hand, depending on the option you like best.
+
+## With Pip
+No need to go to PyPI if you installed Pip in the previous step. Depending on how you installed Pip, the executable may be ```pip``` or ```pip3```. The latter applies if you installed the Debian python3-pip package.
+On a Debian box, you can install Pyknx and Homewatcher (in this order) with  
 `pip3 install --pre pyknx`  
 `pip3 install --pre homewatcher`  
-> Pay attention : Pyknx has been enhanced in version 2 to fulfill the needs for Homewatcher. Make sure to install the version 2 of Pyknx or Homewatcher will not work. The --pre option is currently required to get the "pre-release" versions of Pyknx v2 and Homewatcher. Both of them are still in beta phase and without the --pre option, Pip would install the version 1 of Pyknx and tell you that no version of Homewatcher can be installed.
+> Pay attention : Pyknx has been enhanced in version 2 to fulfill the needs for Homewatcher. Make sure to **install the version 2 of Pyknx** or Homewatcher will not install. The **--pre** option is currently required to get the "pre-release" versions of Pyknx v2 and Homewatcher. Both of them are still in beta phase and without the --pre option, Pip would install the version 1 of Pyknx and tell you that no version of Homewatcher can be installed.
 
 # First configuration
 ## Linknx
