@@ -16,11 +16,18 @@ Both [Pyknx](https://pypi.python.org/pypi/pyknx/) and [Homewatcher](https://pypi
 You can install them with Pip or by hand, depending on the option you like best.
 
 ## With Pip
-No need to go to PyPI if you installed Pip in the previous step. Depending on how you installed Pip, the executable may be ```pip``` or ```pip3```. The latter applies if you installed the Debian python3-pip package.
+No need to go to PyPI if you installed Pip in the previous step. Depending on how you installed Pip, the executable may be ```pip``` or ```pip3```. The latter applies if you installed the Debian python3-pip package.  
 On a Debian box, you can install Pyknx and Homewatcher (in this order) with  
 `pip3 install --pre pyknx`  
 `pip3 install --pre homewatcher`  
 > Pay attention : Pyknx has been enhanced in version 2 to fulfill the needs for Homewatcher. Make sure to **install the version 2 of Pyknx** or Homewatcher will not install. The **--pre** option is currently required to get the "pre-release" versions of Pyknx v2 and Homewatcher. Both of them are still in beta phase and without the --pre option, Pip would install the version 1 of Pyknx and tell you that no version of Homewatcher can be installed.
+
+## Without Pip
+Though a bit more manual, this process is simple to achieve if you have trouble installing Pip:
+- Download the *.tar.gz archive on the PyPI page that corresponds to [Pyknx](https://pypi.python.org/pypi/pyknx/) and [Homewatcher](https://pypi.python.org/pypi/homewatcher)
+- Uncompress the archive with, for instance, ```tar -xzf <archivename>.tar.gz```  
+- Enter the uncompressed folder and execute ```./setup.py install``` as root. If you do not have root priviledges or if you do not want to deploy those packages for all users, you can still deploy Python packages in your user space by appending the ```--user``` option to the command line. Refer to distutils documentation or run ```./setup.py --help``` for the complete set of options that can be passed to setup.py.
+> Again, if Homewatcher fails to install, make sure you installed Pyknx version 2 or above.
 
 # First configuration
 ## Linknx
