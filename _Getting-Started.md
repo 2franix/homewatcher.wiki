@@ -25,7 +25,7 @@ On a Debian box, you can install Pyknx and Homewatcher (in this order) with
 Though a bit more manual, this process is simple to achieve if you have trouble installing Pip:
 - Download the *.tar.gz archive on the PyPI page that corresponds to [Pyknx](https://pypi.python.org/pypi/pyknx/) and [Homewatcher](https://pypi.python.org/pypi/homewatcher)
 - Uncompress the archive with, for instance, ```tar -xzf <archivename>.tar.gz```  
-- Enter the uncompressed folder and execute ```./setup.py install``` as root. If you do not have root priviledges or if you do not want to deploy those packages for all users, you can still deploy Python packages in your user space by appending the ```--user``` option to the command line. Refer to distutils documentation or run ```./setup.py --help``` for the complete set of options that can be passed to setup.py.
+- Enter the uncompressed folder and execute ```./setup.py install``` as root. If you do not have root privileges or if you do not want to deploy those packages for all users, you can still deploy Python packages in your user space by appending the ```--user``` option to the command line. Refer to distutils documentation or run ```./setup.py --help``` for the complete set of options that can be passed to setup.py.
 > Again, if Homewatcher fails to install, make sure you installed Pyknx version 2 or above.
 
 # First configuration
