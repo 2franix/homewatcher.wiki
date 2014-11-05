@@ -94,7 +94,46 @@ Attributes:
 - **type**: string of characters that identifies the status change to hook on. It is one of *prealert started*, *sensor joined*, *sensor left*, *activated*, *deactivated*, *paused*, *resumed*, *stopped*. Refer to the [alert lifecycle flowchart](Alert-Lifecycle) to determine the position of those events in the alert lifecycle.
 
 Children elements:
-- **`<action/>`**: declaration of the action to execute when event is fired. Action's execution is delegated to Linknx, therefore **the syntax for actions is the same as for [Linknx actions](http://sourceforge.net/p/linknx/wiki/Action%27s_syntax/)**.
+- **`<action/>`**: declaration of the action to execute when event is fired. Action's execution is delegated to Linknx
+## Action Definition
+Xml element: `<action/>`
+
+### Guiding Rule of Thumb
+Actions' execution is delegated to Linknx, therefore **the syntax for actions is the same as for [Linknx actions](http://sourceforge.net/p/linknx/wiki/Action%27s_syntax/)**.  
+If your syntax works in the Linknx's configuration file, then it should work here.
+
+### Parameterizable "send-email" and "send-sms" Actions
+Homewatcher provides a few enhancements to the syntax supported by Linknx for both "send-email" and "send-sms" actions, in order to define context-dependent messages in your configuration file.  
+For instance, the following piece of configuration sends an email that lists the sensors currently enabled and shows the current mode's name in its subject:
+```xml
+<action type="send-email" to="notify@bar.com">
+	<subject>Entered mode <context type="mode.current"/></subject>
+	<body>New mode. <context type="mode.enabled-sensors"/></body>
+</action>
+```
+Notice that the *subject* attribute expected by Linknx is replaced with a `<subject>` element whose content is parameterizable with optional `<context/>` elements. You can find more details about those `<context/>` elements below.  
+Similarly, Linknx expects the message body to be written as a text child node of the `<action/>` element. Alternatively, you can define it in a `<body/>` element that in turn can contain context-specific child elements.
+
+For text messages (SMS), the syntax has been enhanced quite the same way:
+```xml
+<action type="send-sms">
+	<value>Current mode is now <context type="mode.current"/></value>
+</action>
+```
+As for emails, the *value* attribute can be replaced with a `<value/>` element filled with a mix of static text and child `<context/>` elements.
+
+### Contextual Parameterization Details
+Xml element: `<context
+Attributes:
+- **type**: this attribute define the contextual information to print.  
+There may be additional attributes dependending on the type of context. Contextual information maybe be extended through plugins but as of today, built-in context handlers do not require any other attribute.
+
+The **type** attribute can be one of:
+- *alert.sensors-status*: this context prints the list of sensors in prealert, in alert and in pause. This context type is only valid in an alert event.
+- *mode.current*: prints the current mode's name.
+- *mode.enabled-sensors*: prints the list of sensors that are currently enabled.
+
+Other context information can be quite easy to retrieve. You can either try to add a context handler of your own by means of a plugin or request this new feature.
 
 ## Sensors Definition
 Xml element: `<sensors/>`
