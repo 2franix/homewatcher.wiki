@@ -120,6 +120,9 @@ The alarm system can run in various modes, to reflect the different use cases of
 Attributes:  
 - **objectId**: declares the name of the Linknx object that will store the integer value associated with the active mode.
 
+Children elements:
+- **`<event/>`**: declaration of [events](#mode-events) that are global to all modes. The syntax of this section is the same as for events defined inside a mode object. Declaring an event here is strictly equivalent as defining it in every mode object and is only provided for convenience.  
+
 ### Definition of a Mode 
 Xml element: `<mode/>`
 
@@ -144,6 +147,9 @@ Children elements:
 Xml element: `<alerts/>`
 
 This section declares the various types of alerts that can be raised by Homewatcher and the actions to execute on each states of those alerts.
+
+Children elements:
+- **`<event/>`**: declaration of [events](#alert-events) that are global to all alerts. The syntax of this section is the same as for events defined inside an alert object. Declaring an event here is strictly equivalent as defining it in every alert object and is only provided for convenience.  
 
 ### Definition of an Alert
 Xml element: `<alert/>`
@@ -177,7 +183,7 @@ For instance, the following piece of configuration sends an email that lists the
 ```xml
 <action type="send-email" to="notify@bar.com">
 	<subject>Entered mode <context type="mode.current"/></subject>
-	<body>New mode.<br><context type="mode.enabled-sensors"/></body>
+	<body>New mode. <context type="mode.enabled-sensors"/></body>
 </action>
 ```
 Notice that the *subject* attribute expected by Linknx is replaced with a `<subject>` element whose content is parameterizable with optional `<context/>` elements. You can find more details about those `<context/>` elements below.  

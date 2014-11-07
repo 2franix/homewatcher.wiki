@@ -51,6 +51,9 @@ The alarm system can run in various modes, to reflect the different use cases of
 Attributes:  
 - **objectId**: declares the name of the Linknx object that will store the integer value associated with the active mode.
 
+Children elements:
+- **`<event/>`**: declaration of [events](#mode-events) that are global to all modes. The syntax of this section is the same as for events defined inside a mode object. Declaring an event here is strictly equivalent as defining it in every mode object and is only provided for convenience.  
+
 ### Definition of a Mode 
 Xml element: `<mode/>`
 
@@ -75,6 +78,9 @@ Children elements:
 Xml element: `<alerts/>`
 
 This section declares the various types of alerts that can be raised by Homewatcher and the actions to execute on each states of those alerts.
+
+Children elements:
+- **`<event/>`**: declaration of [events](#alert-events) that are global to all alerts. The syntax of this section is the same as for events defined inside an alert object. Declaring an event here is strictly equivalent as defining it in every alert object and is only provided for convenience.  
 
 ### Definition of an Alert
 Xml element: `<alert/>`
