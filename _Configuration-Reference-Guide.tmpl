@@ -129,17 +129,30 @@ For text messages (SMS), the syntax has been enhanced quite the same way:
 As for emails, the *value* attribute can be replaced with a `<value/>` element filled with a mix of static text and child `<context/>` elements.
 
 ### Contextual Parameterization Details
-Xml element: `<context
+Xml element: `<context/>`
 Attributes:
-- **type**: this attribute define the contextual information to print.  
-There may be additional attributes dependending on the type of context. Contextual information maybe be extended through plugins but as of today, built-in context handlers do not require any other attribute.
+- **type**: this attribute defines the contextual information to print.  
+There may be additional attributes depending on the type of context. Moreover, plugins may extend the list of built-in context handler types.
 
-The **type** attribute can be one of:
-- *alert.sensors-status*: this context prints the list of sensors in prealert, in alert and in pause. This context type is only valid in an alert event.
-- *mode.current*: prints the current mode's name.
-- *mode.enabled-sensors*: prints the list of sensors that are currently enabled.
+Out of the box and without any plugin, the **type** attribute can be one of {alert.name, alert.sensors-status, mode.current, mode.enabled-sensors}. More details below.
 
 Other context information can be quite easy to retrieve. You can either try to add a context handler of your own by means of a plugin or request this new feature.
+
+#### *alert.name*
+This context prints the name of the alert related to the event. This context type is only valid in an alert event.  
+There is no additional attribute for this handler.
+
+#### *alert.sensors-status*
+This context prints the list of sensors in prealert, in alert and in pause. Thus, it is valid only in an alert event.  
+This type supports additional optional attributes:
+- **format**: one of *bulleted* of *inline* to format sensor names in a bullet list or a comma-separated list.
+- **inAlert**, **inPrealert**, **inPause**: when set to "true", this attribute make sensors respectively in alert, in prealert or paused appear in the generated text. These attributes defaults to "true", set them to "false" to filter the output text.
+
+#### *mode.enabled-sensors*
+Prints the list of sensors that are currently enabled. There is no specific attribute for this handler.
+
+#### *mode.current*
+Prints the name of the mode currently active. There is no specific attribute for this handler.
 
 ## Sensors Definition
 Xml element: `<sensors/>`
