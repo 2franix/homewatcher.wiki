@@ -52,7 +52,7 @@ Attributes:
 - **objectId**: declares the name of the Linknx object that will store the integer value associated with the active mode.
 
 Children elements:
-- **`<event/>`**: declaration of [events](#mode-events) that are global to all modes. The syntax of this section is the same as for events defined inside a mode object. Declaring an event here is strictly equivalent as defining it in every mode object and is only provided for convenience.  
+- **`<event/>`** (new in v1.1): declaration of [events](#mode-events) that are global to all modes. The syntax of this section is the same as for events defined inside a mode object. Declaring an event here is strictly equivalent as defining it in every mode object and is only provided for convenience.  
 
 ### Definition of a Mode 
 Xml element: `<mode/>`
@@ -80,7 +80,7 @@ Xml element: `<alerts/>`
 This section declares the various types of alerts that can be raised by Homewatcher and the actions to execute on each states of those alerts.
 
 Children elements:
-- **`<event/>`**: declaration of [events](#alert-events) that are global to all alerts. The syntax of this section is the same as for events defined inside an alert object. Declaring an event here is strictly equivalent as defining it in every alert object and is only provided for convenience.  
+- **`<event/>`** (new in v1.1): declaration of [events](#alert-events) that are global to all alerts. The syntax of this section is the same as for events defined inside an alert object. Declaring an event here is strictly equivalent as defining it in every alert object and is only provided for convenience.  
 
 ### Definition of an Alert
 Xml element: `<alert/>`
@@ -108,7 +108,7 @@ Xml element: `<action/>`
 Actions' execution is delegated to Linknx, therefore **the syntax for actions is the same as for [Linknx actions](http://sourceforge.net/p/linknx/wiki/Action%27s_syntax/)**.  
 If your syntax works in the Linknx's configuration file, then it should work here.
 
-### Parameterizable "send-email" and "send-sms" Actions
+### Parameterizable "send-email" and "send-sms" Actions (added in v1.1)
 Homewatcher provides a few enhancements to the syntax supported by Linknx for both "send-email" and "send-sms" actions, in order to define context-dependent messages in your configuration file.  
 For instance, the following piece of configuration sends an email that lists the sensors currently enabled and shows the current mode's name in its subject:
 ```xml
