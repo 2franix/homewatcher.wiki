@@ -2,3 +2,9 @@
 
 ## 1.0
 First version released on 09/26/2014. This is a beta version that is expected to be good enough to be proposed to external testing.
+
+## 1.1
+Released on 11/20/2014.
+New features:
+- "send-email" and "send-sms" actions can take the context of the event into account to build messages whose text is more accurate and helpful. See [the wiki](https://github.com/2franix/homewatcher/wiki/Configuration-Reference-Guide#parameterizable-send-email-and-send-sms-actions) for details.
+- in configuration file, the `<alerts>` and `<modes>` elements can now contain `<event>` element. Those events are then executed for every alert of mode and save the user from the pain of copying/pasting events multiple times. This is quite handy when used with parameterized send-email or send-sms actions!
