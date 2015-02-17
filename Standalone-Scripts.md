@@ -6,6 +6,15 @@ This page briefly documents the behaviour of the various standalone scripts that
 [hwdaemon.py](https://github.com/2franix/homewatcher/wiki/Standalone-Scripts#hwdaemonpy) - Start the Homewatcher daemon  
 [hwversion.py](https://github.com/2franix/homewatcher/wiki/Standalone-Scripts#hwversionpy) - Display the current Homewatcher version
 
+# hwdaemon.py
+This script represents the Homewatcher daemon executable. It reads its configuration from the Xml file passed as argument and listens to messages from Linknx that notify object changes.
+
+The script supports an option to daemonize the Homewatcher process so that it runs as a background service.
+
+See `hwdaemon.py --help` to get help about its usage but if you are feeling impatient, try the following:  
+`hwdaemon.py <homewatcher_config_file>`
+That will run the daemon in foreground so that every message it would display will appear in your terminal.
+
 # hwconf.py
 This script is used to adapt your Linknx configuration so that the bidirectional communication between Linknx and Homewatcher will work.
 
@@ -25,11 +34,6 @@ This script takes an input configuration Xml for Homewatcher and writes an equiv
 
 Example:
 `hwresolve.py <homewatcher_config_file>`
-
-# hwdaemon.py
-This script represents the Homewatcher daemon executable. It reads its configuration from the Xml file passed as argument and listens to messages from Linknx that notify object changes.
-
-The script supports an option to daemonize the Homewatcher process so that it runs as a background service.
 
 # hwversion.py
 This script output the version of the Homewatcher package.
