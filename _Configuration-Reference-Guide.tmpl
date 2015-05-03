@@ -134,7 +134,7 @@ Attributes:
 - **type**: this attribute defines the contextual information to print.  
 There may be additional attributes depending on the type of context. Moreover, plugins may extend the list of built-in context handler types.
 
-Out of the box and without any plugin, the **type** attribute can be one of {alert.name, alert.sensors-status, mode.current, mode.enabled-sensors}. More details below.
+Out of the box and without any plugin, the **type** attribute can be one of {*alert.name*, *alert.sensors-status*, *mode.current*, *mode.enabled-sensors*}. More details below.
 
 Other context information can be quite easy to retrieve. You can either try to add a context handler of your own by means of a plugin or request this new feature.
 
@@ -145,11 +145,13 @@ There is no additional attribute for this handler.
 #### *alert.sensors-status*
 This context prints the list of sensors in prealert, in alert and in pause. Thus, it is valid only in an alert event.  
 This type supports additional optional attributes:
-- **format**: one of *bulleted* of *inline* to format sensor names in a bullet list or a comma-separated list.
-- **inAlert**, **inPrealert**, **inPause**: when set to "true", this attribute make sensors respectively in alert, in prealert or paused appear in the generated text. These attributes defaults to "true", set them to "false" to filter the output text.
+- **format**: one of {*bulleted*, *inline*} to format sensor names in a bullet list or a comma-separated list.
+- **inAlert**, **inPrealert**, **inPause**: when set to "true", these attributes make sensors respectively in alert, in prealert or paused appear in the generated text. These attributes defaults to "true", set them to "false" to filter the output text.
 
 #### *mode.enabled-sensors*
 Prints the list of sensors that are currently enabled. There is no specific attribute for this handler.
+This type supports additional optional attributes:
+- **includesPending**: one of {*true*, *false*} to include in the list the sensors that are currently running their activation timer. These are not enabled yet but are scheduled to be enabled shortly. This attribute defaults to false.
 
 #### *mode.current*
 Prints the name of the mode currently active. There is no specific attribute for this handler.
