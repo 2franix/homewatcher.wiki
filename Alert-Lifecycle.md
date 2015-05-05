@@ -1,4 +1,4 @@
-The lifecycle of an alert object is ruled by the schematics below:
+The lifecycle of an alert object is ruled by the schematic below:
 ![Alert Lifecycle flowchart could not be found.](https://github.com/2franix/homewatcher/wiki/Alert Lifecycle.jpg)
 
 # Details of alert statuses
@@ -43,6 +43,10 @@ It ends when:
 ## prealert started
 This event is fired when the alert was in the Stopped state and any of its related sensor gets triggered. This represents the beginning of the prealert phase, which lasts until a sensor reaches the end of its prealert delay.
 
+## aborted
+This event is fired when the alert was in the Started state and is switched to Stopped before it could become active (for instance, before a sensor ran out of its prealert timeout).
+It is not to be confused with the #reset# event.
+
 ## activated / deactivated
 Those two events represent respectively the beginning and the end of the "true" alert phase. They are very likely to be the best ones to use to perform actions such like firing a siren or making lights blink.
 
@@ -53,6 +57,9 @@ Those events are triggered only once if a set of sensors simultaneously join or 
 
 ## paused / stopped
 These events are raised whenever the alert respectively enters the Paused or Stopped statuses.
+
+## reset
+This event is raised when the alert stopped after it has been active at least once.
 
 ## resumed
 This event indicates that the alert is waking up after having been Paused.
