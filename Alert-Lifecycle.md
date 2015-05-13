@@ -44,8 +44,8 @@ It ends when:
 This event is fired when the alert was in the Stopped state and any of its related sensor gets triggered. This represents the beginning of the prealert phase, which lasts until a sensor reaches the end of its prealert delay.
 
 ## aborted
-This event is fired when the alert was in the Started state and is switched to Stopped before it could become active (for instance, before a sensor ran out of its prealert timeout).
-It is not to be confused with the #reset# event.
+This event is fired when the alert was in the Started state and is switched to Stopped before it could become active (i.e before the end sensors's prealert phase). The only way to abort an alert while it is initializing is to change for a mode that does not involve any of the sensors in prealert.
+It is not to be confused with the [reset](#reset) event.
 
 ## activated / deactivated
 Those two events represent respectively the beginning and the end of the "true" alert phase. They are very likely to be the best ones to use to perform actions such like firing a siren or making lights blink.

@@ -157,7 +157,7 @@ Xml element: `<alert/>`
 Attributes:  
 - **name**: a string of characters that uniquely identifies the alert.
 - **persistenceObjectId**: the name of the Linknx 1.001 object to use to store the fact that the alert has been active in the past. This object is optional and is used to keep track of alerts even when they have left their 'active' state. This object is put to "on" by Homewatcher when the alert first enters in the "active" state. Then it remains "on" until the object is manually switched off in Linknx. Please note that defining this object is mandatory to benefit from the "resumed" status of the alert. If not defined, when the alert reaches its "paused" state, it goes immediately to the "stopped" one. If not defined and a sensor associated with this alert is triggered in the future, this will be considered a new alert, not the continuation of the previous one.
-- **inhibitionObjectId**: the name of the Linknx 1.001 object to use to prevent the alert from being raised, even if a sensor associated to it gets triggered. This is useful to temporarily deactivate an alert.
+- **inhibitionObjectId**: this optional attribute refers to the name of the Linknx 1.001 object that makes the alert ignore sensors that are triggered after it has been set to True. This is useful to temporarily deactivate an alert. Note that for the inhibition to have an effect, the inhibition object must be set to True before the sensor is actually triggered. Once the process of prealert is started, this object cannot be used to abort it.
 
 Children elements:
 - **`<event/>`**: declares the actions to be executed when alert's status changes. See [alert events](#alert-events).
