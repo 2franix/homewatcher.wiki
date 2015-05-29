@@ -24,39 +24,34 @@ Let's consider and detail the following configuration sample that covers the mos
 	<modes objectId="Mode">
 		<mode name="Presence" value="1">
 			<sensor>GarageTemperatureProbe</sensor>
-			<event type="entered">
-				<action type="send-email" to="notify@bar.com"/>
-				<action type="copy-value" from="Mode" to="AppliedMode"/>
-			</event>
 			<event type="left">
-				<action type="set-value" id="" value=""/>
+				<action type="set-value" id="AllLights" value="off"/>
 			</event>
 		</mode>
 		<mode name="Away" value="2">
 			<sensor>EntranceDoor</sensor>
 			<sensor>GarageDoor</sensor>
 			<sensor>GarageTemperatureProbe</sensor>
-			<event type="entered">
-				<action type="send-email" to="notify@bar.com"/>
-				<action type="copy-value" from="Mode" to="AppliedMode"/>
-			</event>
 		</mode>
 		<mode name="Night" value="3">
 			<sensor>EntranceDoor</sensor>
 			<sensor>GarageTemperatureProbe</sensor>
-			<event type="entered">
-				<action type="send-email" to="notify@bar.com"/>
-				<action type="copy-value" from="Mode" to="AppliedMode"/>
-			</event>
-			<event type="left">
-				<action type="copy-value" from="AppliedMode" to="PreviousMode"/>
-			</event>
 		</mode>
+		<event type="entered">
+			<action type="send-email" to="notify@bar.com">
+ 				<subject>Entered mode <context type="mode.current"/></subject> 
+				<body>Mode has changed.</body>
+			</action>	
+			<action type="copy-value" from="Mode" to="AppliedMode"/>
+		</event>
+		<event type="left">
+			<action type="copy-value" from="AppliedMode" to="PreviousMode"/>
+		</event>
 	</modes>
 	<alerts>
 		<alert name="Intrusion" persistenceObjectId="IntrusionPersistence" inhibitionObjectId="IntrusionInhibition">
 			<event type="activated">
-				<action type="send-email" to="intrusion@foo.com">Intrusion alert!</action>
+				<action type="send-email" to="intrusion@foo.com" subject="Intrusion!">Intrusion alert!</action>
 				<action type="set-value" id="Siren" value="on"/>
 			</event>
 			<event type="paused">
