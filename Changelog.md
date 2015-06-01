@@ -11,3 +11,7 @@ New features:
 - fixed a bug in v1.1.0b2 in setup.py: the homewatcher.plugins package was not declared, then not packaged. Deployment was failing.
 - in v1.1.0b3: fixed issues [#22](https://github.com/2franix/homewatcher/issues/22), [#23](https://github.com/2franix/homewatcher/issues/22), [#23](https://github.com/2franix/homewatcher/issues/24), [#25](https://github.com/2franix/homewatcher/issues/25), [#26](https://github.com/2franix/homewatcher/issues/26) and [#28](https://github.com/2franix/homewatcher/issues/28). Implemented the new 'includesPending' for the <context> element of type "mode.enabled-sensors".
 
+## 1.2
+Released on 06/01/2015.
+- Implemented [issue #30](https://github.com/2franix/homewatcher/issues/30). **This makes version 1.2 be the first version to be compatible with Pyknx version >= 2.2.** It remains compatible with any 2.x version of Pyknx as well.
+
