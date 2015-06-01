@@ -12,13 +12,15 @@ First things first: you have to install eibd and Linknx if not yet done. The con
 
 # Python
 You also have to install a Python environment, **version 3** or any later version. **Neither Homewatcher nor Pyknx will work with Python 2.** If you plan to install Pyknx and Homewatcher on a GNU/Linux machine, it is very likely that your distribution packages Python 3. Refer to the package manager suitable to your distribution to know how to install them.
+
+
 On Debian, the following should work:
-```aptitude install python3```
+`aptitude install python3`
 
 # Pip (optional)
 Pip is a package manager for Python. It is the easiest way to install Pyknx and Homewatcher though you can install those two packages by other means.
 On Linux boxes, Pip is often packaged with Python 3 or as a separate package. On Debian, run:
-```aptitude install python3-pip```
+`aptitude install python3-pip`
 
 # Pyknx and Homewatcher packages
 Both [Pyknx](https://pypi.python.org/pypi/pyknx/) and [Homewatcher](https://pypi.python.org/pypi/homewatcher) are presented as self-installing Python packages (i.e a set of modules in a dedicated namespace) that are intended to be deployed within your Python environment. These packages are available on the Python Package Index (PyPI).
