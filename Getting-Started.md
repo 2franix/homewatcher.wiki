@@ -16,11 +16,13 @@ You also have to install a Python environment, **version 3** or any later versio
 
 
 On Debian, the following should work:
+
 `aptitude install python3`
 
 # Pip (optional)
 Pip is a package manager for Python. It is the easiest way to install Pyknx and Homewatcher though you can install those two packages by other means.
 On Linux boxes, Pip is often packaged with Python 3 or as a separate package. On Debian, run:
+
 `aptitude install python3-pip`
 
 # Pyknx and Homewatcher packages
