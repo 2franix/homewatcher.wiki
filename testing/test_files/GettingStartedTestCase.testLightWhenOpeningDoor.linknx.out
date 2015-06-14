@@ -1,36 +1,36 @@
-2015-05-29 13:56:12 [ INFO] XmlInetServer: Starting on port 1030
-2015-05-29 13:56:12 [ INFO] TcpClientIOPort: TcpClientIOPort configured for host 127.0.0.1 and port 1031
-2015-05-29 13:56:12 [ INFO] Object: Configured object 'EntranceLight': gad=0/0/1
-2015-05-29 13:56:12 [ INFO] Object: Configured object 'EntranceDoorTrigger': gad=0/0/2
-2015-05-29 13:56:12 [ INFO] Object: Configured object 'Mode': gad=0/0/3
-2015-05-29 13:56:12 [ INFO] Object: Configured object 'EntranceDoorEnabled': gad=0/0/4
-2015-05-29 13:56:12 [ INFO] Rule: Rule: Configuring homewatcherEntranceDoorTrigger (active=1)
-2015-05-29 13:56:12 [ INFO] Condition: ObjectCondition: configured, no value specified
-2015-05-29 13:56:12 [ INFO] Rule: ActionList: Configuring 'if-true' action list
-2015-05-29 13:56:12 [ INFO] Action: TxAction: Configured to send 'onWatchedObjectChanged|objectId=EntranceDoorTrigger$' to ioport homewatcher
-2015-05-29 13:56:12 [ INFO] Rule: Rule: Configuration done
-2015-05-29 13:56:12 [ INFO] Rule: Rule: Configuring homewatcherMode (active=1)
-2015-05-29 13:56:12 [ INFO] Condition: ObjectCondition: configured, no value specified
-2015-05-29 13:56:12 [ INFO] Rule: ActionList: Configuring 'if-true' action list
-2015-05-29 13:56:12 [ INFO] Action: TxAction: Configured to send 'onModeObjectChanged|objectId=Mode$' to ioport homewatcher
-2015-05-29 13:56:12 [ INFO] Rule: Rule: Configuration done
-2015-05-29 13:56:12 [ INFO] main: Config file loaded: /tmp/tmphqb39waa.xml
-2015-05-29 13:56:14 [ INFO] Object: New value 2 for object Mode (type: 5.xxx)
-2015-05-29 13:56:14 [ INFO] Rule: Evaluate rule homewatcherMode
-2015-05-29 13:56:14 [ INFO] Condition: ObjectCondition (id='Mode') evaluated as '1'
-2015-05-29 13:56:14 [ INFO] Rule: Rule homewatcherMode evaluated as 1, prev value was 0
-2015-05-29 13:56:14 [ INFO] Action: Execute TxAction send 'onModeObjectChanged|objectId=Mode$' to ioport homewatcher
-2015-05-29 13:56:14 [ INFO] TcpClientIOPort: send(buf, len=34):onModeObjectChanged|objectId=Mode$
-2015-05-29 13:56:14 [ INFO] Object: New value on for object EntranceDoorEnabled (type: 1.001)
-2015-05-29 13:56:18 [ INFO] KnxConnection: write(gad=0/0/2, buf, len=2)
-2015-05-29 13:56:18 [ INFO] Object: New value on for object EntranceDoorTrigger (type: 1.001)
-2015-05-29 13:56:18 [ INFO] Rule: Evaluate rule homewatcherEntranceDoorTrigger
-2015-05-29 13:56:18 [ INFO] Condition: ObjectCondition (id='EntranceDoorTrigger') evaluated as '1'
-2015-05-29 13:56:18 [ INFO] Rule: Rule homewatcherEntranceDoorTrigger evaluated as 1, prev value was 0
-2015-05-29 13:56:18 [ INFO] Action: Execute TxAction send 'onWatchedObjectChanged|objectId=EntranceDoorTrigger$' to ioport homewatcher
-2015-05-29 13:56:18 [ INFO] TcpClientIOPort: send(buf, len=52):onWatchedObjectChanged|objectId=EntranceDoorTrigger$
-2015-05-29 13:56:18 [ INFO] Action: SetValueAction: Configured for object EntranceLight with value on
-2015-05-29 13:56:18 [ INFO] Action: Execute SetValueAction: set EntranceLight with value on
-2015-05-29 13:56:18 [ INFO] KnxConnection: write(gad=0/0/1, buf, len=2)
-2015-05-29 13:56:18 [ INFO] Object: New value on for object EntranceLight (type: 1.001)
-2015-05-29 13:56:18 [ INFO] Object: New value off for object EntranceDoorEnabled (type: 1.001)
+2015-06-14 16:16:23 [ INFO] XmlInetServer: Starting on port 1030
+2015-06-14 16:16:23 [ INFO] TcpClientIOPort: TcpClientIOPort configured for host 127.0.0.1 and port 1031
+2015-06-14 16:16:23 [ INFO] Object: Configured object 'EntranceLight': gad=0/0/1
+2015-06-14 16:16:23 [ INFO] Object: Configured object 'EntranceDoorTrigger': gad=0/0/2
+2015-06-14 16:16:23 [ INFO] Object: Configured object 'Mode': gad=0/0/3
+2015-06-14 16:16:23 [ INFO] Object: Configured object 'EntranceDoorEnabled': gad=0/0/4
+2015-06-14 16:16:23 [ INFO] Rule: Rule: Configuring homewatcherEntranceDoorTrigger (active=1)
+2015-06-14 16:16:23 [ INFO] Condition: ObjectCondition: configured, no value specified
+2015-06-14 16:16:23 [ INFO] Rule: ActionList: Configuring 'if-true' action list
+2015-06-14 16:16:23 [ INFO] Action: TxAction: Configured to send 'onWatchedObjectChanged|objectId=EntranceDoorTrigger$' to ioport homewatcher
+2015-06-14 16:16:23 [ INFO] Rule: Rule: Configuration done
+2015-06-14 16:16:23 [ INFO] Rule: Rule: Configuring homewatcherMode (active=1)
+2015-06-14 16:16:23 [ INFO] Condition: ObjectCondition: configured, no value specified
+2015-06-14 16:16:23 [ INFO] Rule: ActionList: Configuring 'if-true' action list
+2015-06-14 16:16:23 [ INFO] Action: TxAction: Configured to send 'onModeObjectChanged|objectId=Mode$' to ioport homewatcher
+2015-06-14 16:16:23 [ INFO] Rule: Rule: Configuration done
+2015-06-14 16:16:23 [ INFO] main: Config file loaded: /tmp/tmpi4khieyd.xml
+2015-06-14 16:16:24 [ INFO] Object: New value 2 for object Mode (type: 5.xxx)
+2015-06-14 16:16:24 [ INFO] Rule: Evaluate rule homewatcherMode
+2015-06-14 16:16:24 [ INFO] Condition: ObjectCondition (id='Mode') evaluated as '1'
+2015-06-14 16:16:24 [ INFO] Rule: Rule homewatcherMode evaluated as 1, prev value was 0
+2015-06-14 16:16:24 [ INFO] Action: Execute TxAction send 'onModeObjectChanged|objectId=Mode$' to ioport homewatcher
+2015-06-14 16:16:24 [ INFO] TcpClientIOPort: send(buf, len=34):onModeObjectChanged|objectId=Mode$
+2015-06-14 16:16:24 [ INFO] Object: New value on for object EntranceDoorEnabled (type: 1.001)
+2015-06-14 16:16:28 [ INFO] KnxConnection: write(gad=0/0/2, buf, len=2)
+2015-06-14 16:16:28 [ INFO] Object: New value on for object EntranceDoorTrigger (type: 1.001)
+2015-06-14 16:16:28 [ INFO] Rule: Evaluate rule homewatcherEntranceDoorTrigger
+2015-06-14 16:16:28 [ INFO] Condition: ObjectCondition (id='EntranceDoorTrigger') evaluated as '1'
+2015-06-14 16:16:28 [ INFO] Rule: Rule homewatcherEntranceDoorTrigger evaluated as 1, prev value was 0
+2015-06-14 16:16:28 [ INFO] Action: Execute TxAction send 'onWatchedObjectChanged|objectId=EntranceDoorTrigger$' to ioport homewatcher
+2015-06-14 16:16:28 [ INFO] TcpClientIOPort: send(buf, len=52):onWatchedObjectChanged|objectId=EntranceDoorTrigger$
+2015-06-14 16:16:28 [ INFO] Action: SetValueAction: Configured for object EntranceLight with value on
+2015-06-14 16:16:28 [ INFO] Action: Execute SetValueAction: set EntranceLight with value on
+2015-06-14 16:16:28 [ INFO] KnxConnection: write(gad=0/0/1, buf, len=2)
+2015-06-14 16:16:28 [ INFO] Object: New value on for object EntranceLight (type: 1.001)
+2015-06-14 16:16:28 [ INFO] Object: New value off for object EntranceDoorEnabled (type: 1.001)

@@ -63,7 +63,7 @@ class GettingStartedTestCase(homewatcher.testing.base.TestCaseBase):
 
     def testLinknxHostName(self):
         """ Was a bug: linknx address specified in homewatcher's config is not used when testing. We have to test it explicitly. """
-        self.assertEqual(self.linknx.address, self.alarmDaemon.configuration.servicesRepository.linknx.address)
+        self.assertEqual(('127.0.0.1', 1030), self.alarmDaemon.configuration.servicesRepository.linknx.address)
 
 if __name__ == '__main__':
     unittest.main()

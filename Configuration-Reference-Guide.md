@@ -18,8 +18,8 @@ Let's consider and detail the following configuration sample that covers the mos
 <?xml version="1.0" ?>
 <config>
 	<services>
-		<linknx host="localhost" port="1030"/>
-		<daemon host="localhost" port="1031"/>
+		<linknx host="127.0.0.1" port="1030"/>
+		<daemon host="127.0.0.1" port="1031"/>
 	</services>
 	<modes objectId="Mode">
 		<mode name="Presence" value="1">
@@ -95,7 +95,7 @@ Attributes:
 - **host**: name or IP address of the server machine running the Linknx daemon 
 - **port**: TCP port the XML server of Linknx is listening on (see xmlserver directive in Linknx configuration)
 
-This element is optional and defaults to `<linknx host="localhost" port="1028"/>`.
+This element is optional and defaults to `<linknx host="127.0.0.1" port="1028"/>`.
 
 ### Setup of the underlying Pyknx communicator
 Xml element: `<daemon/>`
@@ -105,7 +105,7 @@ Homewatcher is built on top of a [Pyknx communicator ](https://github.com/2frani
 - **host**: name or IP address of the network interface the Homewatcher daemon listens on. 
 - **port**: port the daemon binds to for incoming requests from Linknx.  
 
-This element is optional and defaults to `<daemon host="localhost" port="1029"/>`.
+This element is optional and defaults to `<daemon host="127.0.0.1" port="1029"/>`.
 
 ## Alarm Modes Declaration
 Xml element: `<modes/>`
