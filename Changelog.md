@@ -14,4 +14,5 @@ New features:
 ## 1.2
 Released on 06/01/2015.
 - Implemented [issue #30](https://github.com/2franix/homewatcher/issues/30). **This makes version 1.2 be the first version to be compatible with Pyknx version >= 2.2.** It remains compatible with any 2.x version of Pyknx as well.
+- Fixed [issue #32](https://github.com/2franix/homewatcher/issues/32) in v1.2.1.
 
