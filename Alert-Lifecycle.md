@@ -1,5 +1,5 @@
 The lifecycle of an alert object is ruled by the schematic below:
-![Alert Lifecycle flowchart could not be found.](https://github.com/2franix/homewatcher/wiki/Alert Lifecycle.jpg)
+![Alert Lifecycle flowchart could not be found.](https://github.com/2franix/homewatcher/wiki/AlertLifecycle.jpg)
 
 # Details of alert statuses
 ## Stopped
