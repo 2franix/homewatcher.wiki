@@ -172,7 +172,7 @@ Xml element: `<action/>`
 Actions' execution is delegated to Linknx, therefore **the syntax for actions is the same as for [Linknx actions](http://sourceforge.net/p/linknx/wiki/Action%27s_syntax/)**.  
 If your syntax works in the Linknx's configuration file, then it should work here.
 
-### Parameterizable "send-email" and "send-sms" Actions (added in v1.1)
+### Parameterizable "send-email" or "send-sms" Actions (added in v1.1), and "shell-cmd" (added in v1.3.0)
 Homewatcher provides a few enhancements to the syntax supported by Linknx for both "send-email" and "send-sms" actions, in order to define context-dependent messages in your configuration file.  
 For instance, the following piece of configuration sends an email that lists the sensors currently enabled and shows the current mode's name in its subject:
 ```xml
@@ -191,6 +191,13 @@ For text messages (SMS), the syntax has been enhanced quite the same way:
 </action>
 ```
 As for emails, the *value* attribute can be replaced with a `<value/>` element filled with a mix of static text and child `<context/>` elements.
+
+Since version 1.3.0, the same logic is used for shell commands:
+```xml
+<action type="shell-cmd">
+	<cmd>echo "Current mode is now <context type="mode.current"/>"</cmd>
+</action>
+```
 
 ### Contextual Parameterization Details
 Xml element: `<context/>`
